@@ -1,0 +1,135 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { SiteConfig } from '../types';
+import { STUDY_PATH_DATA } from '../constants';
+
+// Configuración por defecto (Valores iniciales)
+const DEFAULT_CONFIG: SiteConfig = {
+  contact: {
+    phone: '(0243)237.03.81',
+    email: 'atciudadano@bva.org.ve',
+    whatsapp: '584243167677',
+  },
+  socials: {
+    facebook: '#',
+    instagram: '#',
+    twitter: '#',
+    youtube: '#',
+    tiktok: '#',
+  },
+  hero: {
+    backgroundImage: 'https://i.imgur.com/Iq28EgH.png',
+    overlayOpacity: 0.6,
+  },
+  sectionHeaders: {
+    courses: {
+      title: 'Mapa de Estudios',
+      subtitle: 'Un camino claro hacia tu futuro profesional. Empieza donde quieras, llega hasta donde sueñes.',
+    },
+    about: {
+      title: 'Nosotros',
+      subtitle: 'Conoce nuestra historia y los pilares que nos guían.',
+    },
+    locations: {
+      title: 'Nuestras Sedes',
+      subtitle: 'Encuentra la Biblioteca Virtual más cercana a ti.',
+    },
+    // 🔹 Nueva cabecera para Asistencia Comunal
+    communal: {
+      title: 'Asistencia Comunal',
+      subtitle: 'Impactando vidas a través de la tecnología y el acompañamiento social en cada rincón de Aragua.',
+      displayFormat: 'grid3', // 🔹 Formato por defecto: grilla de 3 columnas
+    }
+  },
+  courses: STUDY_PATH_DATA,
+  // 🔹 Datos iniciales de ejemplo para Asistencia Comunal
+  communalPosts: [
+    {
+      id: 'post-1',
+      title: 'Jornada de Alfabetización Tecnológica',
+      description: 'Llevando conocimiento a nuestros adultos mayores en la comunidad de Choroní.',
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1770&auto=format&fit=crop',
+      date: '2023-10-15',
+      aspectRatio: 16 / 9,
+      width: 1770,
+      height: 996,
+    },
+    {
+      id: 'post-2',
+      title: 'Talleres de Robótica Infantil',
+      description: 'El semillero de la patria aprendiendo el futuro.',
+      type: 'video',
+      platform: 'youtube',
+      url: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      date: '2023-11-02',
+      aspectRatio: 16 / 9,
+      width: 1920,
+      height: 1080,
+    }
+  ],
+};
+
+interface SiteConfigContextType {
+  config: SiteConfig;
+  updateConfig: (newConfig: SiteConfig) => void;
+  resetConfig: () => void;
+}
+
+const SiteConfigContext = createContext<SiteConfigContextType | undefined>(undefined);
+
+export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  // Inicializar estado desde LocalStorage si existe, si no, usar default
+  const [config, setConfig] = useState<SiteConfig>(() => {
+    const savedConfig = localStorage.getItem('site_config');
+    if (savedConfig) {
+      const parsed = JSON.parse(savedConfig);
+      // 💡 Fusión defensiva: Si la config guardada no tiene cursos o communalPosts (por versiones anteriores),
+      // se le inyectan los valores por defecto.
+      return {
+        ...DEFAULT_CONFIG,
+        ...parsed,
+        courses: parsed.courses || DEFAULT_CONFIG.courses,
+        communalPosts: parsed.communalPosts || DEFAULT_CONFIG.communalPosts,
+        sectionHeaders: {
+          ...DEFAULT_CONFIG.sectionHeaders,
+          ...parsed.sectionHeaders,
+          // Asegurar que communal exista en headers si viene de una config vieja
+          communal: {
+            ...DEFAULT_CONFIG.sectionHeaders.communal,
+            ...parsed.sectionHeaders?.communal,
+            // 🔹 Asegurar que displayFormat siempre tenga un valor válido
+            displayFormat: parsed.sectionHeaders?.communal?.displayFormat || DEFAULT_CONFIG.sectionHeaders.communal.displayFormat
+          }
+        }
+      };
+    }
+    return DEFAULT_CONFIG;
+  });
+
+  // Guardar en LocalStorage cada vez que cambie la config
+  useEffect(() => {
+    localStorage.setItem('site_config', JSON.stringify(config));
+  }, [config]);
+
+  const updateConfig = (newConfig: SiteConfig) => {
+    setConfig(newConfig);
+  };
+
+  const resetConfig = () => {
+    setConfig(DEFAULT_CONFIG);
+  };
+
+  return (
+    <SiteConfigContext.Provider value={{ config, updateConfig, resetConfig }}>
+      {children}
+    </SiteConfigContext.Provider>
+  );
+};
+
+export const useSiteConfig = () => {
+  const context = useContext(SiteConfigContext);
+  if (!context) {
+    throw new Error('useSiteConfig debe ser usado dentro de un SiteConfigProvider');
+  }
+  return context;
+};
