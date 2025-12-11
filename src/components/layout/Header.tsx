@@ -1,19 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import Logo from './Logo';
-import { NAVIGATION_LINKS } from '../constants';
-import { NavLink } from '../types';
-import PhoneIcon from './icons/PhoneIcon';
-import MailIcon from './icons/MailIcon';
-import FacebookIcon from './icons/FacebookIcon';
-import TwitterIcon from './icons/TwitterIcon';
-import YoutubeIcon from './icons/YoutubeIcon';
-import ChevronDownIcon from './icons/ChevronDownIcon';
-import MenuIcon from './icons/MenuIcon';
-import CloseIcon from './icons/CloseIcon';
-import SeparatorIcon from './icons/SeparatorIcon';
-import TiktokIcon from './icons/TiktokIcon';
-import InstagramIcon from './icons/InstagramIcon';
-import { useSiteConfig } from '../context/SiteConfigContext';
+import Logo from '../common/Logo';
+import { NAVIGATION_LINKS } from '../../data/constants';
+import { NavLink } from '../../types';
+import PhoneIcon from '../common/icons/PhoneIcon';
+import MailIcon from '../common/icons/MailIcon';
+import FacebookIcon from '../common/icons/FacebookIcon';
+import TwitterIcon from '../common/icons/TwitterIcon';
+import YoutubeIcon from '../common/icons/YoutubeIcon';
+import ChevronDownIcon from '../common/icons/ChevronDownIcon';
+import MenuIcon from '../common/icons/MenuIcon';
+import CloseIcon from '../common/icons/CloseIcon';
+import SeparatorIcon from '../common/icons/SeparatorIcon';
+import TiktokIcon from '../common/icons/TiktokIcon';
+import InstagramIcon from '../common/icons/InstagramIcon';
+import { useSiteConfig } from '../../context/SiteConfigContext';
 
 // Helper function to handle smooth scrolling, preventing default navigation
 const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -45,7 +45,7 @@ const NavItem: React.FC<NavItemProps> = ({ link, setActiveAboutModal, setSelecte
     if (!href) return;
     const modalId = href.substring(1);
     document.getElementById('nosotros')?.scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => setActiveAboutModal(modalId), 400); 
+    setTimeout(() => setActiveAboutModal(modalId), 400);
   };
 
   const handleLocationSublinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -79,9 +79,9 @@ const NavItem: React.FC<NavItemProps> = ({ link, setActiveAboutModal, setSelecte
         >
           {link.sublinks?.map((sublink) => (
             <li key={sublink.label}>
-              <a 
-                href={sublink.href} 
-                onClick={getSublinkClickHandler} 
+              <a
+                href={sublink.href}
+                onClick={getSublinkClickHandler}
                 className="block px-6 py-3 text-sm font-medium text-gray-600 hover:bg-blue-50 hover:text-brand-blue transition-colors border-l-2 border-transparent hover:border-brand-blue"
               >
                 {sublink.label}
@@ -117,7 +117,7 @@ const MobileNavItem: React.FC<MobileNavItemProps> = ({ link, onNavigate, setActi
       onNavigate();
     }
   };
-  
+
   const handleSublinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     handleSmoothScroll(e);
     onNavigate();
@@ -163,9 +163,9 @@ const MobileNavItem: React.FC<MobileNavItemProps> = ({ link, onNavigate, setActi
         <ul className="bg-gray-50/50 pl-4 py-2">
           {link.sublinks?.map((sublink) => (
             <li key={sublink.label}>
-              <a 
-                href={sublink.href} 
-                onClick={getSublinkClickHandler} 
+              <a
+                href={sublink.href}
+                onClick={getSublinkClickHandler}
                 className="block py-3 px-4 text-base font-medium text-gray-600 hover:text-brand-blue rounded-md"
               >
                 {sublink.label}
@@ -196,11 +196,11 @@ const Header: React.FC<HeaderProps> = ({ setActiveAboutModal, setSelectedLocatio
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-  
+
   const mainHeaderRoundingClass = () => {
     let classes = 'md:rounded-t-none rounded-t-2xl';
     if (!isMobileMenuOpen) {
-      classes += ' rounded-b-2xl'; 
+      classes += ' rounded-b-2xl';
     }
     return classes;
   };
@@ -239,7 +239,7 @@ const Header: React.FC<HeaderProps> = ({ setActiveAboutModal, setSelectedLocatio
           <div className="flex-shrink-0 transform hover:scale-105 transition-transform duration-300">
             <Logo />
           </div>
-          
+
           <nav className="hidden lg:block">
             <ul className="flex items-center space-x-1">
               {NAVIGATION_LINKS.flatMap((link, index) => {
@@ -273,10 +273,10 @@ const Header: React.FC<HeaderProps> = ({ setActiveAboutModal, setSelectedLocatio
             <nav className="px-2 pt-2 pb-6">
               <ul>
                 {NAVIGATION_LINKS.map((link) => (
-                  <MobileNavItem 
-                    key={link.label} 
-                    link={link} 
-                    onNavigate={() => setIsMobileMenuOpen(false)} 
+                  <MobileNavItem
+                    key={link.label}
+                    link={link}
+                    onNavigate={() => setIsMobileMenuOpen(false)}
                     setActiveAboutModal={setActiveAboutModal}
                     setSelectedLocationId={setSelectedLocationId}
                   />
@@ -284,14 +284,14 @@ const Header: React.FC<HeaderProps> = ({ setActiveAboutModal, setSelectedLocatio
               </ul>
               {/* Info contacto móvil */}
               <div className="mt-6 pt-6 border-t border-gray-100 px-4 space-y-3">
-                 <div className="flex items-center space-x-3 text-gray-600">
-                    <PhoneIcon className="h-5 w-5 text-brand-blue" />
-                    <span>{config.contact.phone}</span>
-                 </div>
-                 <div className="flex items-center space-x-3 text-gray-600">
-                    <MailIcon className="h-5 w-5 text-brand-blue" />
-                    <span className="text-sm">{config.contact.email}</span>
-                 </div>
+                <div className="flex items-center space-x-3 text-gray-600">
+                  <PhoneIcon className="h-5 w-5 text-brand-blue" />
+                  <span>{config.contact.phone}</span>
+                </div>
+                <div className="flex items-center space-x-3 text-gray-600">
+                  <MailIcon className="h-5 w-5 text-brand-blue" />
+                  <span className="text-sm">{config.contact.email}</span>
+                </div>
               </div>
             </nav>
           </div>

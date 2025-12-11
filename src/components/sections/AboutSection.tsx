@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ABOUT_US_DATA } from '../constants';
-import { AboutInfo } from '../types';
-import AboutModal from './AboutModal';
-import ChevronLeftIcon from './icons/ChevronLeftIcon';
-import ChevronRightIcon from './icons/ChevronRightIcon';
-import { useSiteConfig } from '../context/SiteConfigContext';
+import { ABOUT_US_DATA } from '../../data/constants';
+import { AboutInfo } from '../../types';
+import AboutModal from '../common/AboutModal';
+import ChevronLeftIcon from '../common/icons/ChevronLeftIcon';
+import ChevronRightIcon from '../common/icons/ChevronRightIcon';
+import { useSiteConfig } from '../../context/SiteConfigContext';
 
 // 🔹 SRP: Este componente se especializa en renderizar una tarjeta de previsualización para el carrusel.
 const CarouselCard: React.FC<{ item: AboutInfo; onSelect: () => void }> = ({ item, onSelect }) => (
@@ -59,7 +59,7 @@ const AboutSection: React.FC<AboutSectionProps> = ({ activeAboutModalId, setActi
           <p className="text-gray-600 mt-2">{config.sectionHeaders.about.subtitle}</p>
         </div>
       </div>
-      
+
       <div className="relative">
         <div
           ref={carouselRef}
@@ -73,7 +73,7 @@ const AboutSection: React.FC<AboutSectionProps> = ({ activeAboutModalId, setActi
             />
           ))}
         </div>
-        
+
         <div className="hidden md:block">
           <button
             onClick={() => scroll('left')}
@@ -91,14 +91,14 @@ const AboutSection: React.FC<AboutSectionProps> = ({ activeAboutModalId, setActi
           </button>
         </div>
       </div>
-      
+
       {selectedItem && (
-        <AboutModal 
-          item={selectedItem} 
-          onClose={() => setActiveAboutModalId(null)} 
+        <AboutModal
+          item={selectedItem}
+          onClose={() => setActiveAboutModalId(null)}
         />
       )}
-      
+
       <style>{`
         .scrollbar-hide::-webkit-scrollbar {
           display: none;

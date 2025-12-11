@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { AboutInfo } from '../types';
+import { AboutInfo } from '../../types';
 import CloseIcon from './icons/CloseIcon';
 
 interface AboutModalProps {

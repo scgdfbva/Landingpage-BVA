@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import Logo from './Logo';
-import { useSiteConfig } from '../context/SiteConfigContext';
-import { SiteConfig, StudyPathCourse, CommunalPost, CommunalDisplayFormat } from '../types';
-import ChevronDownIcon from './icons/ChevronDownIcon';
-import BookOpenIcon from './icons/BookOpenIcon';
-import LinkIcon from './icons/LinkIcon';
+import Logo from '../common/Logo';
+import { useSiteConfig } from '../../context/SiteConfigContext';
+import { SiteConfig, StudyPathCourse, CommunalPost, CommunalDisplayFormat, Service } from '../../types';
+import ChevronDownIcon from '../common/icons/ChevronDownIcon';
+import BookOpenIcon from '../common/icons/BookOpenIcon';
+import LinkIcon from '../common/icons/LinkIcon';
 
 interface AdminDashboardProps {
     onLogout: () => void;
 }
 
-type AdminTab = 'overview' | 'content' | 'courses' | 'communal' | 'settings';
+type AdminTab = 'overview' | 'content' | 'courses' | 'communal' | 'services' | 'settings';
 
 // ════════════════════════════════════════════════════════════════════════════
 // 🎨 ICONOS SVG INLINE
@@ -60,6 +60,11 @@ const Icons = {
     Trash: () => (
         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+        </svg>
+    ),
+    Services: () => (
+        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0M12 12.75h.008v.008H12v-.008z" />
         </svg>
     ),
 };
@@ -291,11 +296,212 @@ const PostEditor: React.FC<{ post: CommunalPost; onUpdate: (p: CommunalPost) => 
                     </div>
                     <TextArea label="Descripción" value={data.description} onChange={(v) => update('description', v)} className="md:col-span-2" rows={3} />
                     {data.url && (
-                        <div className="md:col-span-2 bg-gray-900 rounded-xl overflow-hidden aspect-video">
-                            {data.type === 'image' ? <img src={data.url} className="w-full h-full object-contain" /> :
-                                <iframe src={data.url} className="w-full h-full" allow="accelerometer; autoplay; encrypted-media" allowFullScreen />}
+                        <div className="md:col-span-2 flex justify-center">
+                            <div
+                                className="bg-gray-900 rounded-xl overflow-hidden"
+                                style={{
+                                    width: data.aspectRatio && data.aspectRatio < 1 ? '280px' : '100%',
+                                    maxWidth: '100%',
+                                    aspectRatio: data.aspectRatio ? String(data.aspectRatio) : 'auto'
+                                }}
+                            >
+                                {data.type === 'image' ? (
+                                    <img
+                                        src={data.url}
+                                        className="w-full h-auto object-contain rounded-xl"
+                                        style={{ maxHeight: '500px' }}
+                                        onLoad={(e) => {
+                                            const img = e.target as HTMLImageElement;
+                                            const parent = img.parentElement;
+                                            if (parent && img.naturalWidth && img.naturalHeight) {
+                                                parent.style.aspectRatio = String(img.naturalWidth / img.naturalHeight);
+                                            }
+                                        }}
+                                    />
+                                ) : (
+                                    <iframe
+                                        src={data.url}
+                                        className="w-full h-full"
+                                        style={{ minHeight: data.aspectRatio && data.aspectRatio < 1 ? '500px' : '315px' }}
+                                        allow="accelerometer; autoplay; encrypted-media"
+                                        allowFullScreen
+                                    />
+                                )}
+                            </div>
                         </div>
                     )}
+                </div>
+            )}
+        </div>
+    );
+};
+
+// ════════════════════════════════════════════════════════════════════════════
+// 🛠️ EDITOR DE SERVICIOS
+// ════════════════════════════════════════════════════════════════════════════
+const ServiceIcons: Record<Service['icon'], React.FC<{ className?: string }>> = {
+    cloud: ({ className }) => (
+        <svg className={className || "w-6 h-6"} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" />
+        </svg>
+    ),
+    server: ({ className }) => (
+        <svg className={className || "w-6 h-6"} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 17.25v-.228a4.5 4.5 0 00-.12-1.03l-2.268-9.64a3.375 3.375 0 00-3.285-2.602H7.923a3.375 3.375 0 00-3.285 2.602l-2.268 9.64a4.5 4.5 0 00-.12 1.03v.228m19.5 0a3 3 0 01-3 3H5.25a3 3 0 01-3-3m19.5 0a3 3 0 00-3-3H5.25a3 3 0 00-3 3m16.5 0h.008v.008h-.008v-.008zm-3 0h.008v.008h-.008v-.008z" />
+        </svg>
+    ),
+    wifi: ({ className }) => (
+        <svg className={className || "w-6 h-6"} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
+        </svg>
+    ),
+    support: ({ className }) => (
+        <svg className={className || "w-6 h-6"} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
+        </svg>
+    ),
+    database: ({ className }) => (
+        <svg className={className || "w-6 h-6"} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
+        </svg>
+    ),
+    shield: ({ className }) => (
+        <svg className={className || "w-6 h-6"} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+        </svg>
+    ),
+    code: ({ className }) => (
+        <svg className={className || "w-6 h-6"} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+        </svg>
+    ),
+    network: ({ className }) => (
+        <svg className={className || "w-6 h-6"} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+        </svg>
+    ),
+};
+
+const ServiceEditor: React.FC<{ service: Service; onUpdate: (s: Service) => void; onDelete: (id: string) => void }> = ({ service, onUpdate, onDelete }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    const [data, setData] = useState(service);
+    const [newFeature, setNewFeature] = useState('');
+
+    useEffect(() => { setData(service); }, [service]);
+
+    const update = (field: keyof Service, value: any) => {
+        const updated = { ...data, [field]: value };
+        setData(updated);
+        onUpdate(updated);
+    };
+
+    const addFeature = () => {
+        if (!newFeature.trim()) return;
+        const updated = { ...data, features: [...data.features, newFeature.trim()] };
+        setData(updated);
+        onUpdate(updated);
+        setNewFeature('');
+    };
+
+    const removeFeature = (index: number) => {
+        const updated = { ...data, features: data.features.filter((_, i) => i !== index) };
+        setData(updated);
+        onUpdate(updated);
+    };
+
+    const IconComponent = ServiceIcons[data.icon] || ServiceIcons.server;
+    const iconOptions: { value: Service['icon']; label: string }[] = [
+        { value: 'cloud', label: '☁️ Nube' },
+        { value: 'server', label: '🖥️ Servidor' },
+        { value: 'wifi', label: '📶 Internet' },
+        { value: 'support', label: '🔧 Soporte' },
+        { value: 'database', label: '💾 Base de Datos' },
+        { value: 'shield', label: '🛡️ Seguridad' },
+        { value: 'code', label: '💻 Desarrollo' },
+        { value: 'network', label: '🔗 Red' },
+    ];
+
+    return (
+        <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
+            <div className="px-5 py-4 flex items-center justify-between">
+                <div className="flex items-center gap-4 cursor-pointer flex-1" onClick={() => setIsOpen(!isOpen)}>
+                    <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center text-white">
+                        <IconComponent className="w-6 h-6" />
+                    </div>
+                    <div>
+                        <h4 className="font-semibold text-gray-900">{data.title || 'Nuevo Servicio'}</h4>
+                        <span className="text-xs px-2 py-0.5 bg-green-50 text-green-600 rounded-full font-medium">
+                            {data.features.length} características
+                        </span>
+                    </div>
+                </div>
+                <div className="flex items-center gap-2">
+                    <Button variant="danger" size="sm" onClick={() => onDelete(service.id)} icon={<Icons.Trash />}>Eliminar</Button>
+                    <ChevronDownIcon className={`w-5 h-5 text-gray-400 transition-transform cursor-pointer ${isOpen ? 'rotate-180' : ''}`} onClick={() => setIsOpen(!isOpen)} />
+                </div>
+            </div>
+            {isOpen && (
+                <div className="px-5 py-5 border-t border-gray-100 bg-gray-50/30 space-y-5">
+                    <div className="grid md:grid-cols-2 gap-5">
+                        <Input label="Título del Servicio" value={data.title} onChange={(v) => update('title', v)} />
+                        <Select
+                            label="Icono"
+                            value={data.icon}
+                            onChange={(v) => update('icon', v as Service['icon'])}
+                            options={iconOptions}
+                        />
+                    </div>
+                    <TextArea label="Descripción" value={data.description} onChange={(v) => update('description', v)} rows={3} />
+
+                    {/* Editor de Características */}
+                    <div>
+                        <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Características del Servicio</label>
+                        <div className="space-y-2 mb-3">
+                            {data.features.map((feature, idx) => (
+                                <div key={idx} className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-2">
+                                    <span className="flex-1 text-sm text-gray-700">{feature}</span>
+                                    <button onClick={() => removeFeature(idx)} className="text-red-400 hover:text-red-600 transition-colors">
+                                        <Icons.Trash />
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="flex gap-2">
+                            <input
+                                value={newFeature}
+                                onChange={(e) => setNewFeature(e.target.value)}
+                                placeholder="Nueva característica..."
+                                onKeyDown={(e) => e.key === 'Enter' && addFeature()}
+                                className="flex-1 px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all outline-none"
+                            />
+                            <Button onClick={addFeature} icon={<Icons.Plus />}>Agregar</Button>
+                        </div>
+                    </div>
+
+                    {/* Vista Previa */}
+                    <div className="mt-4 p-4 bg-white border border-gray-200 rounded-xl">
+                        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Vista Previa</p>
+                        <div className="flex items-start gap-4">
+                            <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center text-white shrink-0">
+                                <IconComponent className="w-7 h-7" />
+                            </div>
+                            <div>
+                                <h5 className="font-semibold text-gray-900 mb-1">{data.title || 'Título del Servicio'}</h5>
+                                <p className="text-sm text-gray-600 mb-2">{data.description || 'Descripción del servicio...'}</p>
+                                {data.features.length > 0 && (
+                                    <ul className="text-xs text-gray-500 space-y-1">
+                                        {data.features.slice(0, 3).map((f, i) => (
+                                            <li key={i} className="flex items-center gap-1">
+                                                <span className="w-1 h-1 bg-blue-500 rounded-full"></span>
+                                                {f}
+                                            </li>
+                                        ))}
+                                        {data.features.length > 3 && <li className="text-gray-400">+{data.features.length - 3} más...</li>}
+                                    </ul>
+                                )}
+                            </div>
+                        </div>
+                    </div>
                 </div>
             )}
         </div>
@@ -335,11 +541,23 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
         setFormData(prev => ({ ...prev, communalPosts: [newPost, ...prev.communalPosts] }));
     };
 
+    const addService = () => {
+        const newService: Service = {
+            id: `servicio-${Date.now()}`,
+            title: '',
+            description: '',
+            icon: 'server',
+            features: []
+        };
+        setFormData(prev => ({ ...prev, services: [newService, ...prev.services] }));
+    };
+
     const navItems = [
         { id: 'overview', label: 'Panel General', icon: <Icons.Dashboard /> },
         { id: 'content', label: 'Contenido Web', icon: <Icons.Content /> },
         { id: 'courses', label: 'Cursos', icon: <Icons.Course /> },
         { id: 'communal', label: 'Asistencia Comunal', icon: <Icons.Community /> },
+        { id: 'services', label: 'Servicios', icon: <Icons.Services /> },
         { id: 'settings', label: 'Configuración', icon: <Icons.Settings /> },
     ] as const;
 
@@ -386,9 +604,10 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                     {/* Overview Tab */}
                     {activeTab === 'overview' && (
                         <div className="space-y-6">
-                            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
                                 <StatCard label="Cursos Activos" value={formData.courses.length} icon={<Icons.Course />} color="from-blue-500 to-blue-600" />
                                 <StatCard label="Publicaciones" value={formData.communalPosts.length} icon={<Icons.Community />} color="from-purple-500 to-purple-600" />
+                                <StatCard label="Servicios" value={formData.services?.length || 0} icon={<Icons.Services />} color="from-green-500 to-green-600" />
                                 <StatCard label="Videos" value={formData.communalPosts.filter(p => p.type === 'video').length} icon={<Icons.Content />} color="from-pink-500 to-pink-600" />
                                 <StatCard label="Imágenes" value={formData.communalPosts.filter(p => p.type === 'image').length} icon={<Icons.Dashboard />} color="from-teal-500 to-teal-600" />
                             </div>
@@ -488,14 +707,59 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                         </div>
                     )}
 
+                    {/* Services Tab */}
+                    {activeTab === 'services' && (
+                        <div className="space-y-6">
+                            {/* Header de la sección */}
+                            <Card title="Configuración de Sección" subtitle="Personaliza el encabezado de la sección de servicios">
+                                <div className="grid md:grid-cols-2 gap-4">
+                                    <Input
+                                        label="Título de la Sección"
+                                        value={formData.sectionHeaders.services?.title || ''}
+                                        onChange={(v) => handleNestedChange('sectionHeaders', 'services', 'title', v)}
+                                    />
+                                    <TextArea
+                                        label="Subtítulo"
+                                        value={formData.sectionHeaders.services?.subtitle || ''}
+                                        onChange={(v) => handleNestedChange('sectionHeaders', 'services', 'subtitle', v)}
+                                        rows={2}
+                                    />
+                                </div>
+                            </Card>
+
+                            {/* Lista de Servicios */}
+                            <div className="flex justify-between items-center">
+                                <h2 className="text-lg font-semibold text-gray-900">Servicios ({formData.services?.length || 0})</h2>
+                                <Button onClick={addService} icon={<Icons.Plus />}>Nuevo Servicio</Button>
+                            </div>
+                            <div className="space-y-4">
+                                {formData.services?.map(service => (
+                                    <ServiceEditor
+                                        key={service.id}
+                                        service={service}
+                                        onUpdate={(s) => setFormData(prev => ({ ...prev, services: prev.services.map(x => x.id === s.id ? s : x) }))}
+                                        onDelete={(id) => { if (confirm('¿Eliminar este servicio?')) setFormData(prev => ({ ...prev, services: prev.services.filter(x => x.id !== id) })); }}
+                                    />
+                                ))}
+                                {(!formData.services || formData.services.length === 0) && (
+                                    <div className="text-center py-12 bg-white rounded-2xl border border-gray-100">
+                                        <Icons.Services />
+                                        <p className="mt-4 text-gray-500">No hay servicios configurados</p>
+                                        <Button onClick={addService} className="mt-4" icon={<Icons.Plus />}>Agregar Primer Servicio</Button>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    )}
+
                     {/* Settings Tab */}
                     {activeTab === 'settings' && (
                         <div className="grid lg:grid-cols-2 gap-6">
                             <Card title="Títulos de Secciones" subtitle="Personaliza los encabezados">
                                 <div className="space-y-6">
-                                    {(['courses', 'about', 'locations', 'communal'] as const).map(section => (
+                                    {(['courses', 'about', 'locations', 'communal', 'services'] as const).map(section => (
                                         <div key={section} className="space-y-3 pb-4 border-b border-gray-100 last:border-0">
-                                            <p className="text-xs font-bold text-gray-400 uppercase">{section === 'courses' ? 'Cursos' : section === 'about' ? 'Nosotros' : section === 'locations' ? 'Sedes' : 'Comunal'}</p>
+                                            <p className="text-xs font-bold text-gray-400 uppercase">{section === 'courses' ? 'Cursos' : section === 'about' ? 'Nosotros' : section === 'locations' ? 'Sedes' : section === 'communal' ? 'Comunal' : 'Servicios'}</p>
                                             <Input label="Título" value={formData.sectionHeaders[section]?.title || ''} onChange={(v) => handleNestedChange('sectionHeaders', section, 'title', v)} />
                                             <TextArea label="Subtítulo" value={formData.sectionHeaders[section]?.subtitle || ''} onChange={(v) => handleNestedChange('sectionHeaders', section, 'subtitle', v)} rows={2} />
                                         </div>

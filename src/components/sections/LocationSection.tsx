@@ -1,33 +1,33 @@
 import React, { useRef, useEffect } from 'react';
-import { LOCATIONS } from '../constants';
-import { Location } from '../types';
-import ChevronLeftIcon from './icons/ChevronLeftIcon';
-import ChevronRightIcon from './icons/ChevronRightIcon';
-import { useSiteConfig } from '../context/SiteConfigContext';
+import { LOCATIONS } from '../../data/constants';
+import { Location } from '../../types';
+import ChevronLeftIcon from '../common/icons/ChevronLeftIcon';
+import ChevronRightIcon from '../common/icons/ChevronRightIcon';
+import { useSiteConfig } from '../../context/SiteConfigContext';
 
 const LocationCard: React.FC<{ location: Location }> = ({ location }) => (
   <div id={location.id} className="flex-shrink-0 w-full snap-center">
     <div className="bg-white">
-        <div className="px-4 sm:px-6 lg:px-8 py-6">
-            <h3 className="text-2xl font-bold text-gray-800">{location.name}</h3>
-            <p className="text-gray-600 mt-1 text-lg">{location.address}</p>
-        </div>
-        <div className="h-96 bg-gray-200 flex items-center justify-center">
-            {location.mapUrl ? (
-            <iframe
-                src={location.mapUrl}
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen={false}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title={`Ubicación de ${location.name}`}
-            ></iframe>
-            ) : (
-            <p className="text-gray-500">Mapa Próximamente Disponible</p>
-            )}
-        </div>
+      <div className="px-4 sm:px-6 lg:px-8 py-6">
+        <h3 className="text-2xl font-bold text-gray-800">{location.name}</h3>
+        <p className="text-gray-600 mt-1 text-lg">{location.address}</p>
+      </div>
+      <div className="h-96 bg-gray-200 flex items-center justify-center">
+        {location.mapUrl ? (
+          <iframe
+            src={location.mapUrl}
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen={false}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title={`Ubicación de ${location.name}`}
+          ></iframe>
+        ) : (
+          <p className="text-gray-500">Mapa Próximamente Disponible</p>
+        )}
+      </div>
     </div>
   </div>
 );
@@ -40,7 +40,7 @@ interface LocationSectionProps {
 const LocationSection: React.FC<LocationSectionProps> = ({ selectedLocationId, setSelectedLocationId }) => {
   const carouselRef = useRef<HTMLDivElement>(null);
   const { config } = useSiteConfig();
-  
+
   useEffect(() => {
     const selectedElement = document.getElementById(selectedLocationId);
     if (selectedElement && carouselRef.current) {
@@ -72,34 +72,34 @@ const LocationSection: React.FC<LocationSectionProps> = ({ selectedLocationId, s
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative shadow-xl rounded-xl overflow-hidden">
-            <div
+          <div
             ref={carouselRef}
             className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide"
-            >
+          >
             {LOCATIONS.map(location => (
-                <LocationCard key={location.id} location={location} />
+              <LocationCard key={location.id} location={location} />
             ))}
-            </div>
-            
-            <div className="hidden md:block">
+          </div>
+
+          <div className="hidden md:block">
             <button
-                onClick={() => scroll('left')}
-                className="absolute top-1/2 left-4 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500 transition z-10"
-                aria-label="Anterior"
+              onClick={() => scroll('left')}
+              className="absolute top-1/2 left-4 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500 transition z-10"
+              aria-label="Anterior"
             >
-                <ChevronLeftIcon className="h-6 w-6 text-brand-blue" />
+              <ChevronLeftIcon className="h-6 w-6 text-brand-blue" />
             </button>
             <button
-                onClick={() => scroll('right')}
-                className="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500 transition z-10"
-                aria-label="Siguiente"
+              onClick={() => scroll('right')}
+              className="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500 transition z-10"
+              aria-label="Siguiente"
             >
-                <ChevronRightIcon className="h-6 w-6 text-brand-blue" />
+              <ChevronRightIcon className="h-6 w-6 text-brand-blue" />
             </button>
-            </div>
+          </div>
         </div>
       </div>
-       <style>{`
+      <style>{`
         .scrollbar-hide::-webkit-scrollbar {
           display: none;
         }

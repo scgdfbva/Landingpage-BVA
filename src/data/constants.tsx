@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink, StudyPathCourse, AboutInfo, Location } from './types';
+import { NavLink, StudyPathCourse, AboutInfo, Location } from '../types';
 
 // 🔹 Se crea una constante para las sedes, centralizando los datos.
 // Esto sigue el principio SRP, separando los datos de la lógica de presentación.
@@ -99,8 +99,8 @@ export const NAVIGATION_LINKS: NavLink[] = [
   },
   // 🔹 OCP: El menú de navegación se extiende para incluir un submenú de ubicaciones
   // sin necesidad de modificar la lógica de renderizado del componente Header.
-  { 
-    label: 'Ubicación', 
+  {
+    label: 'Ubicación',
     href: '#ubicacion',
     sublinks: LOCATIONS.map(location => ({
       label: location.name,

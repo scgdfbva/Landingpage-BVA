@@ -1,6 +1,58 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { SiteConfig } from '../types';
-import { STUDY_PATH_DATA } from '../constants';
+import { SiteConfig, Service } from '../types';
+import { STUDY_PATH_DATA } from '../data/constants';
+
+// Servicios por defecto
+const DEFAULT_SERVICES: Service[] = [
+  {
+    id: 'servicio-infraestructura',
+    title: 'Alojamiento de Infraestructura',
+    description: 'Ofrecemos soluciones de alojamiento para tu infraestructura tecnológica con la mejor tecnología y seguridad.',
+    icon: 'server',
+    features: [
+      'Servidores dedicados de alto rendimiento',
+      'Almacenamiento SSD empresarial',
+      'Monitoreo 24/7',
+      'Backups automáticos diarios',
+    ],
+  },
+  {
+    id: 'servicio-nube',
+    title: 'Servicio de Nube',
+    description: 'Soluciones cloud escalables y seguras para modernizar tus operaciones y reducir costos.',
+    icon: 'cloud',
+    features: [
+      'Infraestructura como servicio (IaaS)',
+      'Plataforma como servicio (PaaS)',
+      'Escalabilidad automática',
+      'Alta disponibilidad garantizada',
+    ],
+  },
+  {
+    id: 'servicio-internet',
+    title: 'Servicio de Internet',
+    description: 'Conectividad de alta velocidad y estabilidad para mantener tu organización siempre en línea.',
+    icon: 'wifi',
+    features: [
+      'Fibra óptica de alta velocidad',
+      'Conexiones redundantes',
+      'IP fija disponible',
+      'Soporte técnico especializado',
+    ],
+  },
+  {
+    id: 'servicio-soporte',
+    title: 'Soporte IT',
+    description: 'Equipo especializado en soporte técnico para resolver tus problemas tecnológicos de manera rápida y eficiente.',
+    icon: 'support',
+    features: [
+      'Atención remota inmediata',
+      'Visitas técnicas programadas',
+      'Mantenimiento preventivo',
+      'Consultoría tecnológica',
+    ],
+  },
+];
 
 // Configuración por defecto (Valores iniciales)
 const DEFAULT_CONFIG: SiteConfig = {
@@ -38,7 +90,12 @@ const DEFAULT_CONFIG: SiteConfig = {
       title: 'Asistencia Comunal',
       subtitle: 'Impactando vidas a través de la tecnología y el acompañamiento social en cada rincón de Aragua.',
       displayFormat: 'grid3', // 🔹 Formato por defecto: grilla de 3 columnas
-    }
+    },
+    // 🔹 Nueva cabecera para Servicios
+    services: {
+      title: 'Nuestros Servicios',
+      subtitle: 'Soluciones tecnológicas integrales para impulsar el desarrollo de tu organización.',
+    },
   },
   courses: STUDY_PATH_DATA,
   // 🔹 Datos iniciales de ejemplo para Asistencia Comunal
@@ -67,6 +124,8 @@ const DEFAULT_CONFIG: SiteConfig = {
       height: 1080,
     }
   ],
+  // 🔹 Lista de servicios por defecto
+  services: DEFAULT_SERVICES,
 };
 
 interface SiteConfigContextType {
@@ -83,13 +142,14 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     const savedConfig = localStorage.getItem('site_config');
     if (savedConfig) {
       const parsed = JSON.parse(savedConfig);
-      // 💡 Fusión defensiva: Si la config guardada no tiene cursos o communalPosts (por versiones anteriores),
+      // 💡 Fusión defensiva: Si la config guardada no tiene cursos, communalPosts o services (por versiones anteriores),
       // se le inyectan los valores por defecto.
       return {
         ...DEFAULT_CONFIG,
         ...parsed,
         courses: parsed.courses || DEFAULT_CONFIG.courses,
         communalPosts: parsed.communalPosts || DEFAULT_CONFIG.communalPosts,
+        services: parsed.services || DEFAULT_CONFIG.services, // 🔹 Fusión defensiva para servicios
         sectionHeaders: {
           ...DEFAULT_CONFIG.sectionHeaders,
           ...parsed.sectionHeaders,
@@ -99,6 +159,11 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
             ...parsed.sectionHeaders?.communal,
             // 🔹 Asegurar que displayFormat siempre tenga un valor válido
             displayFormat: parsed.sectionHeaders?.communal?.displayFormat || DEFAULT_CONFIG.sectionHeaders.communal.displayFormat
+          },
+          // 🔹 Asegurar que services exista en headers si viene de una config vieja
+          services: {
+            ...DEFAULT_CONFIG.sectionHeaders.services,
+            ...parsed.sectionHeaders?.services,
           }
         }
       };

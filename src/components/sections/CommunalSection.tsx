@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { useSiteConfig } from '../context/SiteConfigContext';
-import { CommunalPost, CommunalDisplayFormat } from '../types';
+import { useSiteConfig } from '../../context/SiteConfigContext';
+import { CommunalPost, CommunalDisplayFormat } from '../../types';
 
 // 🎯 Propósito técnico: Renderizar tarjetas individuales de contenido multimedia.
 // 🧩 Motivo del diseño: Principio SRP. Separa la lógica de renderizado de cada tipo de medio.
@@ -21,18 +21,24 @@ const getOrientationClass = (aspectRatio: number | undefined): string => {
 // 🔹 Función para calcular el estilo del contenedor según el aspect ratio
 const getAspectRatioStyle = (aspectRatio: number | undefined, variant: string): React.CSSProperties => {
   const ratio = aspectRatio || (16 / 9);
+  const isVertical = ratio < 0.8;
+  const isSquare = ratio >= 0.8 && ratio <= 1.2;
 
   if (variant === 'list') {
     return {
-      width: ratio < 0.8 ? '150px' : '320px',
+      width: isVertical ? '120px' : isSquare ? '180px' : '280px',
       flexShrink: 0,
-      height: '100%'
+      height: '100%',
+      maxHeight: isVertical ? '200px' : '160px',
+      aspectRatio: `${ratio}`
     };
   }
 
+  // Para grids y destacados
   return {
     aspectRatio: `${ratio}`,
-    width: '100%'
+    width: '100%',
+    maxHeight: isVertical ? '520px' : isSquare ? '400px' : '350px'
   };
 };
 
@@ -331,15 +337,31 @@ const CommunalSection: React.FC = () => {
         .animation-delay-2000 {
           animation-delay: 2s;
         }
+        /* Contenedores de contenido vertical (TikTok, etc) */
         .orientation-vertical {
-          max-width: 280px;
+          max-width: 320px;
           margin-left: auto;
           margin-right: auto;
         }
+        /* Ajuste para el contenedor de video/imagen - no exceder el tamaño natural */
+        .orientation-vertical .relative.bg-gray-900 {
+          aspect-ratio: 9/16;
+          max-height: 580px;
+        }
+        /* En grids, permitir que los elementos se ajusten mejor */
         @media (min-width: 768px) {
           .grid .orientation-vertical {
-            max-width: none;
+            max-width: 320px;
+            justify-self: center;
           }
+        }
+        /* Contenedores horizontales - limitar altura máxima */
+        .orientation-horizontal .relative.bg-gray-900 {
+          max-height: 400px;
+        }
+        /* Contenedores cuadrados */
+        .orientation-square .relative.bg-gray-900 {
+          max-height: 450px;
         }
       `}</style>
     </section>

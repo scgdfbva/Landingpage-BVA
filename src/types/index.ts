@@ -35,6 +35,15 @@ export interface Location {
 // 🔹 Tipo para el formato de visualización de la sección Asistencia Comunal
 export type CommunalDisplayFormat = 'grid3' | 'grid2' | 'list' | 'featured';
 
+// 🔹 NUEVO: Estructura para los servicios que ofrece la institución
+export interface Service {
+  id: string;
+  title: string;
+  description: string;
+  icon: 'cloud' | 'server' | 'wifi' | 'support' | 'database' | 'shield' | 'code' | 'network';
+  features: string[]; // Lista de características del servicio
+}
+
 // 🔹 NUEVO: Estructura para los posts de Asistencia Comunal
 export interface CommunalPost {
   id: string;
@@ -86,7 +95,12 @@ export interface SiteConfig {
       title: string;
       subtitle: string;
     };
+    services: { // 🔹 Nueva cabecera para Servicios
+      title: string;
+      subtitle: string;
+    };
   };
   courses: StudyPathCourse[]; // 🔹 Se reintegra la lista de cursos a la configuración editable
   communalPosts: CommunalPost[]; // 🔹 Lista de posts de asistencia comunal
+  services: Service[]; // 🔹 Lista de servicios editables
 }
