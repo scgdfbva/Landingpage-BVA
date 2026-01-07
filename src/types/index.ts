@@ -59,6 +59,18 @@ export interface CommunalPost {
   height?: number; // Alto en píxeles (opcional, para referencia)
 }
 
+export type AdminStatus = 'active' | 'suspended';
+
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  role: 'admin' | 'editor';
+  status: AdminStatus;
+  createdAt: string;
+}
+
+
 // 🔹 NUEVO: Estructura para la configuración global del sitio editable desde el Dashboard
 export interface SiteConfig {
   contact: {
@@ -103,4 +115,5 @@ export interface SiteConfig {
   courses: StudyPathCourse[]; // 🔹 Se reintegra la lista de cursos a la configuración editable
   communalPosts: CommunalPost[]; // 🔹 Lista de posts de asistencia comunal
   services: Service[]; // 🔹 Lista de servicios editables
+  users?: AdminUser[]; // 🔹 NUEVO: Gestión de usuarios del panel
 }

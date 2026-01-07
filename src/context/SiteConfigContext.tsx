@@ -54,6 +54,26 @@ const DEFAULT_SERVICES: Service[] = [
   },
 ];
 
+// Usuarios por defecto
+const DEFAULT_USERS: SiteConfig['users'] = [
+  {
+    id: 'user-1',
+    name: 'Administrador Principal',
+    email: 'admin@bva.org.ve',
+    role: 'admin',
+    status: 'active',
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: 'user-2',
+    name: 'Editor de Contenido',
+    email: 'editor@bva.org.ve',
+    role: 'editor',
+    status: 'active',
+    createdAt: new Date().toISOString()
+  }
+];
+
 // Configuración por defecto (Valores iniciales)
 const DEFAULT_CONFIG: SiteConfig = {
   contact: {
@@ -126,7 +146,9 @@ const DEFAULT_CONFIG: SiteConfig = {
   ],
   // 🔹 Lista de servicios por defecto
   services: DEFAULT_SERVICES,
+  users: DEFAULT_USERS,
 };
+
 
 interface SiteConfigContextType {
   config: SiteConfig;
@@ -134,9 +156,12 @@ interface SiteConfigContextType {
   resetConfig: () => void;
 }
 
+
+
 const SiteConfigContext = createContext<SiteConfigContextType | undefined>(undefined);
 
 export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+
   // Inicializar estado desde LocalStorage si existe, si no, usar default
   const [config, setConfig] = useState<SiteConfig>(() => {
     const savedConfig = localStorage.getItem('site_config');
@@ -165,8 +190,10 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
             ...DEFAULT_CONFIG.sectionHeaders.services,
             ...parsed.sectionHeaders?.services,
           }
-        }
+        },
+        users: parsed.users || DEFAULT_CONFIG.users, // 🔹 Fusión defensiva para usuarios
       };
+
     }
     return DEFAULT_CONFIG;
   });
@@ -190,6 +217,8 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     </SiteConfigContext.Provider>
   );
 };
+
+
 
 export const useSiteConfig = () => {
   const context = useContext(SiteConfigContext);

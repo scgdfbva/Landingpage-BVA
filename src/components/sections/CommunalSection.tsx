@@ -161,30 +161,30 @@ const MediaCard: React.FC<MediaCardProps> = ({ post, variant = 'default' }) => {
   const isVertical = aspectRatio && aspectRatio < 0.8;
 
   const containerClasses = {
-    default: `group relative bg-white rounded-2xl shadow-soft overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 h-full flex flex-col ${getOrientationClass(aspectRatio)}`,
-    featured: `group relative bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 h-full flex flex-col ${getOrientationClass(aspectRatio)}`,
-    list: 'group relative bg-white rounded-2xl shadow-soft overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-row h-auto min-h-[12rem]',
+    default: `group relative bg-white rounded-[2rem] shadow-2xl shadow-gray-200/50 overflow-hidden hover:shadow-blue-500/10 transition-all duration-500 transform hover:-translate-y-2 h-full flex flex-col border border-gray-100 ${getOrientationClass(aspectRatio)}`,
+    featured: `group relative bg-white rounded-[2.5rem] shadow-2xl shadow-gray-200/60 overflow-hidden hover:shadow-blue-500/20 transition-all duration-500 transform hover:-translate-y-2 h-full flex flex-col border border-gray-100 ${getOrientationClass(aspectRatio)}`,
+    list: 'group relative bg-white rounded-3xl shadow-xl shadow-gray-200/40 overflow-hidden hover:shadow-blue-500/10 transition-all duration-500 flex flex-row h-auto min-h-[14rem] border border-gray-50',
   };
 
   const contentClasses = {
-    default: 'p-5 flex flex-col flex-grow',
-    featured: 'p-6 flex flex-col flex-grow',
-    list: 'p-5 flex flex-col flex-grow justify-center',
+    default: 'p-8 flex flex-col flex-grow',
+    featured: 'p-10 flex flex-col flex-grow',
+    list: 'p-8 flex flex-col flex-grow justify-center',
   };
 
   // 🔹 Ajustar aspect ratio para videos verticales (TikTok)
   const getVideoAspectRatio = (): number => {
     if (post.platform === 'tiktok') {
-      return 9 / 16; // TikTok siempre es vertical
+      return 9 / 16;
     }
     return aspectRatio || 16 / 9;
   };
 
   return (
     <div className={containerClasses[variant]}>
-      {/* Contenedor Multimedia con aspect ratio dinámico */}
+      {/* Contenedor Multimedia */}
       <div
-        className="relative bg-gray-900 overflow-hidden"
+        className="relative bg-gray-50 overflow-hidden shrink-0"
         style={getAspectRatioStyle(
           post.type === 'video' ? getVideoAspectRatio() : aspectRatio,
           variant
@@ -194,30 +194,23 @@ const MediaCard: React.FC<MediaCardProps> = ({ post, variant = 'default' }) => {
           <img
             src={post.url}
             alt={post.title}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
             loading="lazy"
           />
         ) : (
-          <div className="absolute inset-0 w-full h-full">
+          <div className="absolute inset-0 w-full h-full bg-black">
             <VideoEmbed post={post} />
           </div>
         )}
 
-        {/* Badge de fecha */}
-        <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-gray-600 shadow-sm z-10">
-          {new Date(post.date).toLocaleDateString()}
+        {/* Badge de fecha flotante */}
+        <div className="absolute top-5 left-5 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-2xl text-[10px] font-black text-gray-900 shadow-xl z-20 uppercase tracking-widest border border-white/50">
+          {new Date(post.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}
         </div>
 
-        {/* 🔹 Badge de orientación para contenido vertical */}
-        {isVertical && variant !== 'list' && (
-          <div className="absolute top-3 left-3 bg-purple-500/90 backdrop-blur-sm px-2 py-0.5 rounded text-[10px] font-bold text-white shadow-sm z-10">
-            Vertical
-          </div>
-        )}
-
-        {/* 🔹 Badge de plataforma de video */}
-        {post.type === 'video' && post.platform && (
-          <div className="absolute bottom-3 left-3 bg-black/70 backdrop-blur-sm px-2 py-0.5 rounded text-[10px] font-bold text-white shadow-sm z-10 uppercase">
+        {/* Badge de plataforma */}
+        {post.platform && (
+          <div className="absolute bottom-5 right-5 bg-black/60 backdrop-blur-md px-4 py-1.5 rounded-2xl text-[10px] font-black text-white shadow-xl z-20 uppercase tracking-[0.2em] border border-white/10">
             {post.platform}
           </div>
         )}
@@ -225,22 +218,32 @@ const MediaCard: React.FC<MediaCardProps> = ({ post, variant = 'default' }) => {
 
       {/* Contenido Textual */}
       <div className={contentClasses[variant]}>
-        <h3 className={`font-bold text-gray-800 mb-2 leading-tight ${variant === 'featured' ? 'text-xl line-clamp-2' : variant === 'list' ? 'text-base line-clamp-1' : 'text-lg line-clamp-2'}`}>
+        <div className="flex items-center gap-2 mb-4">
+          <div className={`w-2 h-2 rounded-full ${post.type === 'video' ? 'bg-red-500 animate-pulse' : 'bg-blue-500'}`}></div>
+          <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
+            {post.type === 'video' ? 'Contenido Multimedia' : 'Galería de Fotos'}
+          </span>
+        </div>
+
+        <h3 className={`font-black text-gray-900 mb-4 leading-tight tracking-tight group-hover:text-blue-600 transition-colors ${variant === 'featured' ? 'text-3xl' : variant === 'list' ? 'text-xl' : 'text-2xl'}`}>
           {post.title}
         </h3>
-        <p className={`text-gray-600 mb-4 flex-grow ${variant === 'list' ? 'text-sm line-clamp-2' : 'text-sm line-clamp-3'}`}>
+
+        <p className={`text-gray-500 font-medium leading-relaxed ${variant === 'list' ? 'text-sm line-clamp-2' : 'text-base line-clamp-3'}`}>
           {post.description}
         </p>
 
-        <div className={`mt-auto pt-3 border-t border-gray-100 flex items-center gap-2 ${variant === 'list' ? 'justify-start' : 'justify-between'}`}>
-          <span className={`text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded ${post.type === 'video' ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-brand-blue'}`}>
-            {post.platform || (post.type === 'video' ? 'Video' : 'Galería')}
+        <div className="mt-8 pt-6 border-t border-gray-50 flex items-center justify-between">
+          <div className="flex -space-x-2">
+            {[1, 2, 3].map(i => (
+              <div key={i} className="w-8 h-8 rounded-full bg-gray-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-gray-400 overflow-hidden">
+                <img src={`https://i.pravatar.cc/100?img=${i + (post.id.length % 50)}`} alt="" className="w-full h-full object-cover" />
+              </div>
+            ))}
+          </div>
+          <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest group-hover:translate-x-1 transition-transform cursor-pointer">
+            Ver contenido →
           </span>
-          {post.width && post.height && (
-            <span className="text-[10px] text-gray-400 font-medium">
-              {post.width}×{post.height}
-            </span>
-          )}
         </div>
       </div>
     </div>
@@ -323,47 +326,6 @@ const CommunalSection: React.FC = () => {
           </div>
         )}
       </div>
-
-      <style>{`
-        @keyframes blob {
-          0% { transform: translate(0px, 0px) scale(1); }
-          33% { transform: translate(30px, -50px) scale(1.1); }
-          66% { transform: translate(-20px, 20px) scale(0.9); }
-          100% { transform: translate(0px, 0px) scale(1); }
-        }
-        .animate-blob {
-          animation: blob 7s infinite;
-        }
-        .animation-delay-2000 {
-          animation-delay: 2s;
-        }
-        /* Contenedores de contenido vertical (TikTok, etc) */
-        .orientation-vertical {
-          max-width: 320px;
-          margin-left: auto;
-          margin-right: auto;
-        }
-        /* Ajuste para el contenedor de video/imagen - no exceder el tamaño natural */
-        .orientation-vertical .relative.bg-gray-900 {
-          aspect-ratio: 9/16;
-          max-height: 580px;
-        }
-        /* En grids, permitir que los elementos se ajusten mejor */
-        @media (min-width: 768px) {
-          .grid .orientation-vertical {
-            max-width: 320px;
-            justify-self: center;
-          }
-        }
-        /* Contenedores horizontales - limitar altura máxima */
-        .orientation-horizontal .relative.bg-gray-900 {
-          max-height: 400px;
-        }
-        /* Contenedores cuadrados */
-        .orientation-square .relative.bg-gray-900 {
-          max-height: 450px;
-        }
-      `}</style>
     </section>
   );
 };

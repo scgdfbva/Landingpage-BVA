@@ -188,6 +188,7 @@ const Header: React.FC<HeaderProps> = ({ setActiveAboutModal, setSelectedLocatio
   const [isScrolled, setIsScrolled] = useState(false);
   const { config } = useSiteConfig();
 
+
   // 🎯 UI/UX: Detectar scroll para ajustar la apariencia del header
   useEffect(() => {
     const handleScroll = () => {
@@ -267,6 +268,7 @@ const Header: React.FC<HeaderProps> = ({ setActiveAboutModal, setSelectedLocatio
           </div>
         </div>
 
+
         {/* Menú Móvil */}
         {isMobileMenuOpen && (
           <div className="lg:hidden border-t border-gray-100 rounded-b-2xl bg-white animate-fade-in-down">
@@ -297,15 +299,6 @@ const Header: React.FC<HeaderProps> = ({ setActiveAboutModal, setSelectedLocatio
           </div>
         )}
       </div>
-      <style>{`
-        .animate-fade-in-down {
-            animation: fadeInDown 0.3s ease-out forwards;
-        }
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
     </header>
   );
 };

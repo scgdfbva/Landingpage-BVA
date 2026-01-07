@@ -8,19 +8,27 @@ import { useSiteConfig } from '../../context/SiteConfigContext';
 
 // 🔹 SRP: Este componente se especializa en renderizar una tarjeta de previsualización para el carrusel.
 const CarouselCard: React.FC<{ item: AboutInfo; onSelect: () => void }> = ({ item, onSelect }) => (
-  <div className="flex-shrink-0 w-[30rem] mr-8 last:mr-0 snap-center">
-    <div className="bg-white rounded-lg shadow-lg p-6 border border-gray-200 h-full flex flex-col justify-between transform hover:-translate-y-2 transition-transform duration-300 cursor-pointer" onClick={onSelect}>
-      <div>
-        <h3 className="text-xl font-bold text-gray-800 mb-4 truncate">{item.title}</h3>
-        {/* Contenedor con altura fija y máscara para el efecto de desvanecimiento */}
-        <div className="relative h-40 overflow-hidden text-gray-600 leading-relaxed">
+  <div className="flex-shrink-0 w-[450px] snap-center">
+    <div
+      className="bg-white rounded-[2.5rem] p-10 border border-gray-100 h-full flex flex-col justify-between group cursor-pointer shadow-2xl shadow-gray-200/40 hover:shadow-blue-500/10 hover:border-blue-100 transition-all duration-500 relative overflow-hidden"
+      onClick={onSelect}
+    >
+      <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-full -mr-16 -mt-16 transition-transform duration-700 group-hover:scale-150 group-hover:bg-blue-100/50"></div>
+
+      <div className="relative z-10">
+        <h3 className="text-2xl font-black text-gray-900 mb-6 group-hover:text-blue-600 transition-colors uppercase tracking-tight">{item.title}</h3>
+        <div className="relative h-48 overflow-hidden text-gray-500 font-medium leading-relaxed text-lg">
           {item.content}
-          <div className="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-white to-transparent" />
+          <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-white via-white/80 to-transparent" />
         </div>
       </div>
-      <span className="mt-4 text-sky-600 hover:text-sky-800 font-semibold self-start">
-        Leer más &rarr;
-      </span>
+
+      <div className="relative z-10 mt-8 flex items-center gap-3">
+        <span className="text-sm font-black text-blue-600 uppercase tracking-widest group-hover:translate-x-2 transition-transform duration-300">
+          Descubrir más
+        </span>
+        <div className="w-8 h-[2px] bg-blue-600 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+      </div>
     </div>
   </div>
 );
@@ -52,43 +60,75 @@ const AboutSection: React.FC<AboutSectionProps> = ({ activeAboutModalId, setActi
   };
 
   return (
-    <section id="nosotros" className="py-16 bg-gray-50 overflow-hidden">
-      <div className="px-4 max-w-7xl mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-800">{config.sectionHeaders.about.title}</h2>
-          <p className="text-gray-600 mt-2">{config.sectionHeaders.about.subtitle}</p>
-        </div>
-      </div>
+    <section id="nosotros" className="py-24 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row items-center gap-16">
+          {/* Columna de Texto Introductorio */}
+          <div className="lg:w-2/5 space-y-8">
+            <div>
+              <span className="text-blue-600 font-black uppercase tracking-[0.2em] text-xs">Conócenos</span>
+              <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight mt-3 leading-tight">
+                {config.sectionHeaders.about.title}
+              </h2>
+              <div className="w-20 h-1.5 bg-blue-600 mt-6 rounded-full"></div>
+            </div>
+            <p className="text-xl text-gray-600 font-medium leading-relaxed italic border-l-4 border-blue-100 pl-6">
+              {config.sectionHeaders.about.subtitle}
+            </p>
+            <div className="pt-4 flex flex-wrap gap-4">
+              {/* Badges de confianza o hitos */}
+              <div className="bg-blue-50 px-4 py-2 rounded-xl flex items-center gap-2">
+                <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                <span className="text-xs font-bold text-blue-700 uppercase">Innovación</span>
+              </div>
+              <div className="bg-emerald-50 px-4 py-2 rounded-xl flex items-center gap-2">
+                <div className="w-2 h-2 bg-emerald-600 rounded-full"></div>
+                <span className="text-xs font-bold text-emerald-700 uppercase">Comunidad</span>
+              </div>
+              <div className="bg-purple-50 px-4 py-2 rounded-xl flex items-center gap-2">
+                <div className="w-2 h-2 bg-purple-600 rounded-full"></div>
+                <span className="text-xs font-bold text-purple-700 uppercase">Educación</span>
+              </div>
+            </div>
+          </div>
 
-      <div className="relative">
-        <div
-          ref={carouselRef}
-          className="flex overflow-x-auto snap-x snap-mandatory py-4 scrollbar-hide pl-4 sm:pl-8 md:pl-16"
-        >
-          {ABOUT_US_DATA.map(item => (
-            <CarouselCard
-              key={item.id}
-              item={item}
-              onSelect={() => setActiveAboutModalId(item.id)}
-            />
-          ))}
-        </div>
+          {/* Columna del Carrusel Refinado */}
+          <div className="lg:w-3/5 relative w-full translate-x-4 lg:translate-x-0">
+            <div
+              ref={carouselRef}
+              className="flex overflow-x-auto snap-x snap-mandatory py-8 scrollbar-hide gap-6"
+            >
+              {ABOUT_US_DATA.map(item => (
+                <CarouselCard
+                  key={item.id}
+                  item={item}
+                  onSelect={() => setActiveAboutModalId(item.id)}
+                />
+              ))}
+            </div>
 
-        <div className="hidden md:block">
-          <button
-            onClick={() => scroll('left')}
-            className="absolute top-1/2 left-4 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500 transition z-10"
-            aria-label="Anterior"
-          >
-            <ChevronLeftIcon className="h-6 w-6 text-brand-blue" />
-          </button>
-          <button
-            onClick={() => scroll('right')}
-            className="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500 transition z-10"
-            aria-label="Siguiente"
-          >
-            <ChevronRightIcon className="h-6 w-6 text-brand-blue" />
-          </button>
+            <div className="flex items-center gap-3 mt-8">
+              <button
+                onClick={() => scroll('left')}
+                className="w-12 h-12 flex items-center justify-center bg-gray-900 text-white rounded-2xl hover:bg-blue-600 transition-all shadow-xl shadow-gray-900/10 hover:shadow-blue-500/30"
+                aria-label="Anterior"
+              >
+                <ChevronLeftIcon className="h-6 w-6" />
+              </button>
+              <button
+                onClick={() => scroll('right')}
+                className="w-12 h-12 flex items-center justify-center bg-gray-900 text-white rounded-2xl hover:bg-blue-600 transition-all shadow-xl shadow-gray-900/10 hover:shadow-blue-500/30"
+                aria-label="Siguiente"
+              >
+                <ChevronRightIcon className="h-6 w-6" />
+              </button>
+              <div className="ml-auto flex gap-1">
+                {ABOUT_US_DATA.map((_, i) => (
+                  <div key={i} className="w-2 h-2 rounded-full bg-gray-200"></div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -98,16 +138,6 @@ const AboutSection: React.FC<AboutSectionProps> = ({ activeAboutModalId, setActi
           onClose={() => setActiveAboutModalId(null)}
         />
       )}
-
-      <style>{`
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-        }
-        .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-      `}</style>
     </section>
   );
 };

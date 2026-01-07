@@ -10,7 +10,8 @@ interface AdminDashboardProps {
     onLogout: () => void;
 }
 
-type AdminTab = 'overview' | 'content' | 'courses' | 'communal' | 'services' | 'settings';
+
+type AdminTab = 'overview' | 'content' | 'courses' | 'communal' | 'services' | 'users' | 'settings';
 
 // ════════════════════════════════════════════════════════════════════════════
 // 🎨 ICONOS SVG INLINE
@@ -67,6 +68,16 @@ const Icons = {
             <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0M12 12.75h.008v.008H12v-.008z" />
         </svg>
     ),
+    Users: () => (
+        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+        </svg>
+    ),
+    Check: () => (
+        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+    ),
 };
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -74,12 +85,12 @@ const Icons = {
 // ════════════════════════════════════════════════════════════════════════════
 const Card: React.FC<{ children: React.ReactNode; className?: string; title?: string; subtitle?: string; action?: React.ReactNode }> =
     ({ children, className = '', title, subtitle, action }) => (
-        <div className={`bg-white rounded-2xl border border-gray-100 shadow-sm ${className}`}>
+        <div className={`bg-white rounded-2xl border border-gray-200/60 shadow-sm transition-all duration-300 hover:shadow-md/10 ${className}`}>
             {(title || action) && (
-                <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+                <div className="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
                     <div>
-                        {title && <h3 className="text-lg font-semibold text-gray-900">{title}</h3>}
-                        {subtitle && <p className="text-sm text-gray-500 mt-0.5">{subtitle}</p>}
+                        {title && <h3 className="text-lg font-bold text-gray-900 tracking-tight">{title}</h3>}
+                        {subtitle && <p className="text-sm text-gray-500 mt-1 font-medium">{subtitle}</p>}
                     </div>
                     {action}
                 </div>
@@ -91,13 +102,13 @@ const Card: React.FC<{ children: React.ReactNode; className?: string; title?: st
 const Input: React.FC<{ label: string; value: string; onChange: (v: string) => void; type?: string; placeholder?: string; className?: string }> =
     ({ label, value, onChange, type = 'text', placeholder, className = '' }) => (
         <div className={className}>
-            <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">{label}</label>
+            <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2.5 ml-1">{label}</label>
             <input
                 type={type}
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder={placeholder}
-                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all outline-none"
+                className="w-full px-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl text-sm text-gray-900 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none placeholder:text-gray-400"
             />
         </div>
     );
@@ -110,7 +121,7 @@ const TextArea: React.FC<{ label: string; value: string; onChange: (v: string) =
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 rows={rows}
-                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all outline-none resize-none"
+                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-900 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all outline-none resize-none"
             />
         </div>
     );
@@ -122,9 +133,9 @@ const Select: React.FC<{ label: string; value: string; onChange: (v: string) => 
             <select
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
-                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all outline-none"
+                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-900 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all outline-none"
             >
-                {options.map(opt => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
+                {options.map(opt => <option key={opt.value} value={opt.value} className="bg-white text-gray-900">{opt.label}</option>)}
             </select>
         </div>
     );
@@ -150,13 +161,15 @@ const Button: React.FC<{ children: React.ReactNode; onClick?: () => void; varian
     };
 
 const StatCard: React.FC<{ label: string; value: string | number; icon: React.ReactNode; color: string }> = ({ label, value, icon, color }) => (
-    <div className={`bg-gradient-to-br ${color} rounded-2xl p-6 text-white`}>
+    <div className={`bg-white rounded-2xl p-6 border border-gray-100 shadow-sm transition-all hover:shadow-md group`}>
         <div className="flex items-center justify-between">
             <div>
-                <p className="text-white/80 text-sm font-medium">{label}</p>
-                <p className="text-3xl font-bold mt-1">{value}</p>
+                <p className="text-gray-400 text-xs font-bold uppercase tracking-widest">{label}</p>
+                <p className="text-3xl font-black mt-2 text-gray-900">{value}</p>
             </div>
-            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">{icon}</div>
+            <div className={`w-14 h-14 bg-gradient-to-br ${color} rounded-2xl flex items-center justify-center text-white shadow-lg shadow-current/10 group-hover:scale-110 transition-transform duration-300`}>
+                {icon}
+            </div>
         </div>
     </div>
 );
@@ -178,25 +191,45 @@ const CourseEditor: React.FC<{ course: StudyPathCourse; allCourses: StudyPathCou
         };
 
         return (
-            <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
-                <div className="px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-gray-50/50" onClick={() => setIsOpen(!isOpen)}>
-                    <div className="flex items-center gap-4">
-                        <img src={course.imageUrl} alt="" className="w-12 h-12 rounded-xl object-cover" />
+            <div className={`bg-white border rounded-2xl overflow-hidden transition-all duration-300 ${isOpen ? 'ring-2 ring-blue-500 shadow-xl border-transparent scale-[1.01]' : 'border-gray-100 hover:border-blue-200 hover:shadow-md'}`}>
+                <div className="px-6 py-5 flex items-center justify-between cursor-pointer group" onClick={() => setIsOpen(!isOpen)}>
+                    <div className="flex items-center gap-5">
+                        <div className="relative">
+                            <img src={course.imageUrl} alt="" className="w-14 h-14 rounded-2xl object-cover border border-gray-100 shadow-sm" />
+                            <div className="absolute -top-2 -right-2 w-6 h-6 bg-blue-600 text-white text-[10px] font-bold rounded-lg flex items-center justify-center border-2 border-white shadow-sm">
+                                {allCourses.indexOf(course) + 1}
+                            </div>
+                        </div>
                         <div>
-                            <h4 className="font-semibold text-gray-900">{course.title}</h4>
-                            <span className="text-xs px-2 py-0.5 bg-blue-50 text-blue-600 rounded-full font-medium">{course.stage}</span>
+                            <h4 className="font-bold text-gray-900 group-hover:text-blue-600 transition-colors">{course.title}</h4>
+                            <div className="flex items-center gap-2 mt-1.5">
+                                <span className="text-[10px] px-2 py-0.5 bg-blue-50 text-blue-600 rounded-lg font-black uppercase tracking-wider">{course.stage}</span>
+                                <span className="text-[10px] px-2 py-0.5 bg-gray-50 text-gray-400 rounded-lg font-bold uppercase tracking-wider">{course.category || 'Sin Categoría'}</span>
+                            </div>
                         </div>
                     </div>
-                    <ChevronDownIcon className={`w-5 h-5 text-gray-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                    <div className="flex items-center gap-4">
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${isOpen ? 'bg-blue-600 text-white rotate-180' : 'bg-gray-50 text-gray-400 group-hover:bg-blue-50 group-hover:text-blue-600'}`}>
+                            <ChevronDownIcon className="w-5 h-5" />
+                        </div>
+                    </div>
                 </div>
                 {isOpen && (
-                    <div className="px-5 py-5 border-t border-gray-100 bg-gray-50/30 grid md:grid-cols-2 gap-5">
-                        <Input label="Título" value={data.title} onChange={(v) => update('title', v)} />
-                        <Input label="URL de Imagen" value={data.imageUrl} onChange={(v) => update('imageUrl', v)} />
-                        <Select label="Etapa" value={data.stage} onChange={(v) => update('stage', v)}
-                            options={[{ value: 'Tronco Común', label: 'Tronco Común' }, { value: 'Introducción', label: 'Introducción' }, { value: 'Intermedio', label: 'Intermedio' }, { value: 'Avanzado', label: 'Avanzado' }]} />
-                        <Input label="Categoría" value={data.category || ''} onChange={(v) => update('category', v)} placeholder="Ej: Robótica" />
-                        <TextArea label="Objetivo" value={data.objective} onChange={(v) => update('objective', v)} className="md:col-span-2" />
+                    <div className="px-6 py-8 border-t border-gray-100 bg-gray-50/30 animate-fade-in-down">
+                        <div className="grid md:grid-cols-2 gap-8">
+                            <div className="space-y-6">
+                                <Input label="Título del Curso" value={data.title} onChange={(v) => update('title', v)} />
+                                <div className="grid grid-cols-2 gap-4">
+                                    <Select label="Etapa de Formación" value={data.stage} onChange={(v) => update('stage', v)}
+                                        options={[{ value: 'Tronco Común', label: 'Tronco Común' }, { value: 'Introducción', label: 'Introducción' }, { value: 'Intermedio', label: 'Intermedio' }, { value: 'Avanzado', label: 'Avanzado' }]} />
+                                    <Input label="Categoría" value={data.category || ''} onChange={(v) => update('category', v)} placeholder="Ej: Robótica" />
+                                </div>
+                                <Input label="URL de Imagen (Thumbnail)" value={data.imageUrl} onChange={(v) => update('imageUrl', v)} />
+                            </div>
+                            <div className="space-y-6">
+                                <TextArea label="Objetivo y Descripción" value={data.objective} onChange={(v) => update('objective', v)} rows={6} />
+                            </div>
+                        </div>
                     </div>
                 )}
             </div>
@@ -224,20 +257,17 @@ const PostEditor: React.FC<{ post: CommunalPost; onUpdate: (p: CommunalPost) => 
         let type: 'image' | 'video' = 'image';
         let platform: CommunalPost['platform'];
 
-        // Extraer URL de HTML embebido
         if (url.includes('<blockquote') || url.includes('<iframe')) {
             const match = url.match(/href=["'](https?:\/\/[^"']+)["']/) || url.match(/src=["']([^"']+)["']/);
             if (match) url = match[1];
         }
 
-        // Limpiar tracking params
         try {
             const u = new URL(url);
             ['utm_source', 'utm_campaign', 'igsh'].forEach(p => u.searchParams.delete(p));
             url = u.toString();
         } catch { }
 
-        // Detectar plataforma
         if (url.includes('youtube.com') || url.includes('youtu.be')) {
             type = 'video'; platform = 'youtube';
             const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
@@ -261,75 +291,67 @@ const PostEditor: React.FC<{ post: CommunalPost; onUpdate: (p: CommunalPost) => 
     };
 
     return (
-        <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
-            <div className="px-5 py-4 flex items-center justify-between">
-                <div className="flex items-center gap-4 cursor-pointer flex-1" onClick={() => setIsOpen(!isOpen)}>
-                    <div className="w-12 h-12 bg-gray-100 rounded-xl overflow-hidden flex items-center justify-center">
+        <div className={`bg-white border rounded-2xl overflow-hidden transition-all duration-300 ${isOpen ? 'ring-2 ring-blue-500 shadow-xl border-transparent scale-[1.01]' : 'border-gray-100 hover:border-blue-200 hover:shadow-md'}`}>
+            <div className="px-6 py-5 flex items-center justify-between">
+                <div className="flex items-center gap-5 cursor-pointer flex-1 group" onClick={() => setIsOpen(!isOpen)}>
+                    <div className="w-16 h-16 bg-gray-100 rounded-2xl overflow-hidden flex items-center justify-center border border-gray-100 shadow-inner shrink-0">
                         {data.type === 'image' && data.url ? <img src={data.url} className="w-full h-full object-cover" /> :
-                            <span className="text-[10px] font-bold text-gray-400">{data.platform?.toUpperCase() || 'VIDEO'}</span>}
+                            <div className="flex flex-col items-center gap-1 text-gray-400">
+                                <Icons.Content />
+                                <span className="text-[8px] font-black uppercase tracking-tighter">{data.platform || 'VIDEO'}</span>
+                            </div>
+                        }
                     </div>
                     <div>
-                        <h4 className="font-semibold text-gray-900">{data.title || 'Nuevo Post'}</h4>
-                        <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${data.type === 'video' ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'}`}>
-                            {data.platform || data.type}
-                        </span>
+                        <h4 className="font-bold text-gray-900 group-hover:text-blue-600 transition-colors">{data.title || 'Nueva Publicación'}</h4>
+                        <div className="flex items-center gap-3 mt-2">
+                            <span className={`text-[10px] px-2 py-0.5 rounded-lg font-black uppercase tracking-wider ${data.type === 'video' ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'}`}>
+                                {data.platform || data.type}
+                            </span>
+                            <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">{data.date || 'Sin Fecha'}</span>
+                        </div>
                     </div>
                 </div>
-                <div className="flex items-center gap-2">
-                    <Button variant="danger" size="sm" onClick={() => onDelete(post.id)} icon={<Icons.Trash />}>Eliminar</Button>
-                    <ChevronDownIcon className={`w-5 h-5 text-gray-400 transition-transform cursor-pointer ${isOpen ? 'rotate-180' : ''}`} onClick={() => setIsOpen(!isOpen)} />
+                <div className="flex items-center gap-4">
+                    <button onClick={() => onDelete(post.id)} className="p-2.5 text-gray-300 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all">
+                        <Icons.Trash />
+                    </button>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${isOpen ? 'bg-blue-600 text-white rotate-180' : 'bg-gray-50 text-gray-400 group-hover:bg-blue-50 group-hover:text-blue-600'}`} onClick={() => setIsOpen(!isOpen)}>
+                        <ChevronDownIcon className="w-5 h-5" />
+                    </div>
                 </div>
             </div>
             {isOpen && (
-                <div className="px-5 py-5 border-t border-gray-100 bg-gray-50/30 grid md:grid-cols-2 gap-5">
-                    <Input label="Título" value={data.title} onChange={(v) => update('title', v)} />
-                    <Input label="Fecha" value={data.date} onChange={(v) => update('date', v)} type="date" />
-                    <div className="md:col-span-2">
-                        <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">URL / Link</label>
-                        <div className="relative">
-                            <input value={data.url} onChange={(e) => update('url', e.target.value)} onBlur={parseUrl}
-                                placeholder="Pega el link de YouTube, Instagram, TikTok o imagen..."
-                                className="w-full px-4 py-2.5 pr-12 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all outline-none" />
-                            {loading && <div className="absolute right-4 top-3"><div className="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div></div>}
-                        </div>
-                        {data.aspectRatio && <p className="text-xs text-gray-400 mt-1">✓ Detectado: {data.platform || data.type}</p>}
-                    </div>
-                    <TextArea label="Descripción" value={data.description} onChange={(v) => update('description', v)} className="md:col-span-2" rows={3} />
-                    {data.url && (
-                        <div className="md:col-span-2 flex justify-center">
-                            <div
-                                className="bg-gray-900 rounded-xl overflow-hidden"
-                                style={{
-                                    width: data.aspectRatio && data.aspectRatio < 1 ? '280px' : '100%',
-                                    maxWidth: '100%',
-                                    aspectRatio: data.aspectRatio ? String(data.aspectRatio) : 'auto'
-                                }}
-                            >
-                                {data.type === 'image' ? (
-                                    <img
-                                        src={data.url}
-                                        className="w-full h-auto object-contain rounded-xl"
-                                        style={{ maxHeight: '500px' }}
-                                        onLoad={(e) => {
-                                            const img = e.target as HTMLImageElement;
-                                            const parent = img.parentElement;
-                                            if (parent && img.naturalWidth && img.naturalHeight) {
-                                                parent.style.aspectRatio = String(img.naturalWidth / img.naturalHeight);
-                                            }
-                                        }}
-                                    />
-                                ) : (
-                                    <iframe
-                                        src={data.url}
-                                        className="w-full h-full"
-                                        style={{ minHeight: data.aspectRatio && data.aspectRatio < 1 ? '500px' : '315px' }}
-                                        allow="accelerometer; autoplay; encrypted-media"
-                                        allowFullScreen
-                                    />
-                                )}
+                <div className="px-6 py-8 border-t border-gray-100 bg-gray-50/30 animate-fade-in-down">
+                    <div className="grid md:grid-cols-2 gap-8">
+                        <div className="space-y-6">
+                            <Input label="Título de la Publicación" value={data.title} onChange={(v) => update('title', v)} />
+                            <Input label="Fecha de Publicación" value={data.date} onChange={(v) => update('date', v)} type="date" />
+                            <div>
+                                <label className="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-3 ml-1">Origen del Contenido (URL)</label>
+                                <div className="relative">
+                                    <input value={data.url} onChange={(e) => update('url', e.target.value)} onBlur={parseUrl}
+                                        placeholder="Link de YouTube, Instagram, TikTok o Imagen..."
+                                        className="w-full px-5 py-3.5 pr-12 bg-white border border-gray-200 rounded-xl text-sm focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none" />
+                                    {loading && <div className="absolute right-4 top-1/2 -translate-y-1/2"><div className="w-5 h-5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div></div>}
+                                </div>
+                                {data.platform && <p className="text-[10px] text-blue-500 font-bold mt-2 ml-1 uppercase tracking-widest">✓ Detectado: {data.platform}</p>}
                             </div>
                         </div>
-                    )}
+                        <div className="space-y-6">
+                            <TextArea label="Pie de Foto / Descripción" value={data.description} onChange={(v) => update('description', v)} rows={5} />
+
+                            {data.url && (
+                                <div className="rounded-2xl overflow-hidden border border-gray-200 bg-black aspect-video flex items-center justify-center shadow-lg">
+                                    {data.type === 'image' ? (
+                                        <img src={data.url} className="w-full h-full object-contain" alt="Vista previa" />
+                                    ) : (
+                                        <iframe src={data.url} className="w-full h-full" allowFullScreen />
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                    </div>
                 </div>
             )}
         </div>
@@ -424,9 +446,9 @@ const ServiceEditor: React.FC<{ service: Service; onUpdate: (s: Service) => void
     return (
         <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
             <div className="px-5 py-4 flex items-center justify-between">
-                <div className="flex items-center gap-4 cursor-pointer flex-1" onClick={() => setIsOpen(!isOpen)}>
-                    <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center text-white">
-                        <IconComponent className="w-6 h-6" />
+                <div className="flex items-center gap-5 cursor-pointer flex-1 group" onClick={() => setIsOpen(!isOpen)}>
+                    <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-blue-400 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-blue-500/20 group-hover:scale-110 transition-transform">
+                        <IconComponent className="w-8 h-8" />
                     </div>
                     <div>
                         <h4 className="font-semibold text-gray-900">{data.title || 'Nuevo Servicio'}</h4>
@@ -513,10 +535,53 @@ const ServiceEditor: React.FC<{ service: Service; onUpdate: (s: Service) => void
 // ════════════════════════════════════════════════════════════════════════════
 const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
     const { config, updateConfig } = useSiteConfig();
+
     const [formData, setFormData] = useState<SiteConfig>(config);
-    const [activeTab, setActiveTab] = useState<AdminTab>('overview');
     const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
     const [sidebarOpen, setSidebarOpen] = useState(true);
+
+    // 🗺️ Mapeo de rutas a pestañas
+    const routeToTab: Record<string, AdminTab> = {
+        '/admin': 'overview',
+        '/admin/': 'overview',
+        '/admin/contenidoweb': 'content',
+        '/admin/cursos': 'courses',
+        '/admin/asistenciacomunal': 'communal',
+        '/admin/servicios': 'services',
+        '/admin/usuarios': 'users',
+        '/admin/configuracion': 'settings',
+    };
+
+    const tabToRoute: Record<AdminTab, string> = {
+        overview: '/admin',
+        content: '/admin/contenidoweb',
+        courses: '/admin/cursos',
+        communal: '/admin/asistenciacomunal',
+        services: '/admin/servicios',
+        users: '/admin/usuarios',
+        settings: '/admin/configuracion',
+    };
+
+    const [activeTab, setActiveTab] = useState<AdminTab>(() => {
+        const path = window.location.pathname;
+        return routeToTab[path] || 'overview';
+    });
+
+    useEffect(() => {
+        const handleRoute = () => {
+            const path = window.location.pathname;
+            if (routeToTab[path]) {
+                setActiveTab(routeToTab[path]);
+            }
+        };
+        window.addEventListener('popstate', handleRoute);
+        return () => window.removeEventListener('popstate', handleRoute);
+    }, []);
+
+    const changeTab = (tab: AdminTab) => {
+        setActiveTab(tab);
+        window.history.pushState({}, '', tabToRoute[tab]);
+    };
 
     useEffect(() => { setFormData(config); }, [config]);
 
@@ -552,90 +617,168 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
         setFormData(prev => ({ ...prev, services: [newService, ...prev.services] }));
     };
 
+    const addUser = () => {
+        const newUser = {
+            id: `user-${Date.now()}`,
+            name: '',
+            email: '',
+            role: 'editor' as const,
+            status: 'active' as const,
+            createdAt: new Date().toISOString()
+        };
+        setFormData(prev => ({ ...prev, users: [newUser, ...(prev.users || [])] }));
+    };
+
     const navItems = [
         { id: 'overview', label: 'Panel General', icon: <Icons.Dashboard /> },
         { id: 'content', label: 'Contenido Web', icon: <Icons.Content /> },
         { id: 'courses', label: 'Cursos', icon: <Icons.Course /> },
         { id: 'communal', label: 'Asistencia Comunal', icon: <Icons.Community /> },
         { id: 'services', label: 'Servicios', icon: <Icons.Services /> },
+        { id: 'users', label: 'Usuarios', icon: <Icons.Users /> },
         { id: 'settings', label: 'Configuración', icon: <Icons.Settings /> },
     ] as const;
 
     return (
         <div className="flex h-screen bg-gradient-to-br from-gray-50 to-gray-100">
             {/* Sidebar */}
-            <aside className={`${sidebarOpen ? 'w-64' : 'w-20'} bg-white border-r border-gray-100 flex flex-col transition-all duration-300`}>
-                <div className="h-16 flex items-center justify-center border-b border-gray-100 px-4">
-                    {sidebarOpen ? <Logo /> : <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold">B</div>}
+            <aside className={`${sidebarOpen ? 'w-72' : 'w-24'} bg-white border-r border-gray-200/60 flex flex-col transition-all duration-500 ease-in-out z-20 shadow-2xl shadow-gray-200/20`}>
+                <div className="h-20 flex items-center justify-center border-b border-gray-100 flex-shrink-0">
+                    {sidebarOpen ? (
+                        <div className="flex items-center gap-3 animate-fade-in px-6 w-full">
+                            <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                                <Icons.Dashboard />
+                            </div>
+                            <span className="font-black text-xl text-gray-900 tracking-tighter uppercase">Admin<span className="text-blue-600">Panel</span></span>
+                        </div>
+                    ) : (
+                        <div className="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30 group hover:scale-110 transition-transform">
+                            <Icons.Dashboard />
+                        </div>
+                    )}
                 </div>
-                <nav className="flex-1 p-3 space-y-1">
+                <nav className="flex-1 p-4 space-y-2 overflow-y-auto custom-scrollbar">
                     {navItems.map(item => (
-                        <button key={item.id} onClick={() => setActiveTab(item.id)}
-                            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all ${activeTab === item.id ? 'bg-blue-50 text-blue-600' : 'text-gray-600 hover:bg-gray-50'}`}>
-                            {item.icon}
-                            {sidebarOpen && <span>{item.label}</span>}
+                        <button
+                            key={item.id}
+                            onClick={() => changeTab(item.id)}
+                            className={`w-full flex items-center gap-4 px-4 py-4 rounded-2xl font-bold transition-all group relative ${activeTab === item.id
+                                ? 'bg-blue-600 text-white shadow-xl shadow-blue-500/30'
+                                : 'text-gray-400 hover:bg-gray-50 hover:text-gray-900'}`}
+                        >
+                            <div className={`shrink-0 transition-transform duration-300 ${activeTab === item.id ? 'scale-110' : 'group-hover:scale-110'}`}>
+                                {item.icon}
+                            </div>
+                            {sidebarOpen && <span className="text-sm tracking-wide transition-all duration-300 uppercase font-black">{item.label}</span>}
+                            {activeTab === item.id && !sidebarOpen && (
+                                <div className="absolute left-full ml-4 px-3 py-1.5 bg-gray-900 text-white text-[10px] font-black rounded-lg whitespace-nowrap z-50 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-widest">
+                                    {item.label}
+                                </div>
+                            )}
                         </button>
                     ))}
                 </nav>
-                <div className="p-3 border-t border-gray-100">
-                    <button onClick={onLogout} className="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-red-500 hover:bg-red-50 transition-all">
-                        <Icons.Logout />{sidebarOpen && <span>Cerrar Sesión</span>}
+                <div className="p-4 border-t border-gray-100 mt-auto">
+                    <button
+                        onClick={onLogout}
+                        className={`w-full flex items-center gap-4 px-4 py-4 rounded-2xl font-black transition-all text-red-400 hover:bg-red-50 hover:text-red-600 group ${!sidebarOpen && 'justify-center'}`}
+                    >
+                        <Icons.Logout />
+                        {sidebarOpen && <span className="text-sm uppercase tracking-wide">Cerrar Sesión</span>}
                     </button>
                 </div>
             </aside>
 
             {/* Main Content */}
-            <main className="flex-1 flex flex-col overflow-hidden">
-                {/* Top Bar */}
-                <header className="h-16 bg-white border-b border-gray-100 flex items-center justify-between px-6">
-                    <div className="flex items-center gap-4">
-                        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-2 hover:bg-gray-100 rounded-lg">
-                            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
+            <main className="flex-1 flex flex-col overflow-hidden bg-gray-50">
+                <header className="h-20 bg-white border-b border-gray-100 flex items-center justify-between px-8 z-10">
+                    <div className="flex items-center gap-6">
+                        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="w-10 h-10 flex items-center justify-center hover:bg-gray-50 rounded-xl text-gray-400 transition-colors">
+                            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 6h16M4 12h16M4 18h16" /></svg>
                         </button>
-                        <h1 className="text-xl font-bold text-gray-900">{navItems.find(n => n.id === activeTab)?.label}</h1>
+                        <div>
+                            <h1 className="text-2xl font-black text-gray-900 tracking-tight uppercase">{navItems.find(n => n.id === activeTab)?.label}</h1>
+                            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-0.5">Gestión de Biblioteca Virtual</p>
+                        </div>
                     </div>
-                    <Button onClick={handleSave} disabled={saveStatus === 'saving'} icon={<Icons.Save />}>
-                        {saveStatus === 'saving' ? 'Guardando...' : saveStatus === 'saved' ? '¡Guardado!' : 'Guardar Cambios'}
-                    </Button>
+                    <div className="flex items-center gap-4">
+                        <div className={`flex items-center gap-2 px-4 py-2 rounded-xl border transition-all duration-500 ${saveStatus === 'saved' ? 'border-emerald-100 bg-emerald-50 text-emerald-600' : 'border-blue-50 bg-blue-50/50 text-blue-600'}`}>
+                            <div className={`w-2 h-2 rounded-full ${saveStatus === 'saving' ? 'bg-blue-600 animate-ping' : saveStatus === 'saved' ? 'bg-emerald-600' : 'bg-blue-600'}`} />
+                            <span className="text-[10px] font-black uppercase tracking-widest">
+                                {saveStatus === 'saving' ? 'Sincronizando...' : saveStatus === 'saved' ? 'Cambios Guardados' : 'Sistema en Línea'}
+                            </span>
+                        </div>
+                        <Button
+                            onClick={handleSave}
+                            disabled={saveStatus === 'saving'}
+                            icon={saveStatus === 'saved' ? <Icons.Check /> : <Icons.Save />}
+                            variant={saveStatus === 'saved' ? 'success' : 'primary'}
+                            size="lg"
+                            className="shadow-xl shadow-blue-500/20"
+                        >
+                            {saveStatus === 'saving' ? 'Guardando...' : saveStatus === 'saved' ? '¡Actualizado!' : 'Guardar Cambios'}
+                        </Button>
+                    </div>
                 </header>
 
+
+
                 {/* Content Area */}
-                <div className="flex-1 overflow-y-auto p-6">
+                <div className="flex-1 overflow-y-auto p-6 scrollbar-thin scrollbar-thumb-gray-200">
                     {/* Overview Tab */}
                     {activeTab === 'overview' && (
-                        <div className="space-y-6">
-                            <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                                <StatCard label="Cursos Activos" value={formData.courses.length} icon={<Icons.Course />} color="from-blue-500 to-blue-600" />
-                                <StatCard label="Publicaciones" value={formData.communalPosts.length} icon={<Icons.Community />} color="from-purple-500 to-purple-600" />
-                                <StatCard label="Servicios" value={formData.services?.length || 0} icon={<Icons.Services />} color="from-green-500 to-green-600" />
-                                <StatCard label="Videos" value={formData.communalPosts.filter(p => p.type === 'video').length} icon={<Icons.Content />} color="from-pink-500 to-pink-600" />
-                                <StatCard label="Imágenes" value={formData.communalPosts.filter(p => p.type === 'image').length} icon={<Icons.Dashboard />} color="from-teal-500 to-teal-600" />
+                        <div className="space-y-8 animate-fade-in-up">
+                            {/* Stats Grid */}
+                            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                                <StatCard label="Cursos" value={formData.courses.length} icon={<Icons.Course />} color="from-blue-600 to-blue-400" />
+                                <StatCard label="Contenido" value={formData.communalPosts.length} icon={<Icons.Community />} color="from-indigo-600 to-indigo-400" />
+                                <StatCard label="Servicios" value={formData.services?.length || 0} icon={<Icons.Services />} color="from-emerald-600 to-emerald-400" />
+                                <StatCard label="Usuarios" value={formData.users?.length || 0} icon={<Icons.Users />} color="from-orange-600 to-orange-400" />
                             </div>
-                            <div className="grid lg:grid-cols-2 gap-6">
-                                <Card title="Accesos Rápidos" subtitle="Navega entre secciones">
-                                    <div className="grid grid-cols-2 gap-3">
-                                        {navItems.slice(1).map(item => (
-                                            <button key={item.id} onClick={() => setActiveTab(item.id)}
-                                                className="flex items-center gap-3 p-4 rounded-xl bg-gray-50 hover:bg-gray-100 transition-colors text-left">
-                                                <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center shadow-sm">{item.icon}</div>
-                                                <span className="font-medium text-gray-700">{item.label}</span>
+
+                            <div className="grid lg:grid-cols-3 gap-8">
+                                <Card title="Panel de Control" subtitle="Acceso rápido a las tareas de gestión" className="lg:col-span-2">
+                                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                                        {navItems.slice(1, 7).map(item => (
+                                            <button
+                                                key={item.id}
+                                                onClick={() => changeTab(item.id)}
+                                                className="flex flex-col items-center gap-4 p-6 rounded-2xl bg-gray-50/50 border border-gray-100 hover:border-blue-200 hover:bg-blue-50/30 transition-all group"
+                                            >
+                                                <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-gray-50 text-blue-600 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+                                                    {item.icon}
+                                                </div>
+                                                <span className="font-bold text-gray-700 text-sm group-hover:text-blue-700 transition-colors uppercase tracking-wider">{item.label}</span>
                                             </button>
                                         ))}
                                     </div>
                                 </Card>
-                                <Card title="Últimas Publicaciones" subtitle="Asistencia Comunal">
-                                    <div className="space-y-3">
-                                        {formData.communalPosts.slice(0, 3).map(post => (
-                                            <div key={post.id} className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-                                                <div className="w-10 h-10 bg-gray-200 rounded-lg overflow-hidden">
-                                                    {post.type === 'image' && post.url && <img src={post.url} className="w-full h-full object-cover" />}
+
+                                <Card title="Actividad Reciente" subtitle="Resumen de publicaciones">
+                                    <div className="space-y-4">
+                                        {formData.communalPosts.slice(0, 4).map(post => (
+                                            <div key={post.id} className="flex items-center gap-4 p-3 hover:bg-gray-50 rounded-2xl transition-colors border border-transparent hover:border-gray-100">
+                                                <div className="w-12 h-12 bg-gray-100 rounded-xl overflow-hidden shrink-0 border border-gray-200">
+                                                    {post.type === 'image' && post.url ? (
+                                                        <img src={post.url} className="w-full h-full object-cover" alt="" />
+                                                    ) : (
+                                                        <div className="w-full h-full flex items-center justify-center text-gray-400">
+                                                            <Icons.Content />
+                                                        </div>
+                                                    )}
                                                 </div>
                                                 <div className="flex-1 min-w-0">
-                                                    <p className="font-medium text-gray-900 truncate">{post.title || 'Sin título'}</p>
-                                                    <p className="text-xs text-gray-500">{post.date}</p>
+                                                    <p className="font-bold text-gray-900 truncate text-sm">{post.title || 'Sin título'}</p>
+                                                    <div className="flex items-center gap-2 mt-1">
+                                                        <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold uppercase ${post.type === 'video' ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'}`}>
+                                                            {post.type}
+                                                        </span>
+                                                        <span className="text-[10px] text-gray-400 font-medium">{post.date}</span>
+                                                    </div>
                                                 </div>
                                             </div>
                                         ))}
+                                        <Button variant="ghost" className="w-full text-xs" onClick={() => changeTab('communal')}>Ver todas las publicaciones</Button>
                                     </div>
                                 </Card>
                             </div>
@@ -644,25 +787,36 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
 
                     {/* Content Tab */}
                     {activeTab === 'content' && (
-                        <div className="grid lg:grid-cols-2 gap-6">
-                            <Card title="Información de Contacto" subtitle="Datos de la institución">
-                                <div className="space-y-4">
-                                    <Input label="Teléfono" value={formData.contact.phone} onChange={(v) => handleChange('contact', 'phone', v)} />
-                                    <Input label="Email" value={formData.contact.email} onChange={(v) => handleChange('contact', 'email', v)} />
-                                    <Input label="WhatsApp" value={formData.contact.whatsapp} onChange={(v) => handleChange('contact', 'whatsapp', v)} />
-                                </div>
-                            </Card>
-                            <Card title="Redes Sociales" subtitle="Enlaces a perfiles">
-                                <div className="space-y-4">
-                                    <Input label="Facebook" value={formData.socials.facebook} onChange={(v) => handleChange('socials', 'facebook', v)} />
-                                    <Input label="Instagram" value={formData.socials.instagram} onChange={(v) => handleChange('socials', 'instagram', v)} />
-                                    <Input label="YouTube" value={formData.socials.youtube} onChange={(v) => handleChange('socials', 'youtube', v)} />
-                                    <Input label="TikTok" value={formData.socials.tiktok} onChange={(v) => handleChange('socials', 'tiktok', v)} />
-                                </div>
-                            </Card>
-                            <Card title="Sección Hero" subtitle="Portada principal" className="lg:col-span-2">
-                                <Input label="URL de Imagen de Fondo" value={formData.hero.backgroundImage} onChange={(v) => handleChange('hero', 'backgroundImage', v)} />
-                            </Card>
+                        <div className="grid lg:grid-cols-3 gap-8 animate-fade-in-up">
+                            <div className="lg:col-span-2 space-y-8">
+                                <Card title="Información Institucional" subtitle="Datos básicos de contacto de las sedes">
+                                    <div className="grid md:grid-cols-2 gap-6">
+                                        <Input label="Teléfono General" value={formData.contact.phone} onChange={(v) => handleChange('contact', 'phone', v)} />
+                                        <Input label="Correo Electrónico" value={formData.contact.email} onChange={(v) => handleChange('contact', 'email', v)} />
+                                        <Input label="WhatsApp Directo" value={formData.contact.whatsapp} onChange={(v) => handleChange('contact', 'whatsapp', v)} className="md:col-span-2" />
+                                    </div>
+                                </Card>
+                                <Card title="Imagen Institucional" subtitle="Gestión de banners y portadas">
+                                    <div className="space-y-6">
+                                        <Input label="Portada Principal (URL Hero)" value={formData.hero.backgroundImage} onChange={(v) => handleChange('hero', 'backgroundImage', v)} />
+                                        {formData.hero.backgroundImage && (
+                                            <div className="mt-4 rounded-2xl overflow-hidden border border-gray-200 aspect-video bg-gray-100">
+                                                <img src={formData.hero.backgroundImage} className="w-full h-full object-cover" alt="Vista previa hero" />
+                                            </div>
+                                        )}
+                                    </div>
+                                </Card>
+                            </div>
+                            <div className="space-y-8">
+                                <Card title="Redes Sociales" subtitle="Presencia digital">
+                                    <div className="space-y-5">
+                                        <Input label="Facebook" value={formData.socials.facebook} onChange={(v) => handleChange('socials', 'facebook', v)} />
+                                        <Input label="Instagram" value={formData.socials.instagram} onChange={(v) => handleChange('socials', 'instagram', v)} />
+                                        <Input label="YouTube" value={formData.socials.youtube} onChange={(v) => handleChange('socials', 'youtube', v)} />
+                                        <Input label="TikTok" value={formData.socials.tiktok} onChange={(v) => handleChange('socials', 'tiktok', v)} />
+                                    </div>
+                                </Card>
+                            </div>
                         </div>
                     )}
 
@@ -752,26 +906,145 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                         </div>
                     )}
 
-                    {/* Settings Tab */}
-                    {activeTab === 'settings' && (
-                        <div className="grid lg:grid-cols-2 gap-6">
-                            <Card title="Títulos de Secciones" subtitle="Personaliza los encabezados">
-                                <div className="space-y-6">
-                                    {(['courses', 'about', 'locations', 'communal', 'services'] as const).map(section => (
-                                        <div key={section} className="space-y-3 pb-4 border-b border-gray-100 last:border-0">
-                                            <p className="text-xs font-bold text-gray-400 uppercase">{section === 'courses' ? 'Cursos' : section === 'about' ? 'Nosotros' : section === 'locations' ? 'Sedes' : section === 'communal' ? 'Comunal' : 'Servicios'}</p>
-                                            <Input label="Título" value={formData.sectionHeaders[section]?.title || ''} onChange={(v) => handleNestedChange('sectionHeaders', section, 'title', v)} />
-                                            <TextArea label="Subtítulo" value={formData.sectionHeaders[section]?.subtitle || ''} onChange={(v) => handleNestedChange('sectionHeaders', section, 'subtitle', v)} rows={2} />
+                    {/* Multi-Tab Render logic continues... */}
+                    {/* Services Tab ends here */}
+
+                    {/* Users Tab */}
+                    {activeTab === 'users' && (
+                        <div className="space-y-8 animate-fade-in-up">
+                            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 px-2">
+                                <div>
+                                    <h2 className="text-2xl font-black text-gray-900 tracking-tight">Administración de Usuarios</h2>
+                                    <p className="text-sm text-gray-500 font-medium">Control de accesos y roles del sistema</p>
+                                </div>
+                                <Button onClick={addUser} icon={<Icons.Plus />} size="lg">Agregar Usuario</Button>
+                            </div>
+
+                            <Card className="overflow-hidden border-none shadow-xl shadow-gray-200/50">
+                                <div className="overflow-x-auto -mx-6">
+                                    <table className="w-full text-left border-collapse">
+                                        <thead>
+                                            <tr className="bg-gray-50/50">
+                                                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Identidad</th>
+                                                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Rol Asignado</th>
+                                                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Estado</th>
+                                                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] text-right">Mantenimiento</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-gray-100">
+                                            {(formData.users || []).map(user => (
+                                                <tr key={user.id} className="group hover:bg-blue-50/20 transition-all">
+                                                    <td className="px-8 py-6">
+                                                        <div className="flex items-center gap-5">
+                                                            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 text-blue-600 flex items-center justify-center font-black text-lg border border-blue-200 group-hover:scale-110 transition-transform">
+                                                                {user.name ? user.name.charAt(0).toUpperCase() : '?'}
+                                                            </div>
+                                                            <div className="flex flex-col gap-1 min-w-[200px]">
+                                                                <input
+                                                                    className="bg-transparent border-none p-0 font-bold text-gray-900 focus:ring-0 w-full text-base placeholder:text-gray-300"
+                                                                    value={user.name}
+                                                                    onChange={(e) => setFormData(p => ({ ...p, users: p.users?.map(u => u.id === user.id ? { ...u, name: e.target.value } : u) }))}
+                                                                    placeholder="Nombre del usuario..."
+                                                                />
+                                                                <input
+                                                                    className="bg-transparent border-none p-0 text-sm text-gray-400 focus:ring-0 w-full font-medium"
+                                                                    value={user.email}
+                                                                    onChange={(e) => setFormData(p => ({ ...p, users: p.users?.map(u => u.id === user.id ? { ...u, email: e.target.value } : u) }))}
+                                                                    placeholder="Correo electrónico..."
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td className="px-8 py-6">
+                                                        <div className="inline-block relative">
+                                                            <select
+                                                                className="appearance-none bg-gray-100 border-none text-xs font-bold text-gray-600 pl-4 pr-10 py-2.5 rounded-xl focus:ring-2 focus:ring-blue-500/20 cursor-pointer uppercase tracking-wider"
+                                                                value={user.role}
+                                                                onChange={(e) => setFormData(p => ({ ...p, users: p.users?.map(u => u.id === user.id ? { ...u, role: e.target.value as any } : u) }))}
+                                                            >
+                                                                <option value="admin">ADMINISTRADOR</option>
+                                                                <option value="editor">EDITOR WEB</option>
+                                                            </select>
+                                                            <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+                                                                <ChevronDownIcon className="w-4 h-4" />
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td className="px-8 py-6">
+                                                        <button
+                                                            onClick={() => setFormData(p => ({ ...p, users: p.users?.map(u => u.id === user.id ? { ...u, status: u.status === 'active' ? 'suspended' : 'active' } : u) }))}
+                                                            className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${user.status === 'active'
+                                                                ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
+                                                                : 'bg-red-100 text-red-700 hover:bg-red-200'
+                                                                }`}
+                                                        >
+                                                            {user.status === 'active' ? '● Activo' : '○ Suspendido'}
+                                                        </button>
+                                                    </td>
+                                                    <td className="px-8 py-6 text-right">
+                                                        <button
+                                                            onClick={() => { if (confirm('¿Eliminar usuario definitivamente?')) setFormData(p => ({ ...p, users: p.users?.filter(u => u.id !== user.id) })) }}
+                                                            className="p-3 text-gray-300 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all"
+                                                        >
+                                                            <Icons.Trash />
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                    {(formData.users || []).length === 0 && (
+                                        <div className="py-20 text-center flex flex-col items-center gap-4">
+                                            <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center text-gray-300">
+                                                <Icons.Users />
+                                            </div>
+                                            <p className="text-gray-400 font-bold uppercase tracking-wider text-sm">No hay usuarios registrados en el sistema</p>
                                         </div>
-                                    ))}
+                                    )}
                                 </div>
                             </Card>
                         </div>
                     )}
+
+                    {/* Settings Tab */}
+                    {activeTab === 'settings' && (
+                        <div className="space-y-8 animate-fade-in-up max-w-4xl mx-auto">
+                            <div className="px-2">
+                                <h2 className="text-2xl font-black text-gray-900 tracking-tight">Estructura Global</h2>
+                                <p className="text-sm text-gray-500 font-medium">Personaliza los encabezados de todas las secciones del sitio</p>
+                            </div>
+
+                            <div className="space-y-6">
+                                {(['courses', 'about', 'locations', 'communal', 'services'] as const).map(section => (
+                                    <Card
+                                        key={section}
+                                        title={section === 'courses' ? 'Sección de Cursos' : section === 'about' ? 'Sección Nosotros' : section === 'locations' ? 'Sección Sedes' : section === 'communal' ? 'Sección Comunal' : 'Sección Servicios'}
+                                        subtitle={`Textos principales para la sección de ${section}`}
+                                    >
+                                        <div className="grid md:grid-cols-3 gap-8">
+                                            <div className="md:col-span-1">
+                                                <Input
+                                                    label="Título Principal"
+                                                    value={formData.sectionHeaders[section]?.title || ''}
+                                                    onChange={(v) => handleNestedChange('sectionHeaders', section, 'title', v)}
+                                                />
+                                            </div>
+                                            <div className="md:col-span-2">
+                                                <TextArea
+                                                    label="Subtítulo / Introducción"
+                                                    value={formData.sectionHeaders[section]?.subtitle || ''}
+                                                    onChange={(v) => handleNestedChange('sectionHeaders', section, 'subtitle', v)}
+                                                    rows={2}
+                                                />
+                                            </div>
+                                        </div>
+                                    </Card>
+                                ))}
+                            </div>
+                        </div>
+                    )}
                 </div>
             </main>
-
-            <style>{`@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}`}</style>
         </div>
     );
 };

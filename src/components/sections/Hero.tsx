@@ -40,32 +40,34 @@ const Hero: React.FC = () => {
 
       {/* Contenido Hero */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left w-full">
-        <div className="md:w-2/3 lg:w-1/2 space-y-8 animate-fade-in-up">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-sky-400/20 border border-sky-400/30 text-sky-200 font-semibold text-sm tracking-wide uppercase backdrop-blur-sm">
-            Educación para el Futuro
-          </span>
+        <div className="md:w-3/4 lg:w-3/5 space-y-10 animate-fade-in-up">
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-xl transition-all hover:bg-white/20 group cursor-default">
+            <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+            <span className="text-white font-black text-[10px] uppercase tracking-[0.3em]">Educación para el Futuro</span>
+          </div>
 
-          <h1 className="text-4xl md:text-5xl lg:text-7xl font-extrabold text-white tracking-tight leading-tight drop-shadow-lg">
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white tracking-tighter leading-[0.9] drop-shadow-2xl">
             Tu Futuro <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-teal-300">Tecnológico</span> <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">Tecnológico</span> <br />
             Comienza Aquí
           </h1>
 
-          <p className="text-lg md:text-xl text-gray-200 font-light leading-relaxed max-w-xl shadow-black drop-shadow-md">
-            Únete a la red de conocimiento más grande de Aragua. Fórmate en programación, robótica, diseño y más con expertos calificados.
+          <p className="text-xl md:text-2xl text-gray-100 font-medium leading-relaxed max-w-2xl drop-shadow-lg opacity-90">
+            Únete a la red de conocimiento más grande de Aragua. Fórmate con expertos en las áreas más demandadas del mercado global.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 pt-4">
+          <div className="flex flex-col sm:flex-row items-center gap-6 pt-6">
             <button
               onClick={handleScrollToCourses}
-              className="w-full sm:w-auto px-8 py-4 bg-white text-brand-blue font-bold rounded-full shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] hover:bg-gray-50 transform hover:-translate-y-1 transition-all duration-300"
+              className="group relative w-full sm:w-auto px-10 py-5 bg-white text-gray-900 font-black uppercase tracking-widest text-xs rounded-2xl shadow-2xl shadow-white/10 hover:shadow-sky-500/40 hover:-translate-y-1 transition-all duration-500 overflow-hidden"
             >
-              Explorar Cursos
+              <div className="absolute inset-0 bg-gradient-to-r from-sky-400 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <span className="relative z-10 group-hover:text-white transition-colors duration-500">Explorar Cursos</span>
             </button>
             <a
               href="#ubicacion"
               onClick={handleScrollToLocations}
-              className="w-full sm:w-auto px-8 py-4 bg-transparent border-2 border-white/30 text-white font-semibold rounded-full hover:bg-white/10 hover:border-white transition-all duration-300 backdrop-blur-sm"
+              className="w-full sm:w-auto px-10 py-5 bg-transparent border-2 border-white/20 text-white font-black uppercase tracking-widest text-xs rounded-2xl hover:bg-white/10 hover:border-white transition-all duration-500 backdrop-blur-sm"
             >
               Nuestras Sedes
             </a>
@@ -77,16 +79,6 @@ const Hero: React.FC = () => {
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
         <ChevronDownIcon className="h-8 w-8 opacity-70" />
       </div>
-
-      <style>{`
-        @keyframes fadeInUp {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in-up {
-          animation: fadeInUp 0.8s ease-out forwards;
-        }
-      `}</style>
     </section>
   );
 };

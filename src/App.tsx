@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Header from './components/layout/Header';
 import Hero from './components/sections/Hero';
 import Courses from './components/sections/Courses';
@@ -16,33 +16,57 @@ import { SiteConfigProvider } from './context/SiteConfigContext';
 
 type ViewState = 'landing' | 'login' | 'dashboard';
 
-// 🔹 SRP: El componente App tiene la única responsabilidad de ensamblar la layout principal y manejar el enrutamiento básico.
 const AppContent: React.FC = () => {
-    // 🔹 State Lifting: Se maneja el estado del modal aquí para que Header pueda controlarlo.
     const [activeAboutModalId, setActiveAboutModalId] = useState<string | null>(null);
-    // 🔹 Nuevo estado para la ubicación seleccionada.
     const [selectedLocationId, setSelectedLocationId] = useState<string>(LOCATIONS[0].id);
-
-    // 🔹 Gestión de Vistas (Routing Simple)
+    const [isAuthenticated, setIsAuthenticated] = useState(() => {
+        return localStorage.getItem('isAdminAuthenticated') === 'true';
+    });
     const [currentView, setCurrentView] = useState<ViewState>('landing');
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+    // 🔹 Sincronización con la URL
+    useEffect(() => {
+        const handleRoute = () => {
+            const path = window.location.pathname;
+            if (path.startsWith('/admin')) {
+                if (isAuthenticated) {
+                    setCurrentView('dashboard');
+                } else {
+                    setCurrentView('login');
+                }
+            } else {
+                setCurrentView('landing');
+            }
+        };
+
+        handleRoute();
+        window.addEventListener('popstate', handleRoute);
+        return () => window.removeEventListener('popstate', handleRoute);
+    }, [isAuthenticated]);
+
+    const navigateTo = (path: string) => {
+        window.history.pushState({}, '', path);
+        window.dispatchEvent(new PopStateEvent('popstate'));
+    };
 
     const handleLoginSuccess = () => {
         setIsAuthenticated(true);
-        setCurrentView('dashboard');
+        localStorage.setItem('isAdminAuthenticated', 'true');
+        navigateTo('/admin');
     };
 
     const handleLogout = () => {
         setIsAuthenticated(false);
-        setCurrentView('landing');
+        localStorage.removeItem('isAdminAuthenticated');
+        navigateTo('/');
     };
 
-    // Renderizado condicional basado en la vista actual
+    // Renderizado condicional
     if (currentView === 'login') {
         return (
             <Login
                 onLoginSuccess={handleLoginSuccess}
-                onBack={() => setCurrentView('landing')}
+                onBack={() => navigateTo('/')}
             />
         );
     }
@@ -53,8 +77,6 @@ const AppContent: React.FC = () => {
         );
     }
 
-    // Vista por defecto: Landing Page
-    // 🎯 Cambio UI: 'font-sans' es ahora la base para una estética moderna.
     return (
         <div className="bg-gray-50 font-sans text-gray-800">
             <Header
@@ -63,25 +85,25 @@ const AppContent: React.FC = () => {
             />
             <main>
                 <Hero />
-                {/* 🔹 Nueva Sección de Asistencia Comunal antes de los cursos */}
-                <CommunalSection />
-                <Courses />
                 <ServicesSection />
+                <Courses />
                 <AboutSection
                     activeAboutModalId={activeAboutModalId}
                     setActiveAboutModalId={setActiveAboutModalId}
                 />
+                <CommunalSection />
                 <LocationSection
                     selectedLocationId={selectedLocationId}
                     setSelectedLocationId={setSelectedLocationId}
                 />
             </main>
-            <Footer onAdminClick={() => setCurrentView('login')} />
+            <Footer onAdminClick={() => navigateTo('/admin')} />
             <FloatingWhatsAppButton />
             <ScrollToTopButton />
         </div>
     );
 };
+
 
 const App: React.FC = () => {
     return (
@@ -92,3 +114,4 @@ const App: React.FC = () => {
 }
 
 export default App;
+

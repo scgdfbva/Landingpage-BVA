@@ -85,21 +85,6 @@ const FloatingWhatsAppButton: React.FC = () => {
           </button>
         </div>
       </div>
-      <style>{`
-      @keyframes pulse-and-blink {
-        0%, 100% {
-          transform: scale(1.5);
-          opacity: 1;
-        }
-        50% {
-          transform: scale(1.55);
-          opacity: 0.85;
-        }
-      }
-      .animate-pulse-and-blink {
-        animation: pulse-and-blink 1.5s ease-in-out infinite;
-      }
-    `}</style>
     </>
   );
 };
