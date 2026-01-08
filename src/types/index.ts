@@ -60,13 +60,18 @@ export interface CommunalPost {
 }
 
 export type AdminStatus = 'active' | 'suspended';
+export type AdminRole = 'superadmin' | 'admin' | 'editor';
+export type AdminTab = 'overview' | 'content' | 'courses' | 'communal' | 'services' | 'locations' | 'users' | 'settings';
+
 
 export interface AdminUser {
   id: string;
   name: string;
   email: string;
-  role: 'admin' | 'editor';
+  password?: string;
+  role: AdminRole;
   status: AdminStatus;
+  permissions: AdminTab[];
   createdAt: string;
 }
 
@@ -115,5 +120,6 @@ export interface SiteConfig {
   courses: StudyPathCourse[]; // 🔹 Se reintegra la lista de cursos a la configuración editable
   communalPosts: CommunalPost[]; // 🔹 Lista de posts de asistencia comunal
   services: Service[]; // 🔹 Lista de servicios editables
+  locations: Location[]; // 🔹 Lista de sedes editables
   users?: AdminUser[]; // 🔹 NUEVO: Gestión de usuarios del panel
 }

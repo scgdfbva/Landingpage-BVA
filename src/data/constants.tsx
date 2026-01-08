@@ -70,13 +70,7 @@ export const NAVIGATION_LINKS: NavLink[] = [
   { label: 'Inicio', href: '#home' },
   // 🔹 Se inserta Asistencia Comunal antes de Aprendizaje para dar visibilidad
   { label: 'Asistencia Comunal', href: '#asistencia' },
-  {
-    label: 'Aprendizaje',
-    href: '#cursos',
-    sublinks: [
-      { label: 'Ruta de Estudios', href: '#cursos' },
-    ],
-  },
+  { label: 'Aprendizaje', href: '#cursos' },
   {
     label: 'Servicios',
     href: '#servicios',
@@ -102,10 +96,7 @@ export const NAVIGATION_LINKS: NavLink[] = [
   {
     label: 'Ubicación',
     href: '#ubicacion',
-    sublinks: LOCATIONS.map(location => ({
-      label: location.name,
-      href: `#${location.id}`, // El href ahora es único para cada sede
-    })),
+    sublinks: [], // Generado dinámicamente en el Header desde SiteConfig
   },
 ];
 

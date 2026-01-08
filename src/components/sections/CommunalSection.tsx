@@ -225,7 +225,7 @@ const MediaCard: React.FC<MediaCardProps> = ({ post, variant = 'default' }) => {
           </span>
         </div>
 
-        <h3 className={`font-black text-gray-900 mb-4 leading-tight tracking-tight group-hover:text-blue-600 transition-colors ${variant === 'featured' ? 'text-3xl' : variant === 'list' ? 'text-xl' : 'text-2xl'}`}>
+        <h3 className={`font-black text-gray-900 mb-4 leading-tight tracking-tight group-hover:text-blue-600 transition-colors ${variant === 'featured' ? 'text-2xl sm:text-3xl' : variant === 'list' ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl'}`}>
           {post.title}
         </h3>
 
@@ -304,10 +304,10 @@ const CommunalSection: React.FC = () => {
           <span className="text-brand-blue font-bold tracking-wider uppercase text-sm mb-2 block">
             Compromiso Social
           </span>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
             {config.sectionHeaders.communal.title}
           </h2>
-          <p className="max-w-2xl mx-auto text-lg text-gray-600 font-light font-serif">
+          <p className="max-w-2xl mx-auto text-base sm:text-lg text-gray-600 font-light font-serif">
             {config.sectionHeaders.communal.subtitle}
           </p>
         </div>

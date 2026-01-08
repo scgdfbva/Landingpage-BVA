@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import Logo from '../common/Logo';
 import ChevronLeftIcon from '../common/icons/ChevronLeftIcon';
+import { useSiteConfig } from '../../context/SiteConfigContext';
 
 interface LoginProps {
-  onLoginSuccess: () => void;
+  onLoginSuccess: (username: string) => void;
   onBack: () => void;
 }
 
 const Login: React.FC<LoginProps> = ({ onLoginSuccess, onBack }) => {
+  const { config } = useSiteConfig();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -16,12 +18,23 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess, onBack }) => {
     e.preventDefault();
     setError('');
 
-    // Credenciales hardcodeadas según solicitud
+    // Super Admin
     if (username === 'GERENCIADEFORMACION' && password === '12345') {
-      onLoginSuccess();
-    } else {
-      setError('Credenciales incorrectas. Verifique usuario y contraseña.');
+      onLoginSuccess(username);
+      return;
     }
+
+    // Otros usuarios configurados
+    const foundUser = (config.users || []).find(u => u.name === username || u.email === username);
+    if (foundUser && foundUser.status === 'active') {
+      const userPassword = foundUser.password || '12345'; // Fallback por seguridad si no tiene password definido
+      if (password === userPassword) {
+        onLoginSuccess(foundUser.name);
+        return;
+      }
+    }
+
+    setError('Credenciales incorrectas o usuario suspendido.');
   };
 
   return (

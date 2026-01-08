@@ -72,33 +72,33 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
     const bgGradient = gradients[index % gradients.length];
 
     return (
-        <div className="group relative bg-white rounded-2xl shadow-soft overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+        <div className="group relative bg-white rounded-[2rem] shadow-2xl shadow-gray-200/50 overflow-hidden hover:shadow-blue-500/10 transition-all duration-500 transform hover:-translate-y-2 border border-gray-100 h-full flex flex-col">
             {/* Decoración superior con gradiente */}
             <div className={`h-2 bg-gradient-to-r ${bgGradient}`}></div>
 
-            <div className="p-6">
+            <div className="p-6 sm:p-8 flex flex-col flex-grow">
                 {/* Icono */}
-                <div className={`w-16 h-16 bg-gradient-to-br ${bgGradient} rounded-2xl flex items-center justify-center text-white mb-5 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                    <IconComponent className="w-8 h-8" />
+                <div className={`w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br ${bgGradient} rounded-2xl flex items-center justify-center text-white mb-6 shadow-xl group-hover:scale-110 transition-transform duration-500`}>
+                    <IconComponent className="w-7 h-7 sm:w-8 sm:h-8" />
                 </div>
 
                 {/* Título */}
-                <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
+                <h3 className="text-lg sm:text-xl lg:text-2xl font-black text-gray-900 mb-4 group-hover:text-blue-600 transition-colors tracking-tight leading-tight">
                     {service.title}
                 </h3>
 
                 {/* Descripción */}
-                <p className="text-gray-600 text-sm leading-relaxed mb-5">
+                <p className="text-gray-500 text-sm sm:text-base font-medium leading-relaxed mb-6 flex-grow">
                     {service.description}
                 </p>
 
                 {/* Lista de características */}
                 {service.features.length > 0 && (
-                    <ul className="space-y-2">
+                    <ul className="space-y-3 pb-2">
                         {service.features.map((feature, idx) => (
-                            <li key={idx} className="flex items-start gap-2 text-sm text-gray-700">
-                                <span className={`w-1.5 h-1.5 mt-1.5 rounded-full bg-gradient-to-r ${bgGradient} flex-shrink-0`}></span>
-                                <span>{feature}</span>
+                            <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-gray-600 font-bold uppercase tracking-wider">
+                                <span className={`w-2 h-2 mt-1 rounded-full bg-gradient-to-r ${bgGradient} flex-shrink-0 shadow-lg`}></span>
+                                <span className="leading-tight">{feature}</span>
                             </li>
                         ))}
                     </ul>
@@ -106,7 +106,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
             </div>
 
             {/* Efecto hover decorativo */}
-            <div className={`absolute inset-0 bg-gradient-to-br ${bgGradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300 pointer-events-none`}></div>
+            <div className={`absolute inset-0 bg-gradient-to-br ${bgGradient} opacity-0 group-hover:opacity-5 transition-opacity duration-500 pointer-events-none`}></div>
         </div>
     );
 };
@@ -133,14 +133,17 @@ const ServicesSection: React.FC = () => {
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 {/* Header de la sección */}
-                <div className="text-center mb-16">
-                    <span className="text-brand-blue font-bold tracking-wider uppercase text-sm mb-2 block">
+                <div className="text-center mb-10 sm:mb-16">
+                    <span className="text-blue-600 font-black tracking-[0.2em] uppercase text-[10px] sm:text-xs mb-3 block">
                         Lo que ofrecemos
                     </span>
-                    <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 mb-4 tracking-tight">
                         {sectionHeader?.title || 'Nuestros Servicios'}
                     </h2>
-                    <p className="max-w-2xl mx-auto text-lg text-gray-600 font-light font-serif">
+                    <p className="max-w-2xl mx-auto text-base sm:text-lg text-gray-500 font-medium italic border-r-4 border-blue-100 pr-4 hidden sm:block">
+                        {sectionHeader?.subtitle || 'Descubre los servicios tecnológicos que ponemos a tu disposición'}
+                    </p>
+                    <p className="max-w-xs mx-auto text-sm text-gray-500 font-medium italic sm:hidden">
                         {sectionHeader?.subtitle || 'Descubre los servicios tecnológicos que ponemos a tu disposición'}
                     </p>
                 </div>

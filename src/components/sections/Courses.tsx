@@ -36,7 +36,7 @@ const CourseCard: React.FC<{ course: StudyPathCourse; allCourses: StudyPathCours
       ${isExpanded ? 'shadow-2xl ring-2 ring-brand-blue/10 scale-[1.01] z-10' : 'shadow-soft hover:shadow-xl hover:-translate-y-1'}
     `}>
       {/* Imagen Header */}
-      <div className="relative h-48 overflow-hidden group">
+      <div className="relative h-40 sm:h-48 overflow-hidden group">
         <img
           src={course.imageUrl}
           alt={course.title}
@@ -46,39 +46,39 @@ const CourseCard: React.FC<{ course: StudyPathCourse; allCourses: StudyPathCours
 
         {/* Badge Etapa */}
         <div className="absolute top-4 left-4">
-          <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border shadow-sm ${getStageBadgeColor(course.stage)}`}>
+          <span className={`px-2.5 py-1 rounded-xl text-[9px] sm:text-xs font-black uppercase tracking-widest border shadow-lg backdrop-blur-md ${getStageBadgeColor(course.stage)}`}>
             {course.stage}
           </span>
         </div>
       </div>
 
-      <div className="p-6 flex flex-col flex-grow bg-white relative">
+      <div className="p-5 sm:p-6 flex flex-col flex-grow bg-white relative">
         {course.category && (
-          <span className="text-xs font-semibold text-sky-600 uppercase tracking-widest mb-2">{course.category}</span>
+          <span className="text-[9px] sm:text-xs font-black text-blue-600 uppercase tracking-[0.2em] mb-3">{course.category}</span>
         )}
-        <h3 className="text-xl font-bold text-gray-900 mb-2 leading-tight font-sans">{course.title}</h3>
+        <h3 className="text-lg sm:text-xl font-black text-gray-900 mb-3 leading-tight tracking-tight min-h-[3rem] line-clamp-2">{course.title}</h3>
 
-        {/* Descripción corta (truncada si fuera necesario, aquí usamos el objetivo si no está expandido o un resumen visual) */}
+        {/* Descripción corta */}
         {!isExpanded && (
-          <p className="text-gray-500 text-sm line-clamp-2 mb-4">{course.objective}</p>
+          <p className="text-gray-500 text-xs sm:text-sm font-medium line-clamp-2 mb-6 leading-relaxed">{course.objective}</p>
         )}
 
-        <div className="mt-auto pt-4 flex items-center justify-between gap-3 border-t border-gray-50">
+        <div className="mt-auto pt-5 flex items-center justify-between gap-3 border-t border-gray-50">
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="group flex items-center text-sm font-semibold text-brand-blue hover:text-sky-600 transition-colors"
+            className="group flex-1 flex items-center justify-center sm:justify-start gap-2 text-[10px] sm:text-xs font-black uppercase tracking-widest text-blue-600 hover:text-blue-700 transition-all"
             aria-expanded={isExpanded}
           >
-            {isExpanded ? 'Ocultar detalles' : 'Ver ruta de estudio'}
-            <svg className={`w-4 h-4 ml-1 transform transition-transform duration-300 ${isExpanded ? 'rotate-180' : 'group-hover:translate-x-1'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+            <span className="truncate">{isExpanded ? 'Ocultar' : 'Ver Ruta'}</span>
+            <svg className={`w-4 h-4 shrink-0 transform transition-transform duration-500 ${isExpanded ? 'rotate-180' : 'group-hover:translate-x-1'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M19 9l-7 7-7-7"></path></svg>
           </button>
 
           <a
             href={whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-full bg-green-50 text-green-600 hover:bg-green-500 hover:text-white transition-all duration-300 shadow-sm"
-            title="Consultar Pensum en WhatsApp"
+            className="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 hover:bg-emerald-500 hover:text-white transition-all shadow-lg hover:shadow-emerald-500/20"
+            title="Consultar Pensum"
           >
             <WhatsAppIcon className="h-5 w-5" />
           </a>
@@ -163,10 +163,10 @@ const Courses: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-20">
-          <h2 className="text-4xl md::text-5xl font-extrabold text-gray-900 tracking-tight font-sans mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight font-sans mb-6">
             {config.sectionHeaders.courses.title}
           </h2>
-          <p className="max-w-2xl mx-auto text-xl text-gray-600 font-light font-serif">
+          <p className="max-w-2xl mx-auto text-lg sm:text-xl text-gray-600 font-light font-serif">
             {config.sectionHeaders.courses.subtitle}
           </p>
 
@@ -177,8 +177,8 @@ const Courses: React.FC = () => {
                 <ClockIcon className="h-8 w-8 text-brand-blue" />
               </div>
               <div className="text-left">
-                <h4 className="font-bold text-gray-800 text-lg">Horarios Flexibles</h4>
-                <p className="text-gray-500 text-sm">Mañana: 8:00 - 12:00 | Tarde: 1:30 - 4:00</p>
+                <h4 className="font-bold text-gray-800 text-base sm:text-lg">Horarios Flexibles</h4>
+                <p className="text-gray-500 text-xs sm:text-sm">Mañana: 8:00 - 12:00 | Tarde: 1:30 - 4:00</p>
               </div>
             </div>
             <div className="bg-white p-6 rounded-2xl shadow-soft flex items-center gap-4 border border-gray-100 hover:shadow-lg transition-shadow">
@@ -186,8 +186,8 @@ const Courses: React.FC = () => {
                 <CalendarIcon className="h-8 w-8 text-purple-600" />
               </div>
               <div className="text-left">
-                <h4 className="font-bold text-gray-800 text-lg">Modalidad Semanal</h4>
-                <p className="text-gray-500 text-sm">12 horas académicas • 1 clase por semana</p>
+                <h4 className="font-bold text-gray-800 text-base sm:text-lg">Modalidad Semanal</h4>
+                <p className="text-gray-500 text-xs sm:text-sm">12 horas académicas • 1 clase por semana</p>
               </div>
             </div>
           </div>
@@ -196,7 +196,7 @@ const Courses: React.FC = () => {
         {coursesByStage.map(({ stage, courses }) => (
           <div key={stage} className="mb-24 last:mb-0">
             <div className="flex items-center gap-4 mb-10">
-              <h3 className="text-3xl font-bold text-gray-800 font-sans">{stage}</h3>
+              <h3 className="text-2xl sm:text-3xl font-bold text-gray-800 font-sans">{stage}</h3>
               <div className="h-px bg-gray-200 flex-grow"></div>
             </div>
 

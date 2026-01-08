@@ -49,15 +49,17 @@ const AppContent: React.FC = () => {
         window.dispatchEvent(new PopStateEvent('popstate'));
     };
 
-    const handleLoginSuccess = () => {
+    const handleLoginSuccess = (username: string) => {
         setIsAuthenticated(true);
         localStorage.setItem('isAdminAuthenticated', 'true');
+        localStorage.setItem('adminUser', username);
         navigateTo('/admin');
     };
 
     const handleLogout = () => {
         setIsAuthenticated(false);
         localStorage.removeItem('isAdminAuthenticated');
+        localStorage.removeItem('adminUser');
         navigateTo('/');
     };
 
@@ -65,7 +67,7 @@ const AppContent: React.FC = () => {
     if (currentView === 'login') {
         return (
             <Login
-                onLoginSuccess={handleLoginSuccess}
+                onLoginSuccess={(u) => handleLoginSuccess(u)}
                 onBack={() => navigateTo('/')}
             />
         );

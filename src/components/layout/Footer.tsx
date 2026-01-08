@@ -31,7 +31,7 @@ const Footer: React.FC<FooterProps> = ({ onAdminClick }) => {
 
           {/* Columna 1: Info Brand */}
           <div className="space-y-4">
-            <h3 className="text-white text-xl font-bold">Bibliotecas Virtuales</h3>
+            <h3 className="text-white text-lg sm:text-xl font-bold">Bibliotecas Virtuales</h3>
             <p className="text-sm leading-relaxed max-w-xs text-slate-400">
               Democratizando el acceso al conocimiento y la tecnología en el estado Aragua. Formación de calidad al alcance de todos.
             </p>
@@ -39,7 +39,7 @@ const Footer: React.FC<FooterProps> = ({ onAdminClick }) => {
 
           {/* Columna 2: Navegación */}
           <div>
-            <h4 className="text-white font-bold text-lg mb-6 border-b border-slate-700 pb-2 inline-block">Explorar</h4>
+            <h4 className="text-white font-bold text-base sm:text-lg mb-6 border-b border-slate-700 pb-2 inline-block">Explorar</h4>
             <ul className="space-y-3 text-sm">
               <li><a href="#home" onClick={handleSmoothScroll} className="hover:text-sky-400 transition-colors flex items-center"><span className="mr-2 text-sky-500">›</span> Inicio</a></li>
               <li><a href="#cursos" onClick={handleSmoothScroll} className="hover:text-sky-400 transition-colors flex items-center"><span className="mr-2 text-sky-500">›</span> Cursos y Pensum</a></li>
@@ -50,7 +50,7 @@ const Footer: React.FC<FooterProps> = ({ onAdminClick }) => {
 
           {/* Columna 3: Social */}
           <div>
-            <h4 className="text-white font-bold text-lg mb-6 border-b border-slate-700 pb-2 inline-block">Conecta</h4>
+            <h4 className="text-white font-bold text-base sm:text-lg mb-6 border-b border-slate-700 pb-2 inline-block">Conecta</h4>
             <div className="flex space-x-4 mb-6">
               {config.socials.facebook && <a href={config.socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="p-2 bg-slate-800 rounded-lg hover:bg-[#1877F2] hover:text-white transition-all duration-300"><FacebookIcon className="h-5 w-5" /></a>}
               {config.socials.instagram && <a href={config.socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="p-2 bg-slate-800 rounded-lg hover:bg-[#E1306C] hover:text-white transition-all duration-300"><InstagramIcon className="h-5 w-5" /></a>}

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Logo from '../common/Logo';
 import { useSiteConfig } from '../../context/SiteConfigContext';
-import { SiteConfig, StudyPathCourse, CommunalPost, CommunalDisplayFormat, Service } from '../../types';
+import { SiteConfig, StudyPathCourse, CommunalPost, CommunalDisplayFormat, Service, Location, AdminTab, AdminUser } from '../../types';
 import ChevronDownIcon from '../common/icons/ChevronDownIcon';
 import BookOpenIcon from '../common/icons/BookOpenIcon';
 import LinkIcon from '../common/icons/LinkIcon';
@@ -11,7 +11,7 @@ interface AdminDashboardProps {
 }
 
 
-type AdminTab = 'overview' | 'content' | 'courses' | 'communal' | 'services' | 'users' | 'settings';
+
 
 // ════════════════════════════════════════════════════════════════════════════
 // 🎨 ICONOS SVG INLINE
@@ -76,6 +76,12 @@ const Icons = {
     Check: () => (
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+    ),
+    MapPin: () => (
+        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
     ),
 };
@@ -148,14 +154,19 @@ const Button: React.FC<{ children: React.ReactNode; onClick?: () => void; varian
             danger: 'bg-red-50 text-red-600 hover:bg-red-100',
             ghost: 'bg-transparent text-gray-600 hover:bg-gray-100',
         };
-        const sizes = { sm: 'px-3 py-1.5 text-xs', md: 'px-4 py-2.5 text-sm', lg: 'px-6 py-3 text-base' };
+        const sizes = {
+            sm: 'px-3 py-1.5 text-[10px] sm:text-xs',
+            md: 'px-4 py-2.5 text-xs sm:text-sm',
+            lg: 'px-6 py-3 text-sm sm:text-base'
+        };
         return (
             <button
                 onClick={onClick}
                 disabled={disabled}
-                className={`inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all duration-200 ${variants[variant]} ${sizes[size]} ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`}
+                className={`inline-flex items-center justify-center gap-2 font-black uppercase tracking-widest rounded-xl transition-all duration-300 break-words whitespace-normal text-center ${variants[variant]} ${sizes[size]} ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:-translate-y-0.5 active:translate-y-0'} ${className}`}
             >
-                {icon}{children}
+                {icon && <span className="shrink-0">{icon}</span>}
+                <span className="leading-tight">{children}</span>
             </button>
         );
     };
@@ -531,6 +542,68 @@ const ServiceEditor: React.FC<{ service: Service; onUpdate: (s: Service) => void
 };
 
 // ════════════════════════════════════════════════════════════════════════════
+// 📍 EDITOR DE SEDES
+// ════════════════════════════════════════════════════════════════════════════
+const LocationEditor: React.FC<{ location: Location; onUpdate: (l: Location) => void; onDelete: (id: string) => void }> = ({ location, onUpdate, onDelete }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    const [data, setData] = useState(location);
+
+    useEffect(() => { setData(location); }, [location]);
+
+    const update = (field: keyof Location, value: any) => {
+        const updated = { ...data, [field]: value };
+        setData(updated);
+        onUpdate(updated);
+    };
+
+    return (
+        <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
+            <div className="px-5 py-4 flex items-center justify-between">
+                <div className="flex items-center gap-5 cursor-pointer flex-1 group" onClick={() => setIsOpen(!isOpen)}>
+                    <div className="w-16 h-16 bg-gradient-to-br from-purple-600 to-purple-400 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-purple-500/20 group-hover:scale-110 transition-transform">
+                        <Icons.MapPin className="w-8 h-8" />
+                    </div>
+                    <div>
+                        <h4 className="font-semibold text-gray-900">{data.name || 'Nueva Sede'}</h4>
+                        <span className="text-xs px-2 py-0.5 bg-purple-50 text-purple-600 rounded-full font-medium">
+                            {data.address ? 'Dirección asignada' : 'Sin dirección'}
+                        </span>
+                    </div>
+                </div>
+                <div className="flex items-center gap-2">
+                    <Button variant="danger" size="sm" onClick={() => onDelete(location.id)} icon={<Icons.Trash />}>Eliminar</Button>
+                    <ChevronDownIcon className={`w-5 h-5 text-gray-400 transition-transform cursor-pointer ${isOpen ? 'rotate-180' : ''}`} onClick={() => setIsOpen(!isOpen)} />
+                </div>
+            </div>
+            {isOpen && (
+                <div className="px-5 py-5 border-t border-gray-100 bg-gray-50/30 space-y-5">
+                    <Input label="Nombre de la Sede" value={data.name} onChange={(v) => update('name', v)} />
+                    <TextArea label="Dirección Completa" value={data.address} onChange={(v) => update('address', v)} rows={3} />
+                    <Input label="URL de Google Maps (iframe src)" value={data.mapUrl || ''} onChange={(v) => update('mapUrl', v)} placeholder="Ej: https://www.google.com/maps/embed?pb=..." />
+
+                    {data.mapUrl && (
+                        <div className="mt-4 p-4 bg-white border border-gray-200 rounded-xl">
+                            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Vista Previa del Mapa</p>
+                            <div className="aspect-video rounded-xl overflow-hidden border border-gray-200">
+                                <iframe
+                                    src={data.mapUrl}
+                                    width="100%"
+                                    height="100%"
+                                    style={{ border: 0 }}
+                                    allowFullScreen={false}
+                                    loading="lazy"
+                                    referrerPolicy="no-referrer-when-downgrade"
+                                ></iframe>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            )}
+        </div>
+    );
+};
+
+// ════════════════════════════════════════════════════════════════════════════
 // 🎛️ DASHBOARD PRINCIPAL
 // ════════════════════════════════════════════════════════════════════════════
 const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
@@ -540,6 +613,23 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
     const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
     const [sidebarOpen, setSidebarOpen] = useState(true);
 
+    // 👤 Obtener usuario actual
+    const currentUserName = localStorage.getItem('adminUser');
+    const isSuperAdmin = currentUserName === 'GERENCIADEFORMACION';
+    const currentUser = isSuperAdmin
+        ? { name: 'Super Admin', role: 'superadmin' as const, permissions: ['overview', 'content', 'courses', 'communal', 'services', 'users', 'settings', 'locations'] as AdminTab[] }
+        : (formData.users || []).find(u => u.name === currentUserName);
+
+    // Si no se encuentra usuario y no es superadmin, forzar logout (seguridad básica)
+    useEffect(() => {
+        if (!isSuperAdmin && !currentUser) {
+            onLogout();
+        }
+    }, [currentUser, isSuperAdmin, onLogout]);
+
+    const userPermissions = currentUser?.permissions || [];
+
+
     // 🗺️ Mapeo de rutas a pestañas
     const routeToTab: Record<string, AdminTab> = {
         '/admin': 'overview',
@@ -548,6 +638,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
         '/admin/cursos': 'courses',
         '/admin/asistenciacomunal': 'communal',
         '/admin/servicios': 'services',
+        '/admin/sedes': 'locations',
         '/admin/usuarios': 'users',
         '/admin/configuracion': 'settings',
     };
@@ -558,6 +649,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
         courses: '/admin/cursos',
         communal: '/admin/asistenciacomunal',
         services: '/admin/servicios',
+        locations: '/admin/sedes',
         users: '/admin/usuarios',
         settings: '/admin/configuracion',
     };
@@ -617,27 +709,40 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
         setFormData(prev => ({ ...prev, services: [newService, ...prev.services] }));
     };
 
+    const addLocation = () => {
+        const newLocation: Location = {
+            id: `sede-${Date.now()}`,
+            name: '',
+            address: '',
+            mapUrl: null
+        };
+        setFormData(prev => ({ ...prev, locations: [newLocation, ...prev.locations] }));
+    };
+
     const addUser = () => {
-        const newUser = {
+        const newUser: AdminUser = {
             id: `user-${Date.now()}`,
             name: '',
             email: '',
-            role: 'editor' as const,
-            status: 'active' as const,
+            password: '12345',
+            role: 'editor',
+            status: 'active',
+            permissions: ['overview'],
             createdAt: new Date().toISOString()
         };
         setFormData(prev => ({ ...prev, users: [newUser, ...(prev.users || [])] }));
     };
 
-    const navItems = [
+    const navItems = ([
         { id: 'overview', label: 'Panel General', icon: <Icons.Dashboard /> },
         { id: 'content', label: 'Contenido Web', icon: <Icons.Content /> },
         { id: 'courses', label: 'Cursos', icon: <Icons.Course /> },
         { id: 'communal', label: 'Asistencia Comunal', icon: <Icons.Community /> },
         { id: 'services', label: 'Servicios', icon: <Icons.Services /> },
+        { id: 'locations', label: 'Sedes', icon: <Icons.MapPin /> },
         { id: 'users', label: 'Usuarios', icon: <Icons.Users /> },
         { id: 'settings', label: 'Configuración', icon: <Icons.Settings /> },
-    ] as const;
+    ] as const).filter(item => userPermissions.includes(item.id as AdminTab));
 
     return (
         <div className="flex h-screen bg-gradient-to-br from-gray-50 to-gray-100">
@@ -730,16 +835,16 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                         <div className="space-y-8 animate-fade-in-up">
                             {/* Stats Grid */}
                             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                                <StatCard label="Cursos" value={formData.courses.length} icon={<Icons.Course />} color="from-blue-600 to-blue-400" />
-                                <StatCard label="Contenido" value={formData.communalPosts.length} icon={<Icons.Community />} color="from-indigo-600 to-indigo-400" />
-                                <StatCard label="Servicios" value={formData.services?.length || 0} icon={<Icons.Services />} color="from-emerald-600 to-emerald-400" />
-                                <StatCard label="Usuarios" value={formData.users?.length || 0} icon={<Icons.Users />} color="from-orange-600 to-orange-400" />
+                                {userPermissions.includes('courses') && <StatCard label="Cursos" value={formData.courses.length} icon={<Icons.Course />} color="from-blue-600 to-blue-400" />}
+                                {userPermissions.includes('communal') && <StatCard label="Contenido" value={formData.communalPosts.length} icon={<Icons.Community />} color="from-indigo-600 to-indigo-400" />}
+                                {userPermissions.includes('services') && <StatCard label="Servicios" value={formData.services?.length || 0} icon={<Icons.Services />} color="from-emerald-600 to-emerald-400" />}
+                                {userPermissions.includes('users') && <StatCard label="Usuarios" value={formData.users?.length || 0} icon={<Icons.Users />} color="from-orange-600 to-orange-400" />}
                             </div>
 
                             <div className="grid lg:grid-cols-3 gap-8">
                                 <Card title="Panel de Control" subtitle="Acceso rápido a las tareas de gestión" className="lg:col-span-2">
                                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                                        {navItems.slice(1, 7).map(item => (
+                                        {navItems.filter(i => i.id !== 'overview').map(item => (
                                             <button
                                                 key={item.id}
                                                 onClick={() => changeTab(item.id)}
@@ -906,6 +1011,49 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                         </div>
                     )}
 
+                    {/* Locations Tab */}
+                    {activeTab === 'locations' && (
+                        <div className="space-y-6">
+                            <Card title="Configuración de Sección" subtitle="Personaliza el encabezado de la sección de sedes">
+                                <div className="grid md:grid-cols-2 gap-4">
+                                    <Input
+                                        label="Título de la Sección"
+                                        value={formData.sectionHeaders.locations?.title || ''}
+                                        onChange={(v) => handleNestedChange('sectionHeaders', 'locations', 'title', v)}
+                                    />
+                                    <TextArea
+                                        label="Subtítulo"
+                                        value={formData.sectionHeaders.locations?.subtitle || ''}
+                                        onChange={(v) => handleNestedChange('sectionHeaders', 'locations', 'subtitle', v)}
+                                        rows={2}
+                                    />
+                                </div>
+                            </Card>
+
+                            <div className="flex justify-between items-center">
+                                <h2 className="text-lg font-semibold text-gray-900">Sedes ({formData.locations?.length || 0})</h2>
+                                <Button onClick={addLocation} icon={<Icons.Plus />}>Nueva Sede</Button>
+                            </div>
+                            <div className="space-y-4">
+                                {formData.locations?.map(location => (
+                                    <LocationEditor
+                                        key={location.id}
+                                        location={location}
+                                        onUpdate={(l) => setFormData(prev => ({ ...prev, locations: prev.locations.map(x => x.id === l.id ? l : x) }))}
+                                        onDelete={(id) => { if (confirm('¿Eliminar esta sede?')) setFormData(prev => ({ ...prev, locations: prev.locations.filter(x => x.id !== id) })); }}
+                                    />
+                                ))}
+                                {(!formData.locations || formData.locations.length === 0) && (
+                                    <div className="text-center py-12 bg-white rounded-2xl border border-gray-100">
+                                        <Icons.MapPin />
+                                        <p className="mt-4 text-gray-500">No hay sedes configuradas</p>
+                                        <Button onClick={addLocation} className="mt-4" icon={<Icons.Plus />}>Agregar Primera Sede</Button>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    )}
+
                     {/* Multi-Tab Render logic continues... */}
                     {/* Services Tab ends here */}
 
@@ -927,6 +1075,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                             <tr className="bg-gray-50/50">
                                                 <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Identidad</th>
                                                 <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Rol Asignado</th>
+                                                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Permisos de Edición</th>
                                                 <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Estado</th>
                                                 <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] text-right">Mantenimiento</th>
                                             </tr>
@@ -945,6 +1094,13 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                                                     value={user.name}
                                                                     onChange={(e) => setFormData(p => ({ ...p, users: p.users?.map(u => u.id === user.id ? { ...u, name: e.target.value } : u) }))}
                                                                     placeholder="Nombre del usuario..."
+                                                                />
+                                                                <input
+                                                                    className="bg-transparent border-none p-0 text-[11px] text-blue-500 focus:ring-0 w-full font-bold placeholder:text-blue-300"
+                                                                    type="text"
+                                                                    value={user.password || ''}
+                                                                    onChange={(e) => setFormData(p => ({ ...p, users: p.users?.map(u => u.id === user.id ? { ...u, password: e.target.value } : u) }))}
+                                                                    placeholder="Establecer contraseña..."
                                                                 />
                                                                 <input
                                                                     className="bg-transparent border-none p-0 text-sm text-gray-400 focus:ring-0 w-full font-medium"
@@ -968,6 +1124,35 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                                             <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
                                                                 <ChevronDownIcon className="w-4 h-4" />
                                                             </div>
+                                                        </div>
+                                                    </td>
+                                                    <td className="px-8 py-6">
+                                                        <div className="flex flex-wrap gap-1.5 max-w-[300px]">
+                                                            {(['content', 'courses', 'communal', 'services', 'users', 'settings'] as AdminTab[]).map(tab => {
+                                                                const isAllowed = user.permissions?.includes(tab);
+                                                                const labels: Record<string, string> = {
+                                                                    content: 'Web', courses: 'Cursos', communal: 'Comunal',
+                                                                    services: 'Servicios', users: 'Usuarios', settings: 'Config'
+                                                                };
+                                                                return (
+                                                                    <button
+                                                                        key={tab}
+                                                                        disabled={!isSuperAdmin}
+                                                                        onClick={() => {
+                                                                            const newPerms = isAllowed
+                                                                                ? (user.permissions || []).filter(p => p !== tab)
+                                                                                : [...(user.permissions || []), tab];
+                                                                            setFormData(p => ({ ...p, users: p.users?.map(u => u.id === user.id ? { ...u, permissions: newPerms } : u) }));
+                                                                        }}
+                                                                        className={`px-2 py-1 rounded-md text-[9px] font-black uppercase tracking-tighter transition-all border ${isAllowed
+                                                                            ? 'bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-500/20'
+                                                                            : 'bg-white border-gray-200 text-gray-400 hover:border-blue-200 hover:text-blue-400'
+                                                                            } ${!isSuperAdmin ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                                                    >
+                                                                        {labels[tab]}
+                                                                    </button>
+                                                                );
+                                                            })}
                                                         </div>
                                                     </td>
                                                     <td className="px-8 py-6">

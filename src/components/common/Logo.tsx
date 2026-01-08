@@ -18,15 +18,15 @@ const Logo: React.FC = () => {
   return (
     // 🔹 DIP: Este componente no tiene dependencias de lógica externa, solo muestra una imagen.
     // Se envuelve en un 'a' para que el logo sirva como link a la home page, una práctica común.
-    <a 
-      href="#home" 
+    <a
+      href="#home"
       onClick={handleSmoothScroll}
       className="block focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500 rounded-md"
     >
-      <img 
-        src="https://i.imgur.com/czbIuYI.png" 
-        alt="Bibliotecas Virtuales de Aragua Logo" 
-        className="h-24 w-auto" // Se ajusta la altura para que encaje bien en el header
+      <img
+        src="https://i.imgur.com/czbIuYI.png"
+        alt="Bibliotecas Virtuales de Aragua Logo"
+        className="h-16 sm:h-20 lg:h-24 w-auto" // Se ajusta la altura para que encaje bien en el header
       />
     </a>
   );

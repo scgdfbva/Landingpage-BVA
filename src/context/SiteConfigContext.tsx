@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { SiteConfig, Service } from '../types';
-import { STUDY_PATH_DATA } from '../data/constants';
+import { SiteConfig, Service, AdminUser } from '../types';
+import { STUDY_PATH_DATA, LOCATIONS } from '../data/constants';
 
 // Servicios por defecto
 const DEFAULT_SERVICES: Service[] = [
@@ -55,21 +55,25 @@ const DEFAULT_SERVICES: Service[] = [
 ];
 
 // Usuarios por defecto
-const DEFAULT_USERS: SiteConfig['users'] = [
+const DEFAULT_USERS: AdminUser[] = [
   {
     id: 'user-1',
     name: 'Administrador Principal',
     email: 'admin@bva.org.ve',
+    password: 'admin',
     role: 'admin',
     status: 'active',
+    permissions: ['overview', 'content', 'courses', 'communal', 'services', 'users', 'settings'],
     createdAt: new Date().toISOString()
   },
   {
     id: 'user-2',
     name: 'Editor de Contenido',
     email: 'editor@bva.org.ve',
+    password: 'editor',
     role: 'editor',
     status: 'active',
+    permissions: ['overview', 'content', 'communal'],
     createdAt: new Date().toISOString()
   }
 ];
@@ -146,6 +150,7 @@ const DEFAULT_CONFIG: SiteConfig = {
   ],
   // 🔹 Lista de servicios por defecto
   services: DEFAULT_SERVICES,
+  locations: LOCATIONS,
   users: DEFAULT_USERS,
 };
 
@@ -175,6 +180,7 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         courses: parsed.courses || DEFAULT_CONFIG.courses,
         communalPosts: parsed.communalPosts || DEFAULT_CONFIG.communalPosts,
         services: parsed.services || DEFAULT_CONFIG.services, // 🔹 Fusión defensiva para servicios
+        locations: parsed.locations || DEFAULT_CONFIG.locations, // 🔹 Fusión defensiva para sedes
         sectionHeaders: {
           ...DEFAULT_CONFIG.sectionHeaders,
           ...parsed.sectionHeaders,
