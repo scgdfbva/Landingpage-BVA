@@ -68,7 +68,7 @@ const NavItem: React.FC<NavItemProps> = ({ link, setActiveAboutModal, setSelecte
       <a
         href={link.href}
         onClick={handleSmoothScroll}
-        className="flex items-center px-4 py-2 text-brand-blue hover:text-sky-500 transition-colors duration-300 font-bold text-[13px] lg:text-[14.5px] tracking-wide group-hover:bg-blue-50/50 rounded-lg"
+        className="flex items-center px-2 py-2 text-brand-blue hover:text-sky-500 transition-colors duration-300 font-bold text-[13px] lg:text-[14.5px] tracking-wide group-hover:bg-blue-50/50 rounded-lg"
       >
         {link.label}
         {hasSublinks && <ChevronDownIcon className="ml-1 h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180 opacity-70" />}
@@ -269,7 +269,7 @@ const Header: React.FC<HeaderProps> = ({ setActiveAboutModal, setSelectedLocatio
                 const items = [<NavItem key={link.label} link={link} setActiveAboutModal={setActiveAboutModal} setSelectedLocationId={setSelectedLocationId} />];
                 if (index < dynamicLinks.length - 1) {
                   items.push(
-                    <li key={`separator-${index}`} aria-hidden="true" className="px-2">
+                    <li key={`separator-${index}`} aria-hidden="true" className="px-1">
                       <div className="h-4 w-px bg-gray-300/50"></div>
                     </li>
                   );

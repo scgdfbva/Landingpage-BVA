@@ -26,7 +26,7 @@ const CourseCard: React.FC<{ course: StudyPathCourse; allCourses: StudyPathCours
   const nextCourse = course.nextCourseId ? allCourses.find(c => c.id === course.nextCourseId) : null;
 
   const phoneNumber = config.contact.whatsapp;
-  const message = `Hola, quisiera consultar el pensum del curso: ${course.title}`;
+  const message = `Hola, me gustaría inscribirme en el curso: ${course.title}`;
   const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
   return (
@@ -73,15 +73,22 @@ const CourseCard: React.FC<{ course: StudyPathCourse; allCourses: StudyPathCours
             <svg className={`w-4 h-4 shrink-0 transform transition-transform duration-500 ${isExpanded ? 'rotate-180' : 'group-hover:translate-x-1'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M19 9l-7 7-7-7"></path></svg>
           </button>
 
-          <a
-            href={whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 hover:bg-emerald-500 hover:text-white transition-all shadow-lg hover:shadow-emerald-500/20"
-            title="Consultar Pensum"
-          >
-            <WhatsAppIcon className="h-5 w-5" />
-          </a>
+          {course.isAvailable !== false ? (
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-500 text-white hover:bg-emerald-600 transition-all shadow-lg shadow-emerald-500/20 text-[10px] sm:text-xs font-black uppercase tracking-widest"
+              title="Inscribirse en el curso"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              <span>Inscribirse</span>
+            </a>
+          ) : (
+            <div className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed text-[10px] sm:text-xs font-black uppercase tracking-widest">
+              <span>Cupos agotados</span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -120,14 +127,20 @@ const CourseCard: React.FC<{ course: StudyPathCourse; allCourses: StudyPathCours
           )}
 
           <div className="pt-2">
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full block text-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-bold text-white bg-[#25D366] hover:bg-[#128C7E] transition-colors duration-300"
-            >
-              Solicitar Pensum Completo
-            </a>
+            {course.isAvailable !== false ? (
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full block text-center py-3 px-4 border border-transparent rounded-xl shadow-lg text-xs font-black uppercase tracking-widest text-white bg-emerald-500 hover:bg-emerald-600 transition-all duration-300 transform hover:scale-[1.02]"
+              >
+                Confirmar Inscripción
+              </a>
+            ) : (
+              <div className="w-full block text-center py-3 px-4 border border-gray-200 rounded-xl bg-gray-50 text-gray-400 text-xs font-black uppercase tracking-widest cursor-not-allowed">
+                Inscripciones Cerradas
+              </div>
+            )}
           </div>
         </div>
       </div>

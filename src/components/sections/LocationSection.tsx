@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { LOCATIONS } from '../../data/constants';
 import { Location } from '../../types';
 import ChevronLeftIcon from '../common/icons/ChevronLeftIcon';
@@ -40,6 +40,15 @@ interface LocationSectionProps {
 const LocationSection: React.FC<LocationSectionProps> = ({ selectedLocationId, setSelectedLocationId }) => {
   const { config } = useSiteConfig();
   const selectedLocation = config.locations.find(loc => loc.id === selectedLocationId) || config.locations[0];
+  const [viewMode, setViewMode] = useState<'map' | 'image'>('map');
+
+  useEffect(() => {
+    if (selectedLocation.mapUrl) {
+      setViewMode('map');
+    } else if (selectedLocation.imageUrl) {
+      setViewMode('image');
+    }
+  }, [selectedLocation.id, selectedLocation.mapUrl, selectedLocation.imageUrl]);
 
   return (
     <section id="ubicacion" className="py-24 bg-gray-50 overflow-hidden">
@@ -95,25 +104,67 @@ const LocationSection: React.FC<LocationSectionProps> = ({ selectedLocationId, s
               </div>
             </div>
 
-            {/* Mapa Interactivo */}
-            <div className="lg:w-2/3 relative h-[300px] sm:h-[400px] lg:h-auto border-t lg:border-t-0 border-gray-100">
-              <div className="absolute inset-0 bg-gray-50 flex flex-col items-center justify-center text-gray-300 gap-4">
-                <svg className="w-12 h-12 sm:w-20 sm:h-20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 20l-5.447-2.724A2 2 0 013 15.382V5.618a2 2 0 011.447-1.854L9 1m0 19l6 3m-6-3V1m6 22l5.447-2.724A2 2 0 0021 18.382V8.618a2 2 0 00-1.447-1.854L15 4m0 19V4m0 0L9 1" /></svg>
-                <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest animate-pulse">Cargando Mapa...</span>
+            {/* Mapa Interactivo y Visualización de Imagen */}
+            <div className="lg:w-2/3 relative h-[300px] sm:h-[400px] lg:h-auto border-t lg:border-t-0 border-gray-100 bg-gray-50 overflow-hidden">
+
+              {/* Controles de Vista (Solo si ambos existen) */}
+              {(selectedLocation.mapUrl && selectedLocation.imageUrl) && (
+                <div className="absolute top-4 right-4 z-20 flex bg-white/90 backdrop-blur-md rounded-xl p-1 shadow-lg border border-white/50">
+                  <button
+                    onClick={() => setViewMode('map')}
+                    className={`px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${viewMode === 'map' ? 'bg-blue-600 text-white shadow-md' : 'text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800'}`}
+                  >
+                    Mapa
+                  </button>
+                  <button
+                    onClick={() => setViewMode('image')}
+                    className={`px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${viewMode === 'image' ? 'bg-blue-600 text-white shadow-md' : 'text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800'}`}
+                  >
+                    Foto
+                  </button>
+                </div>
+              )}
+
+              {/* Loader Placeholder */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-300 gap-4">
+                <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest animate-pulse">Cargando...</span>
               </div>
-              {selectedLocation.mapUrl && (
+
+              {/* Vista de Mapa */}
+              {viewMode === 'map' && selectedLocation.mapUrl && (
                 <iframe
-                  key={selectedLocation.id}
+                  key={`map-${selectedLocation.id}`}
                   src={selectedLocation.mapUrl}
-                  className="absolute inset-0 w-full h-full border-0 grayscale hover:grayscale-0 transition-all duration-1000"
+                  className="absolute inset-0 w-full h-full border-0 grayscale hover:grayscale-0 transition-all duration-1000 z-10"
                   allowFullScreen={false}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   title={`Sede ${selectedLocation.name}`}
                 ></iframe>
               )}
-              {/* Overlay de información del mapa en móviles */}
-              <div className="absolute bottom-4 left-4 right-4 lg:hidden bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-2xl border border-white/50">
+
+              {/* Vista de Imagen */}
+              {viewMode === 'image' && selectedLocation.imageUrl && (
+                <div className="absolute inset-0 z-10 bg-gray-900 group">
+                  <img
+                    key={`img-${selectedLocation.id}`}
+                    src={selectedLocation.imageUrl}
+                    alt={selectedLocation.name}
+                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+              )}
+
+              {/* Fallback si no hay nada */}
+              {(!selectedLocation.mapUrl && !selectedLocation.imageUrl) && (
+                <div className="absolute inset-0 z-10 flex items-center justify-center bg-gray-100">
+                  <p className="text-gray-400 font-bold text-xs uppercase tracking-widest">Información no disponible</p>
+                </div>
+              )}
+
+              {/* Overlay de información en móviles */}
+              <div className="absolute bottom-4 left-4 right-4 lg:hidden bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-2xl border border-white/50 z-20">
                 <h4 className="font-black text-gray-900 uppercase tracking-tight text-xs">{selectedLocation.name}</h4>
                 <p className="text-[10px] text-gray-600 mt-0.5 line-clamp-1">{selectedLocation.address}</p>
               </div>

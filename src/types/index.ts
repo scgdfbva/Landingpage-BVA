@@ -17,6 +17,7 @@ export interface StudyPathCourse {
   prerequisiteId?: string;
   nextCourseId?: string;
   imageUrl: string;
+  isAvailable?: boolean; // Nuevo campo para controlar disponibilidad
 }
 
 export interface AboutInfo {
@@ -30,6 +31,7 @@ export interface Location {
   name: string;
   address: string;
   mapUrl: string | null;
+  imageUrl?: string;
 }
 
 // 🔹 Tipo para el formato de visualización de la sección Asistencia Comunal

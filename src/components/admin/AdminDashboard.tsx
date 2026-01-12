@@ -84,6 +84,16 @@ const Icons = {
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
     ),
+    Moon: () => (
+        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+        </svg>
+    ),
+    Sun: () => (
+        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+        </svg>
+    ),
 };
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -91,12 +101,12 @@ const Icons = {
 // ════════════════════════════════════════════════════════════════════════════
 const Card: React.FC<{ children: React.ReactNode; className?: string; title?: string; subtitle?: string; action?: React.ReactNode }> =
     ({ children, className = '', title, subtitle, action }) => (
-        <div className={`bg-white rounded-2xl border border-gray-200/60 shadow-sm transition-all duration-300 hover:shadow-md/10 ${className}`}>
+        <div className={`bg-white dark:bg-gray-900 rounded-2xl border border-gray-200/60 dark:border-white/10 shadow-sm transition-all duration-300 hover:shadow-md/10 ${className}`}>
             {(title || action) && (
-                <div className="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
+                <div className="px-6 py-5 border-b border-gray-100 dark:border-white/5 flex items-center justify-between">
                     <div>
-                        {title && <h3 className="text-lg font-bold text-gray-900 tracking-tight">{title}</h3>}
-                        {subtitle && <p className="text-sm text-gray-500 mt-1 font-medium">{subtitle}</p>}
+                        {title && <h3 className="text-sm font-bold text-gray-900 dark:text-white tracking-tight">{title}</h3>}
+                        {subtitle && <p className="text-[10.5px] text-gray-500 dark:text-gray-400 mt-1 font-medium">{subtitle}</p>}
                     </div>
                     {action}
                 </div>
@@ -108,13 +118,13 @@ const Card: React.FC<{ children: React.ReactNode; className?: string; title?: st
 const Input: React.FC<{ label: string; value: string; onChange: (v: string) => void; type?: string; placeholder?: string; className?: string }> =
     ({ label, value, onChange, type = 'text', placeholder, className = '' }) => (
         <div className={className}>
-            <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2.5 ml-1">{label}</label>
+            <label className="block text-[9px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-2.5 ml-1">{label}</label>
             <input
                 type={type}
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder={placeholder}
-                className="w-full px-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl text-sm text-gray-900 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none placeholder:text-gray-400"
+                className="w-full px-4 py-3 bg-gray-50/50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl text-xs text-gray-900 dark:text-white focus:bg-white dark:focus:bg-gray-800 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none placeholder:text-gray-400 dark:placeholder:text-gray-600"
             />
         </div>
     );
@@ -122,12 +132,12 @@ const Input: React.FC<{ label: string; value: string; onChange: (v: string) => v
 const TextArea: React.FC<{ label: string; value: string; onChange: (v: string) => void; rows?: number; className?: string }> =
     ({ label, value, onChange, rows = 4, className = '' }) => (
         <div className={className}>
-            <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">{label}</label>
+            <label className="block text-[9px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">{label}</label>
             <textarea
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 rows={rows}
-                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-900 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all outline-none resize-none"
+                className="w-full px-4 py-2.5 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl text-xs text-gray-900 dark:text-white focus:bg-white dark:focus:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all outline-none resize-none"
             />
         </div>
     );
@@ -135,13 +145,13 @@ const TextArea: React.FC<{ label: string; value: string; onChange: (v: string) =
 const Select: React.FC<{ label: string; value: string; onChange: (v: string) => void; options: { value: string; label: string }[]; className?: string }> =
     ({ label, value, onChange, options, className = '' }) => (
         <div className={className}>
-            <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">{label}</label>
+            <label className="block text-[9px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">{label}</label>
             <select
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
-                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-900 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all outline-none"
+                className="w-full px-4 py-2.5 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl text-xs text-gray-900 dark:text-white focus:bg-white dark:focus:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all outline-none"
             >
-                {options.map(opt => <option key={opt.value} value={opt.value} className="bg-white text-gray-900">{opt.label}</option>)}
+                {options.map(opt => <option key={opt.value} value={opt.value} className="bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-xs">{opt.label}</option>)}
             </select>
         </div>
     );
@@ -150,14 +160,14 @@ const Button: React.FC<{ children: React.ReactNode; onClick?: () => void; varian
     ({ children, onClick, variant = 'primary', size = 'md', className = '', disabled, icon }) => {
         const variants = {
             primary: 'bg-gradient-to-r from-blue-600 to-blue-700 text-white hover:from-blue-700 hover:to-blue-800 shadow-lg shadow-blue-500/25',
-            secondary: 'bg-gray-100 text-gray-700 hover:bg-gray-200',
-            danger: 'bg-red-50 text-red-600 hover:bg-red-100',
-            ghost: 'bg-transparent text-gray-600 hover:bg-gray-100',
+            secondary: 'bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20',
+            danger: 'bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-500/20',
+            ghost: 'bg-transparent text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5',
         };
         const sizes = {
-            sm: 'px-3 py-1.5 text-[10px] sm:text-xs',
-            md: 'px-4 py-2.5 text-xs sm:text-sm',
-            lg: 'px-6 py-3 text-sm sm:text-base'
+            sm: 'px-3 py-1.5 text-[7.5px] sm:text-[9px]',
+            md: 'px-4 py-2.5 text-[9px] sm:text-[10.5px]',
+            lg: 'px-6 py-3 text-[10.5px] sm:text-xs'
         };
         return (
             <button
@@ -172,11 +182,11 @@ const Button: React.FC<{ children: React.ReactNode; onClick?: () => void; varian
     };
 
 const StatCard: React.FC<{ label: string; value: string | number; icon: React.ReactNode; color: string }> = ({ label, value, icon, color }) => (
-    <div className={`bg-white rounded-2xl p-6 border border-gray-100 shadow-sm transition-all hover:shadow-md group`}>
+    <div className={`bg-white dark:bg-gray-900 rounded-2xl p-6 border border-gray-100 dark:border-white/5 shadow-sm transition-all hover:shadow-md group`}>
         <div className="flex items-center justify-between">
             <div>
-                <p className="text-gray-400 text-xs font-bold uppercase tracking-widest">{label}</p>
-                <p className="text-3xl font-black mt-2 text-gray-900">{value}</p>
+                <p className="text-gray-400 dark:text-gray-500 text-[9px] font-bold uppercase tracking-widest">{label}</p>
+                <p className="text-[22.5px] font-black mt-2 text-gray-900 dark:text-white">{value}</p>
             </div>
             <div className={`w-14 h-14 bg-gradient-to-br ${color} rounded-2xl flex items-center justify-center text-white shadow-lg shadow-current/10 group-hover:scale-110 transition-transform duration-300`}>
                 {icon}
@@ -188,8 +198,8 @@ const StatCard: React.FC<{ label: string; value: string | number; icon: React.Re
 // ════════════════════════════════════════════════════════════════════════════
 // 📝 EDITOR DE CURSOS
 // ════════════════════════════════════════════════════════════════════════════
-const CourseEditor: React.FC<{ course: StudyPathCourse; allCourses: StudyPathCourse[]; onUpdate: (c: StudyPathCourse) => void }> =
-    React.memo(({ course, allCourses, onUpdate }) => {
+const CourseEditor: React.FC<{ course: StudyPathCourse; allCourses: StudyPathCourse[]; onUpdate: (c: StudyPathCourse) => void; onDelete: (id: string) => void }> =
+    React.memo(({ course, allCourses, onUpdate, onDelete }) => {
         const [isOpen, setIsOpen] = useState(false);
         const [data, setData] = useState(course);
 
@@ -202,25 +212,37 @@ const CourseEditor: React.FC<{ course: StudyPathCourse; allCourses: StudyPathCou
         };
 
         return (
-            <div className={`bg-white border rounded-2xl overflow-hidden transition-all duration-300 ${isOpen ? 'ring-2 ring-blue-500 shadow-xl border-transparent scale-[1.01]' : 'border-gray-100 hover:border-blue-200 hover:shadow-md'}`}>
+            <div className={`bg-white dark:bg-gray-900 border rounded-2xl overflow-hidden transition-all duration-300 ${isOpen ? 'ring-2 ring-blue-500 shadow-xl border-transparent scale-[1.01]' : 'border-gray-100 dark:border-white/5 hover:border-blue-200 dark:hover:border-blue-500/30 hover:shadow-md'}`}>
                 <div className="px-6 py-5 flex items-center justify-between cursor-pointer group" onClick={() => setIsOpen(!isOpen)}>
                     <div className="flex items-center gap-5">
                         <div className="relative">
-                            <img src={course.imageUrl} alt="" className="w-14 h-14 rounded-2xl object-cover border border-gray-100 shadow-sm" />
-                            <div className="absolute -top-2 -right-2 w-6 h-6 bg-blue-600 text-white text-[10px] font-bold rounded-lg flex items-center justify-center border-2 border-white shadow-sm">
+                            <img src={course.imageUrl} alt="" className="w-14 h-14 rounded-2xl object-cover border border-gray-100 dark:border-white/10 shadow-sm" />
+                            <div className="absolute -top-2 -right-2 w-6 h-6 bg-blue-600 text-white text-[7.5px] font-bold rounded-lg flex items-center justify-center border-2 border-white dark:border-gray-900 shadow-sm">
                                 {allCourses.indexOf(course) + 1}
                             </div>
                         </div>
                         <div>
-                            <h4 className="font-bold text-gray-900 group-hover:text-blue-600 transition-colors">{course.title}</h4>
+                            <h4 className="font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-xs">{course.title}</h4>
                             <div className="flex items-center gap-2 mt-1.5">
-                                <span className="text-[10px] px-2 py-0.5 bg-blue-50 text-blue-600 rounded-lg font-black uppercase tracking-wider">{course.stage}</span>
-                                <span className="text-[10px] px-2 py-0.5 bg-gray-50 text-gray-400 rounded-lg font-bold uppercase tracking-wider">{course.category || 'Sin Categoría'}</span>
+                                <span className="text-[7.5px] px-2 py-0.5 bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-lg font-black uppercase tracking-wider">{course.stage}</span>
+                                <span className="text-[7.5px] px-2 py-0.5 bg-gray-50 dark:bg-white/5 text-gray-400 dark:text-gray-500 rounded-lg font-bold uppercase tracking-wider">{course.category || 'Sin Categoría'}</span>
                             </div>
                         </div>
                     </div>
                     <div className="flex items-center gap-4">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${isOpen ? 'bg-blue-600 text-white rotate-180' : 'bg-gray-50 text-gray-400 group-hover:bg-blue-50 group-hover:text-blue-600'}`}>
+                        <button
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                if (confirm('¿Estás seguro de que deseas eliminar este curso? Esta acción no se puede deshacer.')) {
+                                    onDelete(course.id);
+                                }
+                            }}
+                            className="p-2.5 text-gray-300 dark:text-gray-600 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-xl transition-all"
+                            title="Eliminar curso"
+                        >
+                            <Icons.Trash />
+                        </button>
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${isOpen ? 'bg-blue-600 text-white rotate-180' : 'bg-gray-50 dark:bg-white/5 text-gray-400 dark:text-gray-500 group-hover:bg-blue-50 dark:group-hover:bg-blue-500/20 group-hover:text-blue-600 dark:group-hover:text-blue-400'}`}>
                             <ChevronDownIcon className="w-5 h-5" />
                         </div>
                     </div>
@@ -239,6 +261,22 @@ const CourseEditor: React.FC<{ course: StudyPathCourse; allCourses: StudyPathCou
                             </div>
                             <div className="space-y-6">
                                 <TextArea label="Objetivo y Descripción" value={data.objective} onChange={(v) => update('objective', v)} rows={6} />
+
+                                <div className="flex items-center justify-between p-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-white/5">
+                                    <div>
+                                        <h5 className="font-bold text-gray-900 dark:text-white text-xs">Disponibilidad del Curso</h5>
+                                        <p className="text-[10px] text-gray-500 dark:text-gray-400">Si se desactiva, mostrará "Cupos Agotados"</p>
+                                    </div>
+                                    <label className="relative inline-flex items-center cursor-pointer">
+                                        <input
+                                            type="checkbox"
+                                            className="sr-only peer"
+                                            checked={data.isAvailable !== false} // Default to true if undefined
+                                            onChange={(e) => update('isAvailable', e.target.checked)}
+                                        />
+                                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+                                    </label>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -302,51 +340,51 @@ const PostEditor: React.FC<{ post: CommunalPost; onUpdate: (p: CommunalPost) => 
     };
 
     return (
-        <div className={`bg-white border rounded-2xl overflow-hidden transition-all duration-300 ${isOpen ? 'ring-2 ring-blue-500 shadow-xl border-transparent scale-[1.01]' : 'border-gray-100 hover:border-blue-200 hover:shadow-md'}`}>
+        <div className={`bg-white dark:bg-gray-900 border rounded-2xl overflow-hidden transition-all duration-300 ${isOpen ? 'ring-2 ring-blue-500 shadow-xl border-transparent scale-[1.01]' : 'border-gray-100 dark:border-white/5 hover:border-blue-200 dark:hover:border-blue-500/30 hover:shadow-md'}`}>
             <div className="px-6 py-5 flex items-center justify-between">
                 <div className="flex items-center gap-5 cursor-pointer flex-1 group" onClick={() => setIsOpen(!isOpen)}>
-                    <div className="w-16 h-16 bg-gray-100 rounded-2xl overflow-hidden flex items-center justify-center border border-gray-100 shadow-inner shrink-0">
+                    <div className="w-16 h-16 bg-gray-100 dark:bg-white/5 rounded-2xl overflow-hidden flex items-center justify-center border border-gray-100 dark:border-white/10 shadow-inner shrink-0">
                         {data.type === 'image' && data.url ? <img src={data.url} className="w-full h-full object-cover" /> :
-                            <div className="flex flex-col items-center gap-1 text-gray-400">
+                            <div className="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500">
                                 <Icons.Content />
-                                <span className="text-[8px] font-black uppercase tracking-tighter">{data.platform || 'VIDEO'}</span>
+                                <span className="text-[6px] font-black uppercase tracking-tighter">{data.platform || 'VIDEO'}</span>
                             </div>
                         }
                     </div>
                     <div>
-                        <h4 className="font-bold text-gray-900 group-hover:text-blue-600 transition-colors">{data.title || 'Nueva Publicación'}</h4>
+                        <h4 className="font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-xs">{data.title || 'Nueva Publicación'}</h4>
                         <div className="flex items-center gap-3 mt-2">
-                            <span className={`text-[10px] px-2 py-0.5 rounded-lg font-black uppercase tracking-wider ${data.type === 'video' ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'}`}>
+                            <span className={`text-[7.5px] px-2 py-0.5 rounded-lg font-black uppercase tracking-wider ${data.type === 'video' ? 'bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400' : 'bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400'}`}>
                                 {data.platform || data.type}
                             </span>
-                            <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">{data.date || 'Sin Fecha'}</span>
+                            <span className="text-[7.5px] text-gray-400 dark:text-gray-500 font-bold uppercase tracking-widest">{data.date || 'Sin Fecha'}</span>
                         </div>
                     </div>
                 </div>
                 <div className="flex items-center gap-4">
-                    <button onClick={() => onDelete(post.id)} className="p-2.5 text-gray-300 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all">
+                    <button onClick={() => onDelete(post.id)} className="p-2.5 text-gray-300 dark:text-gray-600 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-xl transition-all">
                         <Icons.Trash />
                     </button>
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${isOpen ? 'bg-blue-600 text-white rotate-180' : 'bg-gray-50 text-gray-400 group-hover:bg-blue-50 group-hover:text-blue-600'}`} onClick={() => setIsOpen(!isOpen)}>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${isOpen ? 'bg-blue-600 text-white rotate-180' : 'bg-gray-50 dark:bg-white/5 text-gray-400 dark:text-gray-500 group-hover:bg-blue-50 dark:group-hover:bg-blue-500/20 group-hover:text-blue-600 dark:group-hover:text-blue-400'}`} onClick={() => setIsOpen(!isOpen)}>
                         <ChevronDownIcon className="w-5 h-5" />
                     </div>
                 </div>
             </div>
             {isOpen && (
-                <div className="px-6 py-8 border-t border-gray-100 bg-gray-50/30 animate-fade-in-down">
+                <div className="px-6 py-8 border-t border-gray-100 dark:border-white/5 bg-gray-50/30 dark:bg-black/20 animate-fade-in-down">
                     <div className="grid md:grid-cols-2 gap-8">
                         <div className="space-y-6">
                             <Input label="Título de la Publicación" value={data.title} onChange={(v) => update('title', v)} />
                             <Input label="Fecha de Publicación" value={data.date} onChange={(v) => update('date', v)} type="date" />
                             <div>
-                                <label className="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-3 ml-1">Origen del Contenido (URL)</label>
+                                <label className="block text-[7.5px] font-black text-gray-400 uppercase tracking-[0.2em] mb-3 ml-1">Origen del Contenido (URL)</label>
                                 <div className="relative">
                                     <input value={data.url} onChange={(e) => update('url', e.target.value)} onBlur={parseUrl}
                                         placeholder="Link de YouTube, Instagram, TikTok o Imagen..."
                                         className="w-full px-5 py-3.5 pr-12 bg-white border border-gray-200 rounded-xl text-sm focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none" />
                                     {loading && <div className="absolute right-4 top-1/2 -translate-y-1/2"><div className="w-5 h-5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div></div>}
                                 </div>
-                                {data.platform && <p className="text-[10px] text-blue-500 font-bold mt-2 ml-1 uppercase tracking-widest">✓ Detectado: {data.platform}</p>}
+                                {data.platform && <p className="text-[7.5px] text-blue-500 font-bold mt-2 ml-1 uppercase tracking-widest">✓ Detectado: {data.platform}</p>}
                             </div>
                         </div>
                         <div className="space-y-6">
@@ -455,26 +493,26 @@ const ServiceEditor: React.FC<{ service: Service; onUpdate: (s: Service) => void
     ];
 
     return (
-        <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
+        <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-white/5 rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
             <div className="px-5 py-4 flex items-center justify-between">
                 <div className="flex items-center gap-5 cursor-pointer flex-1 group" onClick={() => setIsOpen(!isOpen)}>
                     <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-blue-400 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-blue-500/20 group-hover:scale-110 transition-transform">
                         <IconComponent className="w-8 h-8" />
                     </div>
                     <div>
-                        <h4 className="font-semibold text-gray-900">{data.title || 'Nuevo Servicio'}</h4>
-                        <span className="text-xs px-2 py-0.5 bg-green-50 text-green-600 rounded-full font-medium">
+                        <h4 className="font-semibold text-gray-900 dark:text-white text-[12px]">{data.title || 'Nuevo Servicio'}</h4>
+                        <span className="text-[9px] px-2 py-0.5 bg-green-50 dark:bg-green-500/10 text-green-600 dark:text-green-400 rounded-full font-medium">
                             {data.features.length} características
                         </span>
                     </div>
                 </div>
                 <div className="flex items-center gap-2">
                     <Button variant="danger" size="sm" onClick={() => onDelete(service.id)} icon={<Icons.Trash />}>Eliminar</Button>
-                    <ChevronDownIcon className={`w-5 h-5 text-gray-400 transition-transform cursor-pointer ${isOpen ? 'rotate-180' : ''}`} onClick={() => setIsOpen(!isOpen)} />
+                    <ChevronDownIcon className={`w-5 h-5 text-gray-400 dark:text-gray-500 transition-transform cursor-pointer ${isOpen ? 'rotate-180' : ''}`} onClick={() => setIsOpen(!isOpen)} />
                 </div>
             </div>
             {isOpen && (
-                <div className="px-5 py-5 border-t border-gray-100 bg-gray-50/30 space-y-5">
+                <div className="px-5 py-5 border-t border-gray-100 dark:border-white/5 bg-gray-50/30 dark:bg-black/20 space-y-5">
                     <div className="grid md:grid-cols-2 gap-5">
                         <Input label="Título del Servicio" value={data.title} onChange={(v) => update('title', v)} />
                         <Select
@@ -488,12 +526,12 @@ const ServiceEditor: React.FC<{ service: Service; onUpdate: (s: Service) => void
 
                     {/* Editor de Características */}
                     <div>
-                        <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Características del Servicio</label>
+                        <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">Características del Servicio</label>
                         <div className="space-y-2 mb-3">
                             {data.features.map((feature, idx) => (
-                                <div key={idx} className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-2">
-                                    <span className="flex-1 text-sm text-gray-700">{feature}</span>
-                                    <button onClick={() => removeFeature(idx)} className="text-red-400 hover:text-red-600 transition-colors">
+                                <div key={idx} className="flex items-center gap-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-white/5 rounded-xl px-4 py-2">
+                                    <span className="flex-1 text-[10.5px] text-gray-700 dark:text-gray-300">{feature}</span>
+                                    <button onClick={() => removeFeature(idx)} className="text-red-400 dark:text-red-600 hover:text-red-600 dark:hover:text-red-400 transition-colors">
                                         <Icons.Trash />
                                     </button>
                                 </div>
@@ -505,31 +543,31 @@ const ServiceEditor: React.FC<{ service: Service; onUpdate: (s: Service) => void
                                 onChange={(e) => setNewFeature(e.target.value)}
                                 placeholder="Nueva característica..."
                                 onKeyDown={(e) => e.key === 'Enter' && addFeature()}
-                                className="flex-1 px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all outline-none"
+                                className="flex-1 px-4 py-2.5 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl text-sm text-gray-900 dark:text-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all outline-none placeholder:text-gray-400 dark:placeholder:text-gray-600"
                             />
                             <Button onClick={addFeature} icon={<Icons.Plus />}>Agregar</Button>
                         </div>
                     </div>
 
                     {/* Vista Previa */}
-                    <div className="mt-4 p-4 bg-white border border-gray-200 rounded-xl">
-                        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Vista Previa</p>
+                    <div className="mt-4 p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-white/5 rounded-xl">
+                        <p className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-3">Vista Previa</p>
                         <div className="flex items-start gap-4">
                             <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center text-white shrink-0">
                                 <IconComponent className="w-7 h-7" />
                             </div>
                             <div>
-                                <h5 className="font-semibold text-gray-900 mb-1">{data.title || 'Título del Servicio'}</h5>
-                                <p className="text-sm text-gray-600 mb-2">{data.description || 'Descripción del servicio...'}</p>
+                                <h5 className="font-semibold text-gray-900 dark:text-white mb-1 text-[12px]">{data.title || 'Título del Servicio'}</h5>
+                                <p className="text-[10.5px] text-gray-600 dark:text-gray-400 mb-2">{data.description || 'Descripción del servicio...'}</p>
                                 {data.features.length > 0 && (
-                                    <ul className="text-xs text-gray-500 space-y-1">
+                                    <ul className="text-[9px] text-gray-500 dark:text-gray-400 space-y-1">
                                         {data.features.slice(0, 3).map((f, i) => (
                                             <li key={i} className="flex items-center gap-1">
                                                 <span className="w-1 h-1 bg-blue-500 rounded-full"></span>
                                                 {f}
                                             </li>
                                         ))}
-                                        {data.features.length > 3 && <li className="text-gray-400">+{data.features.length - 3} más...</li>}
+                                        {data.features.length > 3 && <li className="text-gray-400 dark:text-gray-600">+{data.features.length - 3} más...</li>}
                                     </ul>
                                 )}
                             </div>
@@ -557,46 +595,61 @@ const LocationEditor: React.FC<{ location: Location; onUpdate: (l: Location) => 
     };
 
     return (
-        <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
+        <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-white/5 rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
             <div className="px-5 py-4 flex items-center justify-between">
                 <div className="flex items-center gap-5 cursor-pointer flex-1 group" onClick={() => setIsOpen(!isOpen)}>
                     <div className="w-16 h-16 bg-gradient-to-br from-purple-600 to-purple-400 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-purple-500/20 group-hover:scale-110 transition-transform">
                         <Icons.MapPin className="w-8 h-8" />
                     </div>
                     <div>
-                        <h4 className="font-semibold text-gray-900">{data.name || 'Nueva Sede'}</h4>
-                        <span className="text-xs px-2 py-0.5 bg-purple-50 text-purple-600 rounded-full font-medium">
+                        <h4 className="font-semibold text-gray-900 dark:text-white text-[12px]">{data.name || 'Nueva Sede'}</h4>
+                        <span className="text-[9px] px-2 py-0.5 bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-full font-medium">
                             {data.address ? 'Dirección asignada' : 'Sin dirección'}
                         </span>
                     </div>
                 </div>
                 <div className="flex items-center gap-2">
                     <Button variant="danger" size="sm" onClick={() => onDelete(location.id)} icon={<Icons.Trash />}>Eliminar</Button>
-                    <ChevronDownIcon className={`w-5 h-5 text-gray-400 transition-transform cursor-pointer ${isOpen ? 'rotate-180' : ''}`} onClick={() => setIsOpen(!isOpen)} />
+                    <ChevronDownIcon className={`w-5 h-5 text-gray-400 dark:text-gray-500 transition-transform cursor-pointer ${isOpen ? 'rotate-180' : ''}`} onClick={() => setIsOpen(!isOpen)} />
                 </div>
             </div>
             {isOpen && (
-                <div className="px-5 py-5 border-t border-gray-100 bg-gray-50/30 space-y-5">
+                <div className="px-5 py-5 border-t border-gray-100 dark:border-white/5 bg-gray-50/30 dark:bg-black/20 space-y-5">
                     <Input label="Nombre de la Sede" value={data.name} onChange={(v) => update('name', v)} />
                     <TextArea label="Dirección Completa" value={data.address} onChange={(v) => update('address', v)} rows={3} />
                     <Input label="URL de Google Maps (iframe src)" value={data.mapUrl || ''} onChange={(v) => update('mapUrl', v)} placeholder="Ej: https://www.google.com/maps/embed?pb=..." />
+                    <Input label="URL de Imagen (Imgur / Otra)" value={data.imageUrl || ''} onChange={(v) => update('imageUrl', v)} placeholder="Ej: https://i.imgur.com/..." />
 
-                    {data.mapUrl && (
-                        <div className="mt-4 p-4 bg-white border border-gray-200 rounded-xl">
-                            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Vista Previa del Mapa</p>
-                            <div className="aspect-video rounded-xl overflow-hidden border border-gray-200">
-                                <iframe
-                                    src={data.mapUrl}
-                                    width="100%"
-                                    height="100%"
-                                    style={{ border: 0 }}
-                                    allowFullScreen={false}
-                                    loading="lazy"
-                                    referrerPolicy="no-referrer-when-downgrade"
-                                ></iframe>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {data.mapUrl && (
+                            <div className="mt-4 p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-white/5 rounded-xl">
+                                <p className="text-[9px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-2 pt-2">Vista Previa del Mapa</p>
+                                <div className="aspect-video rounded-xl overflow-hidden border border-gray-200 dark:border-white/10">
+                                    <iframe
+                                        src={data.mapUrl}
+                                        width="100%"
+                                        height="100%"
+                                        style={{ border: 0 }}
+                                        allowFullScreen={false}
+                                        loading="lazy"
+                                        referrerPolicy="no-referrer-when-downgrade"
+                                    ></iframe>
+                                </div>
                             </div>
-                        </div>
-                    )}
+                        )}
+                        {data.imageUrl && (
+                            <div className="mt-4 p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-white/5 rounded-xl">
+                                <p className="text-[9px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-2 pt-2">Vista Previa de Imagen</p>
+                                <div className="aspect-video rounded-xl overflow-hidden border border-gray-200 dark:border-white/10 group relative">
+                                    <img
+                                        src={data.imageUrl}
+                                        alt="Vista previa"
+                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                    />
+                                </div>
+                            </div>
+                        )}
+                    </div>
                 </div>
             )}
         </div>
@@ -612,6 +665,23 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
     const [formData, setFormData] = useState<SiteConfig>(config);
     const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
     const [sidebarOpen, setSidebarOpen] = useState(true);
+    const [darkMode, setDarkMode] = useState(() => localStorage.getItem('adminDarkMode') === 'true');
+
+    useEffect(() => {
+        const root = document.documentElement;
+        console.log('[AdminDashboard] Dark Mode Effect:', darkMode); // DEBUG
+        if (darkMode) {
+            root.classList.add('dark');
+            root.setAttribute('data-theme', 'dark');
+            console.log('[AdminDashboard] CLASS ADDED: dark');
+        } else {
+            root.classList.remove('dark');
+            root.setAttribute('data-theme', 'light');
+            root.removeAttribute('data-theme'); // Limpiar si es light para mantenerlo limpio
+            console.log('[AdminDashboard] CLASS REMOVED: dark');
+        }
+        localStorage.setItem('adminDarkMode', darkMode.toString());
+    }, [darkMode]);
 
     // 👤 Obtener usuario actual
     const currentUserName = localStorage.getItem('adminUser');
@@ -693,6 +763,19 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
         setTimeout(() => { setSaveStatus('saved'); setTimeout(() => setSaveStatus('idle'), 2000); }, 500);
     };
 
+    const addCourse = () => {
+        const newCourse: StudyPathCourse = {
+            id: `course-${Date.now()}`,
+            title: '',
+            stage: 'Introducción',
+            objective: '',
+            imageUrl: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800&auto=format&fit=crop',
+            category: '',
+            isAvailable: true
+        };
+        setFormData(prev => ({ ...prev, courses: [...prev.courses, newCourse] }));
+    };
+
     const addPost = () => {
         const newPost: CommunalPost = { id: `post-${Date.now()}`, title: '', description: '', type: 'image', url: '', date: new Date().toISOString().split('T')[0] };
         setFormData(prev => ({ ...prev, communalPosts: [newPost, ...prev.communalPosts] }));
@@ -745,16 +828,16 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
     ] as const).filter(item => userPermissions.includes(item.id as AdminTab));
 
     return (
-        <div className="flex h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="flex h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900">
             {/* Sidebar */}
-            <aside className={`${sidebarOpen ? 'w-72' : 'w-24'} bg-white border-r border-gray-200/60 flex flex-col transition-all duration-500 ease-in-out z-20 shadow-2xl shadow-gray-200/20`}>
-                <div className="h-20 flex items-center justify-center border-b border-gray-100 flex-shrink-0">
+            <aside className={`${sidebarOpen ? 'w-72' : 'w-24'} bg-white dark:bg-gray-900 border-r border-gray-200/60 dark:border-white/10 flex flex-col transition-all duration-500 ease-in-out z-20 shadow-2xl shadow-gray-200/20 dark:shadow-none`}>
+                <div className="h-20 flex items-center justify-center border-b border-gray-100 dark:border-white/5 flex-shrink-0">
                     {sidebarOpen ? (
                         <div className="flex items-center gap-3 animate-fade-in px-6 w-full">
                             <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
                                 <Icons.Dashboard />
                             </div>
-                            <span className="font-black text-xl text-gray-900 tracking-tighter uppercase">Admin<span className="text-blue-600">Panel</span></span>
+                            <span className="font-black text-[15.5px] text-gray-900 dark:text-white tracking-tighter uppercase">Admin<span className="text-blue-600">Panel</span></span>
                         </div>
                     ) : (
                         <div className="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30 group hover:scale-110 transition-transform">
@@ -769,47 +852,57 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                             onClick={() => changeTab(item.id)}
                             className={`w-full flex items-center gap-4 px-4 py-4 rounded-2xl font-bold transition-all group relative ${activeTab === item.id
                                 ? 'bg-blue-600 text-white shadow-xl shadow-blue-500/30'
-                                : 'text-gray-400 hover:bg-gray-50 hover:text-gray-900'}`}
+                                : 'text-gray-400 dark:text-gray-500 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white'}`}
                         >
                             <div className={`shrink-0 transition-transform duration-300 ${activeTab === item.id ? 'scale-110' : 'group-hover:scale-110'}`}>
                                 {item.icon}
                             </div>
-                            {sidebarOpen && <span className="text-sm tracking-wide transition-all duration-300 uppercase font-black">{item.label}</span>}
+                            {sidebarOpen && <span className="text-[10.5px] tracking-wide transition-all duration-300 uppercase font-black">{item.label}</span>}
                             {activeTab === item.id && !sidebarOpen && (
-                                <div className="absolute left-full ml-4 px-3 py-1.5 bg-gray-900 text-white text-[10px] font-black rounded-lg whitespace-nowrap z-50 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-widest">
+                                <div className="absolute left-full ml-4 px-3 py-1.5 bg-gray-900 text-white text-[7.5px] font-black rounded-lg whitespace-nowrap z-50 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-widest">
                                     {item.label}
                                 </div>
                             )}
                         </button>
                     ))}
                 </nav>
-                <div className="p-4 border-t border-gray-100 mt-auto">
+                <div className="p-4 border-t border-gray-100 dark:border-white/5 mt-auto">
                     <button
                         onClick={onLogout}
-                        className={`w-full flex items-center gap-4 px-4 py-4 rounded-2xl font-black transition-all text-red-400 hover:bg-red-50 hover:text-red-600 group ${!sidebarOpen && 'justify-center'}`}
+                        className={`w-full flex items-center gap-4 px-4 py-4 rounded-2xl font-black transition-all text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600 group ${!sidebarOpen && 'justify-center'}`}
                     >
                         <Icons.Logout />
-                        {sidebarOpen && <span className="text-sm uppercase tracking-wide">Cerrar Sesión</span>}
+                        {sidebarOpen && <span className="text-[10.5px] uppercase tracking-wide">Cerrar Sesión</span>}
                     </button>
                 </div>
             </aside>
 
             {/* Main Content */}
-            <main className="flex-1 flex flex-col overflow-hidden bg-gray-50">
-                <header className="h-20 bg-white border-b border-gray-100 flex items-center justify-between px-8 z-10">
+            <main className="flex-1 flex flex-col overflow-hidden bg-gray-50 dark:bg-gray-950">
+                <header className="h-20 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-white/5 flex items-center justify-between px-8 z-10">
                     <div className="flex items-center gap-6">
-                        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="w-10 h-10 flex items-center justify-center hover:bg-gray-50 rounded-xl text-gray-400 transition-colors">
+                        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="w-10 h-10 flex items-center justify-center hover:bg-gray-50 dark:hover:bg-white/5 rounded-xl text-gray-400 transition-colors">
                             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 6h16M4 12h16M4 18h16" /></svg>
                         </button>
                         <div>
-                            <h1 className="text-2xl font-black text-gray-900 tracking-tight uppercase">{navItems.find(n => n.id === activeTab)?.label}</h1>
-                            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-0.5">Gestión de Biblioteca Virtual</p>
+                            <h1 className="text-[18px] font-black text-gray-900 dark:text-white tracking-tight uppercase">{navItems.find(n => n.id === activeTab)?.label}</h1>
+                            <p className="text-[7.5px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-0.5">Gestión de Biblioteca Virtual</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-4">
-                        <div className={`flex items-center gap-2 px-4 py-2 rounded-xl border transition-all duration-500 ${saveStatus === 'saved' ? 'border-emerald-100 bg-emerald-50 text-emerald-600' : 'border-blue-50 bg-blue-50/50 text-blue-600'}`}>
+                        <button
+                            onClick={() => {
+                                console.log('[AdminDashboard] Toggle clicked. Current state:', darkMode);
+                                setDarkMode(prev => !prev);
+                            }}
+                            className="w-10 h-10 flex items-center justify-center rounded-xl bg-gray-50 dark:bg-white/5 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all border border-gray-100 dark:border-white/10"
+                            title={darkMode ? 'Modo Claro' : 'Modo Oscuro'}
+                        >
+                            {darkMode ? <Icons.Sun /> : <Icons.Moon />}
+                        </button>
+                        <div className={`flex items-center gap-2 px-4 py-2 rounded-xl border transition-all duration-500 ${saveStatus === 'saved' ? 'border-emerald-100 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600' : 'border-blue-50 bg-blue-50/50 dark:bg-blue-500/10 text-blue-600'}`}>
                             <div className={`w-2 h-2 rounded-full ${saveStatus === 'saving' ? 'bg-blue-600 animate-ping' : saveStatus === 'saved' ? 'bg-emerald-600' : 'bg-blue-600'}`} />
-                            <span className="text-[10px] font-black uppercase tracking-widest">
+                            <span className="text-[7.5px] font-black uppercase tracking-widest">
                                 {saveStatus === 'saving' ? 'Sincronizando...' : saveStatus === 'saved' ? 'Cambios Guardados' : 'Sistema en Línea'}
                             </span>
                         </div>
@@ -848,12 +941,12 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                             <button
                                                 key={item.id}
                                                 onClick={() => changeTab(item.id)}
-                                                className="flex flex-col items-center gap-4 p-6 rounded-2xl bg-gray-50/50 border border-gray-100 hover:border-blue-200 hover:bg-blue-50/30 transition-all group"
+                                                className="flex flex-col items-center gap-4 p-6 rounded-2xl bg-gray-50/50 dark:bg-white/5 border border-gray-100 dark:border-white/5 hover:border-blue-200 dark:hover:border-blue-500/30 hover:bg-blue-50/30 dark:hover:bg-blue-500/10 transition-all group"
                                             >
-                                                <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-gray-50 text-blue-600 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+                                                <div className="w-14 h-14 bg-white dark:bg-gray-800 rounded-2xl flex items-center justify-center shadow-sm border border-gray-50 dark:border-white/5 text-blue-600 dark:text-blue-400 group-hover:scale-110 group-hover:bg-blue-600 dark:group-hover:bg-blue-500 group-hover:text-white transition-all duration-300">
                                                     {item.icon}
                                                 </div>
-                                                <span className="font-bold text-gray-700 text-sm group-hover:text-blue-700 transition-colors uppercase tracking-wider">{item.label}</span>
+                                                <span className="font-bold text-gray-700 dark:text-gray-300 text-[10.5px] group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors uppercase tracking-wider">{item.label}</span>
                                             </button>
                                         ))}
                                     </div>
@@ -862,28 +955,28 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                 <Card title="Actividad Reciente" subtitle="Resumen de publicaciones">
                                     <div className="space-y-4">
                                         {formData.communalPosts.slice(0, 4).map(post => (
-                                            <div key={post.id} className="flex items-center gap-4 p-3 hover:bg-gray-50 rounded-2xl transition-colors border border-transparent hover:border-gray-100">
-                                                <div className="w-12 h-12 bg-gray-100 rounded-xl overflow-hidden shrink-0 border border-gray-200">
+                                            <div key={post.id} className="flex items-center gap-4 p-3 hover:bg-gray-50 dark:hover:bg-white/5 rounded-2xl transition-colors border border-transparent hover:border-gray-100 dark:hover:border-white/5">
+                                                <div className="w-12 h-12 bg-gray-100 dark:bg-white/5 rounded-xl overflow-hidden shrink-0 border border-gray-200 dark:border-white/10">
                                                     {post.type === 'image' && post.url ? (
                                                         <img src={post.url} className="w-full h-full object-cover" alt="" />
                                                     ) : (
-                                                        <div className="w-full h-full flex items-center justify-center text-gray-400">
+                                                        <div className="w-full h-full flex items-center justify-center text-gray-400 dark:text-gray-500">
                                                             <Icons.Content />
                                                         </div>
                                                     )}
                                                 </div>
                                                 <div className="flex-1 min-w-0">
-                                                    <p className="font-bold text-gray-900 truncate text-sm">{post.title || 'Sin título'}</p>
+                                                    <p className="font-bold text-gray-900 dark:text-white truncate text-[10.5px]">{post.title || 'Sin título'}</p>
                                                     <div className="flex items-center gap-2 mt-1">
-                                                        <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold uppercase ${post.type === 'video' ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'}`}>
+                                                        <span className={`text-[7.5px] px-1.5 py-0.5 rounded-md font-bold uppercase ${post.type === 'video' ? 'bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400' : 'bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400'}`}>
                                                             {post.type}
                                                         </span>
-                                                        <span className="text-[10px] text-gray-400 font-medium">{post.date}</span>
+                                                        <span className="text-[7.5px] text-gray-400 dark:text-gray-500 font-medium">{post.date}</span>
                                                     </div>
                                                 </div>
                                             </div>
                                         ))}
-                                        <Button variant="ghost" className="w-full text-xs" onClick={() => changeTab('communal')}>Ver todas las publicaciones</Button>
+                                        <Button variant="ghost" className="w-full text-[9px]" onClick={() => changeTab('communal')}>Ver todas las publicaciones</Button>
                                     </div>
                                 </Card>
                             </div>
@@ -927,11 +1020,37 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
 
                     {/* Courses Tab */}
                     {activeTab === 'courses' && (
-                        <div className="space-y-4">
-                            {formData.courses.map(course => (
-                                <CourseEditor key={course.id} course={course} allCourses={formData.courses}
-                                    onUpdate={(c) => setFormData(prev => ({ ...prev, courses: prev.courses.map(x => x.id === c.id ? c : x) }))} />
-                            ))}
+                        <div className="space-y-6">
+                            <div className="flex justify-between items-center bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-white/5 shadow-sm">
+                                <div>
+                                    <h2 className="text-sm font-black text-gray-900 dark:text-white uppercase tracking-tight">Gestión de Cursos</h2>
+                                    <p className="text-[7.5px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-1">Total: {formData.courses.length} cursos publicados</p>
+                                </div>
+                                <Button onClick={addCourse} icon={<Icons.Plus />} size="lg" className="shadow-lg shadow-blue-500/20">
+                                    Nuevo Curso
+                                </Button>
+                            </div>
+
+                            <div className="space-y-4">
+                                {formData.courses.map(course => (
+                                    <CourseEditor
+                                        key={course.id}
+                                        course={course}
+                                        allCourses={formData.courses}
+                                        onUpdate={(c) => setFormData(prev => ({ ...prev, courses: prev.courses.map(x => x.id === c.id ? c : x) }))}
+                                        onDelete={(id) => setFormData(prev => ({ ...prev, courses: prev.courses.filter(x => x.id !== id) }))}
+                                    />
+                                ))}
+                                {formData.courses.length === 0 && (
+                                    <div className="flex flex-col items-center justify-center py-20 bg-white border-2 border-dashed border-gray-200 rounded-3xl text-gray-400">
+                                        <div className="w-16 h-16 bg-gray-50 rounded-2xl flex items-center justify-center mb-4">
+                                            <Icons.Course className="w-8 h-8" />
+                                        </div>
+                                        <p className="font-bold text-[10.5px] uppercase tracking-widest">No hay cursos registrados</p>
+                                        <Button variant="ghost" onClick={addCourse} className="mt-4">Crear el primer curso</Button>
+                                    </div>
+                                )}
+                            </div>
                         </div>
                     )}
 
@@ -945,7 +1064,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                         <button key={opt.id} onClick={() => handleNestedChange('sectionHeaders', 'communal', 'displayFormat', opt.id)}
                                             className={`p-4 rounded-xl border-2 transition-all ${formData.sectionHeaders.communal?.displayFormat === opt.id
                                                 ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-gray-300'}`}>
-                                            <span className={`text-sm font-medium ${formData.sectionHeaders.communal?.displayFormat === opt.id ? 'text-blue-600' : 'text-gray-600'}`}>{opt.label}</span>
+                                            <span className={`text-[10.5px] font-medium ${formData.sectionHeaders.communal?.displayFormat === opt.id ? 'text-blue-600' : 'text-gray-600'}`}>{opt.label}</span>
                                         </button>
                                     ))}
                                 </div>
@@ -953,7 +1072,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
 
                             {/* Posts List */}
                             <div className="flex justify-between items-center">
-                                <h2 className="text-lg font-semibold text-gray-900">Publicaciones ({formData.communalPosts.length})</h2>
+                                <h2 className="text-sm font-semibold text-gray-900">Publicaciones ({formData.communalPosts.length})</h2>
                                 <Button onClick={addPost} icon={<Icons.Plus />}>Nueva Publicación</Button>
                             </div>
                             <div className="space-y-4">
@@ -988,7 +1107,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
 
                             {/* Lista de Servicios */}
                             <div className="flex justify-between items-center">
-                                <h2 className="text-lg font-semibold text-gray-900">Servicios ({formData.services?.length || 0})</h2>
+                                <h2 className="text-sm font-semibold text-gray-900">Servicios ({formData.services?.length || 0})</h2>
                                 <Button onClick={addService} icon={<Icons.Plus />}>Nuevo Servicio</Button>
                             </div>
                             <div className="space-y-4">
@@ -1003,7 +1122,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                 {(!formData.services || formData.services.length === 0) && (
                                     <div className="text-center py-12 bg-white rounded-2xl border border-gray-100">
                                         <Icons.Services />
-                                        <p className="mt-4 text-gray-500">No hay servicios configurados</p>
+                                        <p className="mt-4 text-gray-500 text-[10.5px]">No hay servicios configurados</p>
                                         <Button onClick={addService} className="mt-4" icon={<Icons.Plus />}>Agregar Primer Servicio</Button>
                                     </div>
                                 )}
@@ -1031,7 +1150,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                             </Card>
 
                             <div className="flex justify-between items-center">
-                                <h2 className="text-lg font-semibold text-gray-900">Sedes ({formData.locations?.length || 0})</h2>
+                                <h2 className="text-sm font-semibold text-gray-900">Sedes ({formData.locations?.length || 0})</h2>
                                 <Button onClick={addLocation} icon={<Icons.Plus />}>Nueva Sede</Button>
                             </div>
                             <div className="space-y-4">
@@ -1062,8 +1181,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                         <div className="space-y-8 animate-fade-in-up">
                             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 px-2">
                                 <div>
-                                    <h2 className="text-2xl font-black text-gray-900 tracking-tight">Administración de Usuarios</h2>
-                                    <p className="text-sm text-gray-500 font-medium">Control de accesos y roles del sistema</p>
+                                    <h2 className="text-[18px] font-black text-gray-900 tracking-tight">Administración de Usuarios</h2>
+                                    <p className="text-[10.5px] text-gray-500 font-medium">Control de accesos y roles del sistema</p>
                                 </div>
                                 <Button onClick={addUser} icon={<Icons.Plus />} size="lg">Agregar Usuario</Button>
                             </div>
@@ -1073,11 +1192,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                     <table className="w-full text-left border-collapse">
                                         <thead>
                                             <tr className="bg-gray-50/50">
-                                                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Identidad</th>
-                                                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Rol Asignado</th>
-                                                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Permisos de Edición</th>
-                                                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Estado</th>
-                                                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] text-right">Mantenimiento</th>
+                                                <th className="px-8 py-5 text-[7.5px] font-black text-gray-400 uppercase tracking-[0.2em]">Identidad</th>
+                                                <th className="px-8 py-5 text-[7.5px] font-black text-gray-400 uppercase tracking-[0.2em]">Rol Asignado</th>
+                                                <th className="px-8 py-5 text-[7.5px] font-black text-gray-400 uppercase tracking-[0.2em]">Permisos de Edición</th>
+                                                <th className="px-8 py-5 text-[7.5px] font-black text-gray-400 uppercase tracking-[0.2em]">Estado</th>
+                                                <th className="px-8 py-5 text-[7.5px] font-black text-gray-400 uppercase tracking-[0.2em] text-right">Mantenimiento</th>
                                             </tr>
                                         </thead>
                                         <tbody className="divide-y divide-gray-100">
@@ -1085,25 +1204,25 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                                 <tr key={user.id} className="group hover:bg-blue-50/20 transition-all">
                                                     <td className="px-8 py-6">
                                                         <div className="flex items-center gap-5">
-                                                            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 text-blue-600 flex items-center justify-center font-black text-lg border border-blue-200 group-hover:scale-110 transition-transform">
+                                                            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 text-blue-600 flex items-center justify-center font-black text-sm border border-blue-200 group-hover:scale-110 transition-transform">
                                                                 {user.name ? user.name.charAt(0).toUpperCase() : '?'}
                                                             </div>
                                                             <div className="flex flex-col gap-1 min-w-[200px]">
                                                                 <input
-                                                                    className="bg-transparent border-none p-0 font-bold text-gray-900 focus:ring-0 w-full text-base placeholder:text-gray-300"
+                                                                    className="bg-transparent border-none p-0 font-bold text-gray-900 focus:ring-0 w-full text-xs placeholder:text-gray-300"
                                                                     value={user.name}
                                                                     onChange={(e) => setFormData(p => ({ ...p, users: p.users?.map(u => u.id === user.id ? { ...u, name: e.target.value } : u) }))}
                                                                     placeholder="Nombre del usuario..."
                                                                 />
                                                                 <input
-                                                                    className="bg-transparent border-none p-0 text-[11px] text-blue-500 focus:ring-0 w-full font-bold placeholder:text-blue-300"
+                                                                    className="bg-transparent border-none p-0 text-[8.25px] text-blue-500 focus:ring-0 w-full font-bold placeholder:text-blue-300"
                                                                     type="text"
                                                                     value={user.password || ''}
                                                                     onChange={(e) => setFormData(p => ({ ...p, users: p.users?.map(u => u.id === user.id ? { ...u, password: e.target.value } : u) }))}
                                                                     placeholder="Establecer contraseña..."
                                                                 />
                                                                 <input
-                                                                    className="bg-transparent border-none p-0 text-sm text-gray-400 focus:ring-0 w-full font-medium"
+                                                                    className="bg-transparent border-none p-0 text-[10.5px] text-gray-400 focus:ring-0 w-full font-medium"
                                                                     value={user.email}
                                                                     onChange={(e) => setFormData(p => ({ ...p, users: p.users?.map(u => u.id === user.id ? { ...u, email: e.target.value } : u) }))}
                                                                     placeholder="Correo electrónico..."
@@ -1114,7 +1233,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                                     <td className="px-8 py-6">
                                                         <div className="inline-block relative">
                                                             <select
-                                                                className="appearance-none bg-gray-100 border-none text-xs font-bold text-gray-600 pl-4 pr-10 py-2.5 rounded-xl focus:ring-2 focus:ring-blue-500/20 cursor-pointer uppercase tracking-wider"
+                                                                className="appearance-none bg-gray-100 border-none text-[9px] font-bold text-gray-600 pl-4 pr-10 py-2.5 rounded-xl focus:ring-2 focus:ring-blue-500/20 cursor-pointer uppercase tracking-wider"
                                                                 value={user.role}
                                                                 onChange={(e) => setFormData(p => ({ ...p, users: p.users?.map(u => u.id === user.id ? { ...u, role: e.target.value as any } : u) }))}
                                                             >
@@ -1144,7 +1263,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                                                                 : [...(user.permissions || []), tab];
                                                                             setFormData(p => ({ ...p, users: p.users?.map(u => u.id === user.id ? { ...u, permissions: newPerms } : u) }));
                                                                         }}
-                                                                        className={`px-2 py-1 rounded-md text-[9px] font-black uppercase tracking-tighter transition-all border ${isAllowed
+                                                                        className={`px-2 py-1 rounded-md text-[6.75px] font-black uppercase tracking-tighter transition-all border ${isAllowed
                                                                             ? 'bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-500/20'
                                                                             : 'bg-white border-gray-200 text-gray-400 hover:border-blue-200 hover:text-blue-400'
                                                                             } ${!isSuperAdmin ? 'opacity-50 cursor-not-allowed' : ''}`}
@@ -1158,7 +1277,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                                     <td className="px-8 py-6">
                                                         <button
                                                             onClick={() => setFormData(p => ({ ...p, users: p.users?.map(u => u.id === user.id ? { ...u, status: u.status === 'active' ? 'suspended' : 'active' } : u) }))}
-                                                            className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${user.status === 'active'
+                                                            className={`px-4 py-1.5 rounded-full text-[7.5px] font-black uppercase tracking-widest transition-all ${user.status === 'active'
                                                                 ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
                                                                 : 'bg-red-100 text-red-700 hover:bg-red-200'
                                                                 }`}
@@ -1183,7 +1302,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                             <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center text-gray-300">
                                                 <Icons.Users />
                                             </div>
-                                            <p className="text-gray-400 font-bold uppercase tracking-wider text-sm">No hay usuarios registrados en el sistema</p>
+                                            <p className="text-gray-400 font-bold uppercase tracking-wider text-[10.5px]">No hay usuarios registrados en el sistema</p>
                                         </div>
                                     )}
                                 </div>
@@ -1195,8 +1314,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                     {activeTab === 'settings' && (
                         <div className="space-y-8 animate-fade-in-up max-w-4xl mx-auto">
                             <div className="px-2">
-                                <h2 className="text-2xl font-black text-gray-900 tracking-tight">Estructura Global</h2>
-                                <p className="text-sm text-gray-500 font-medium">Personaliza los encabezados de todas las secciones del sitio</p>
+                                <h2 className="text-[18px] font-black text-gray-900 tracking-tight">Estructura Global</h2>
+                                <p className="text-[10.5px] text-gray-500 font-medium">Personaliza los encabezados de todas las secciones del sitio</p>
                             </div>
 
                             <div className="space-y-6">
