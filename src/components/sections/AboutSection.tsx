@@ -8,9 +8,9 @@ import { useSiteConfig } from '../../context/SiteConfigContext';
 
 // 🔹 SRP: Este componente se especializa en renderizar una tarjeta de previsualización para el carrusel.
 const CarouselCard: React.FC<{ item: AboutInfo; onSelect: () => void }> = ({ item, onSelect }) => (
-  <div className="flex-shrink-0 w-[85vw] sm:w-[450px] snap-center">
+  <div className="flex-shrink-0 w-[85vw] sm:w-[450px] md:w-[500px] lg:w-[400px] xl:w-[450px] snap-center">
     <div
-      className="bg-white rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-10 border border-gray-100 h-full flex flex-col justify-between group cursor-pointer shadow-2xl shadow-gray-200/40 hover:shadow-blue-500/10 hover:border-blue-100 transition-all duration-500 relative overflow-hidden"
+      className="bg-white rounded-2xl sm:rounded-[2rem] p-6 sm:p-8 md:p-10 border border-gray-100 h-full flex flex-col justify-between group cursor-pointer shadow-xl sm:shadow-2xl shadow-gray-200/40 hover:shadow-blue-500/10 hover:border-blue-100 transition-all duration-500 relative overflow-hidden"
       onClick={onSelect}
     >
       <div className="absolute top-0 right-0 w-24 h-24 sm:w-32 sm:h-32 bg-blue-50 rounded-full -mr-12 -mt-12 sm:-mr-16 sm:-mt-16 transition-transform duration-700 group-hover:scale-150 group-hover:bg-blue-100/50"></div>

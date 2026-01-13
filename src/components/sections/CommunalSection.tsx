@@ -18,70 +18,16 @@ const getOrientationClass = (aspectRatio: number | undefined): string => {
   return 'orientation-square';
 };
 
-// 🔹 Función para calcular el estilo del contenedor según el aspect ratio
-const getAspectRatioStyle = (aspectRatio: number | undefined, variant: string): React.CSSProperties => {
-  const ratio = aspectRatio || (16 / 9);
-  const isVertical = ratio < 0.8;
-  const isSquare = ratio >= 0.8 && ratio <= 1.2;
-
-  if (variant === 'list') {
-    return {
-      width: isVertical ? '120px' : isSquare ? '180px' : '280px',
-      flexShrink: 0,
-      height: '100%',
-      maxHeight: isVertical ? '200px' : '160px',
-      aspectRatio: `${ratio}`
-    };
-  }
-
-  // Para grids y destacados
-  return {
-    aspectRatio: `${ratio}`,
-    width: '100%',
-    maxHeight: isVertical ? '520px' : isSquare ? '400px' : '350px'
-  };
-};
-
 // 🔹 Componente para renderizar videos según la plataforma
 const VideoEmbed: React.FC<{ post: CommunalPost }> = ({ post }) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    // 🔹 Para TikTok, cargar el script de embed
-    if (post.platform === 'tiktok' && containerRef.current) {
-      const existingScript = document.querySelector('script[src*="tiktok.com/embed.js"]');
-      if (!existingScript) {
-        const script = document.createElement('script');
-        script.src = 'https://www.tiktok.com/embed.js';
-        script.async = true;
-        document.body.appendChild(script);
-      } else {
-        // Si el script ya existe, recargar los embeds
-        // @ts-ignore
-        if (window.tiktokEmbed) {
-          // @ts-ignore
-          window.tiktokEmbed.lib.render();
-        }
-      }
-    }
+  // Helper para detectar Reels/Shorts por URL
+  const isVerticalUrl = (url: string) => {
+    return url.includes('reel') || url.includes('tiktok') || url.includes('shorts');
+  };
 
-    // 🔹 Para Instagram, cargar el script de embed
-    if (post.platform === 'instagram' && containerRef.current) {
-      const existingScript = document.querySelector('script[src*="instagram.com/embed.js"]');
-      if (!existingScript) {
-        const script = document.createElement('script');
-        script.src = '//www.instagram.com/embed.js';
-        script.async = true;
-        document.body.appendChild(script);
-      } else {
-        // @ts-ignore
-        if (window.instgrm) {
-          // @ts-ignore
-          window.instgrm.Embeds.process();
-        }
-      }
-    }
-  }, [post.platform, post.url]);
+  const isVertical = isVerticalUrl(post.url) || post.platform === 'tiktok' || post.platform === 'instagram';
 
   // 🔹 Renderizado específico por plataforma
   switch (post.platform) {
@@ -104,12 +50,12 @@ const VideoEmbed: React.FC<{ post: CommunalPost }> = ({ post }) => {
 
       if (tiktokVideoId) {
         return (
-          <div ref={containerRef} className="w-full h-full flex items-center justify-center overflow-hidden">
+          <div ref={containerRef} className="w-full h-full flex items-center justify-center bg-black">
             <iframe
               src={`https://www.tiktok.com/embed/v2/${tiktokVideoId}?lang=es`}
               title={post.title}
               className="w-full h-full"
-              style={{ border: 'none', minHeight: '500px' }}
+              style={{ border: 'none', maxWidth: '325px' }} // 🔹 Limitar ancho para mantener formato original
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
               scrolling="no"
@@ -121,12 +67,12 @@ const VideoEmbed: React.FC<{ post: CommunalPost }> = ({ post }) => {
 
     case 'instagram':
       return (
-        <div ref={containerRef} className="w-full h-full flex items-center justify-center overflow-auto bg-white">
+        <div ref={containerRef} className="w-full h-full flex items-center justify-center bg-black overflow-hidden">
           <iframe
             src={post.url}
             title={post.title}
             className="w-full h-full"
-            style={{ border: 'none', minHeight: '400px' }}
+            style={{ border: 'none', maxWidth: '350px' }} // 🔹 Limitar ancho para Reels
             allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
             allowFullScreen
             scrolling="no"
@@ -137,14 +83,16 @@ const VideoEmbed: React.FC<{ post: CommunalPost }> = ({ post }) => {
     default:
       // Para otros videos (genérico)
       return (
-        <iframe
-          src={post.url}
-          title={post.title}
-          className="w-full h-full"
-          style={{ border: 'none' }}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-        />
+        <div className={`w-full h-full ${isVertical ? 'flex items-center justify-center bg-black' : ''}`}>
+          <iframe
+            src={post.url}
+            title={post.title}
+            className={isVertical ? "h-full w-auto aspect-[9/16]" : "w-full h-full"}
+            style={{ border: 'none' }}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        </div>
       );
   }
 
@@ -157,38 +105,40 @@ const VideoEmbed: React.FC<{ post: CommunalPost }> = ({ post }) => {
 };
 
 const MediaCard: React.FC<MediaCardProps> = ({ post, variant = 'default' }) => {
-  const aspectRatio = post.aspectRatio;
-  const isVertical = aspectRatio && aspectRatio < 0.8;
+  const isList = variant === 'list';
+
+  // 🔹 Detectar si es video vertical (TikTok, Reels, Shorts)
+  const isVerticalVideo =
+    post.platform === 'tiktok' ||
+    post.platform === 'instagram' ||
+    (post.type === 'video' && (post.url.includes('shorts') || post.url.includes('reel')));
+
+  // Configuración base del contenedor según variante
+  const containerBaseClasses = "group relative bg-white overflow-hidden transition-all duration-500 transform hover:-translate-y-1 border border-gray-100";
 
   const containerClasses = {
-    default: `group relative bg-white rounded-[2rem] shadow-2xl shadow-gray-200/50 overflow-hidden hover:shadow-blue-500/10 transition-all duration-500 transform hover:-translate-y-2 h-full flex flex-col border border-gray-100 ${getOrientationClass(aspectRatio)}`,
-    featured: `group relative bg-white rounded-[2.5rem] shadow-2xl shadow-gray-200/60 overflow-hidden hover:shadow-blue-500/20 transition-all duration-500 transform hover:-translate-y-2 h-full flex flex-col border border-gray-100 ${getOrientationClass(aspectRatio)}`,
-    list: 'group relative bg-white rounded-3xl shadow-xl shadow-gray-200/40 overflow-hidden hover:shadow-blue-500/10 transition-all duration-500 flex flex-row h-auto min-h-[14rem] border border-gray-50',
+    default: `${containerBaseClasses} rounded-[2rem] shadow-2xl shadow-gray-200/50 hover:shadow-blue-500/10 h-full flex flex-col`,
+    featured: `${containerBaseClasses} rounded-[2.5rem] shadow-2xl shadow-gray-200/60 hover:shadow-blue-500/20 h-full flex flex-col`,
+    list: `${containerBaseClasses} rounded-3xl shadow-xl shadow-gray-200/40 hover:shadow-blue-500/10 flex flex-row h-full min-h-[140px]`, // Altura mínima para listas
   };
 
   const contentClasses = {
-    default: 'p-8 flex flex-col flex-grow',
-    featured: 'p-10 flex flex-col flex-grow',
-    list: 'p-8 flex flex-col flex-grow justify-center',
-  };
-
-  // 🔹 Ajustar aspect ratio para videos verticales (TikTok)
-  const getVideoAspectRatio = (): number => {
-    if (post.platform === 'tiktok') {
-      return 9 / 16;
-    }
-    return aspectRatio || 16 / 9;
+    default: 'p-6 sm:p-8 flex flex-col flex-grow',
+    featured: 'p-8 sm:p-10 flex flex-col flex-grow',
+    list: 'p-4 sm:p-6 flex flex-col flex-grow justify-center w-2/3', // Ajuste ancho texto en lista
   };
 
   return (
     <div className={containerClasses[variant]}>
       {/* Contenedor Multimedia */}
       <div
-        className="relative bg-gray-50 overflow-hidden shrink-0"
-        style={getAspectRatioStyle(
-          post.type === 'video' ? getVideoAspectRatio() : aspectRatio,
-          variant
-        )}
+        className={`
+          relative bg-gray-900 overflow-hidden shrink-0 flex items-center justify-center
+          ${isList ? 'w-1/3 min-w-[120px]' : 'w-full'}
+          ${!isList && isVerticalVideo ? 'aspect-[9/16]' : ''} 
+          ${!isList && !isVerticalVideo ? 'aspect-video' : ''}
+          ${isList ? 'h-full aspect-square sm:aspect-video' : ''} 
+        `}
       >
         {post.type === 'image' ? (
           <img
@@ -198,19 +148,22 @@ const MediaCard: React.FC<MediaCardProps> = ({ post, variant = 'default' }) => {
             loading="lazy"
           />
         ) : (
-          <div className="absolute inset-0 w-full h-full bg-black">
+          <div className="absolute inset-0 w-full h-full flex items-center justify-center">
+            {/* El video ocupa el 100% pero el componente VideoEmbed gestiona el max-width interno para verticales */}
             <VideoEmbed post={post} />
           </div>
         )}
 
-        {/* Badge de fecha flotante */}
-        <div className="absolute top-5 left-5 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-2xl text-[10px] font-black text-gray-900 shadow-xl z-20 uppercase tracking-widest border border-white/50">
-          {new Date(post.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}
-        </div>
+        {/* Badge de fecha (Solo visible en default/featured para no saturar list) */}
+        {!isList && (
+          <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-xl text-[9px] font-black text-gray-900 shadow-lg z-20 uppercase tracking-widest border border-white/50">
+            {new Date(post.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}
+          </div>
+        )}
 
         {/* Badge de plataforma */}
-        {post.platform && (
-          <div className="absolute bottom-5 right-5 bg-black/60 backdrop-blur-md px-4 py-1.5 rounded-2xl text-[10px] font-black text-white shadow-xl z-20 uppercase tracking-[0.2em] border border-white/10">
+        {!isList && post.platform && (
+          <div className="absolute bottom-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded-xl text-[9px] font-black text-white shadow-lg z-20 uppercase tracking-[0.2em] border border-white/10">
             {post.platform}
           </div>
         )}
@@ -218,33 +171,37 @@ const MediaCard: React.FC<MediaCardProps> = ({ post, variant = 'default' }) => {
 
       {/* Contenido Textual */}
       <div className={contentClasses[variant]}>
-        <div className="flex items-center gap-2 mb-4">
-          <div className={`w-2 h-2 rounded-full ${post.type === 'video' ? 'bg-red-500 animate-pulse' : 'bg-blue-500'}`}></div>
-          <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
-            {post.type === 'video' ? 'Contenido Multimedia' : 'Galería de Fotos'}
-          </span>
-        </div>
+        {!isList && (
+          <div className="flex items-center gap-2 mb-3">
+            <div className={`w-1.5 h-1.5 rounded-full ${post.type === 'video' ? 'bg-red-500 animate-pulse' : 'bg-blue-500'}`}></div>
+            <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest truncate">
+              {post.type === 'video' ? 'Multimedia' : 'Galería'}
+            </span>
+          </div>
+        )}
 
-        <h3 className={`font-black text-gray-900 mb-4 leading-tight tracking-tight group-hover:text-blue-600 transition-colors ${variant === 'featured' ? 'text-2xl sm:text-3xl' : variant === 'list' ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl'}`}>
+        <h3 className={`font-black text-gray-900 mb-2 leading-tight tracking-tight group-hover:text-blue-600 transition-colors ${variant === 'featured' ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg'}`}>
           {post.title}
         </h3>
 
-        <p className={`text-gray-500 font-medium leading-relaxed ${variant === 'list' ? 'text-sm line-clamp-2' : 'text-base line-clamp-3'}`}>
+        <p className={`text-gray-500 font-medium leading-relaxed ${isList ? 'text-xs line-clamp-2' : 'text-sm line-clamp-3'}`}>
           {post.description}
         </p>
 
-        <div className="mt-8 pt-6 border-t border-gray-50 flex items-center justify-between">
-          <div className="flex -space-x-2">
-            {[1, 2, 3].map(i => (
-              <div key={i} className="w-8 h-8 rounded-full bg-gray-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-gray-400 overflow-hidden">
-                <img src={`https://i.pravatar.cc/100?img=${i + (post.id.length % 50)}`} alt="" className="w-full h-full object-cover" />
-              </div>
-            ))}
+        {!isList && (
+          <div className="mt-auto pt-4 border-t border-gray-50 flex items-center justify-between">
+            <div className="flex -space-x-1.5">
+              {[1, 2, 3].map(i => (
+                <div key={i} className="w-6 h-6 rounded-full bg-gray-100 border border-white flex items-center justify-center text-[8px] font-bold text-gray-400 overflow-hidden">
+                  <img src={`https://i.pravatar.cc/100?img=${i + (post.id.length % 50)}`} alt="" className="w-full h-full object-cover" />
+                </div>
+              ))}
+            </div>
+            <span className="text-[9px] font-black text-blue-600 uppercase tracking-widest group-hover:translate-x-1 transition-transform cursor-pointer">
+              Ver más →
+            </span>
           </div>
-          <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest group-hover:translate-x-1 transition-transform cursor-pointer">
-            Ver contenido →
-          </span>
-        </div>
+        )}
       </div>
     </div>
   );

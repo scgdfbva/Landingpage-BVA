@@ -229,36 +229,36 @@ const Header: React.FC<HeaderProps> = ({ setActiveAboutModal, setSelectedLocatio
   });
 
   return (
-    <header className="sticky top-0 z-50 p-2 sm:p-4 transition-all duration-300">
+    <header className="sticky top-0 z-50 p-1.5 sm:p-2 md:p-4 transition-all duration-300">
       <div className={`
         rounded-2xl transition-all duration-300
         ${isScrolled || isMobileMenuOpen ? 'shadow-soft bg-white/95 backdrop-blur-md' : 'shadow-lg bg-white'}
       `}>
-        {/* Top Bar - Desaparece suavemente al hacer scroll si se desea, aquí lo mantenemos visible pero integrado */}
-        <div className="bg-brand-blue text-white text-[11.5px] hidden md:block rounded-t-2xl">
-          <div className="px-6 py-2 flex justify-between items-center opacity-90 hover:opacity-100 transition-opacity">
-            <div className="flex items-center space-x-6">
-              <div className="flex items-center space-x-2">
-                <PhoneIcon className="h-4 w-4 text-sky-300" />
-                <span className="font-medium">{config.contact.phone}</span>
+        {/* Top Bar - Visualización condicionada y tamaños responsivos */}
+        <div className={`bg-brand-blue text-white text-[10px] sm:text-[11.5px] rounded-t-2xl transition-all duration-300 ${isScrolled ? 'h-0 overflow-hidden opacity-0' : 'h-auto opacity-100'}`}>
+          <div className="hidden md:flex px-4 sm:px-6 py-1.5 sm:py-2 justify-between items-center opacity-90 hover:opacity-100 transition-opacity">
+            <div className="flex items-center space-x-4 lg:space-x-6">
+              <div className="flex items-center space-x-1.5 sm:space-x-2">
+                <PhoneIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-sky-300" />
+                <span className="font-medium truncate max-w-[120px] lg:max-w-none">{config.contact.phone}</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <MailIcon className="h-4 w-4 text-sky-300" />
-                <span className="font-medium">{config.contact.email}</span>
+              <div className="flex items-center space-x-1.5 sm:space-x-2">
+                <MailIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-sky-300" />
+                <span className="font-medium truncate max-w-[150px] lg:max-w-none">{config.contact.email}</span>
               </div>
             </div>
-            <div className="flex items-center space-x-4">
-              {config.socials.facebook && <a href={config.socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="hover:text-sky-300 transition-colors"><FacebookIcon className="h-5 w-5" /></a>}
-              {config.socials.instagram && <a href={config.socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-sky-300 transition-colors"><InstagramIcon className="h-5 w-5" /></a>}
-              {config.socials.twitter && <a href={config.socials.twitter} target="_blank" rel="noreferrer" aria-label="Twitter" className="hover:text-sky-300 transition-colors"><TwitterIcon className="h-5 w-5" /></a>}
-              {config.socials.youtube && <a href={config.socials.youtube} target="_blank" rel="noreferrer" aria-label="Youtube" className="hover:text-sky-300 transition-colors"><YoutubeIcon className="h-5 w-5" /></a>}
-              {config.socials.tiktok && <a href={config.socials.tiktok} target="_blank" rel="noreferrer" aria-label="Tiktok" className="hover:text-sky-300 transition-colors"><TiktokIcon className="h-5 w-5" /></a>}
+            <div className="flex items-center space-x-3 sm:space-x-4">
+              {config.socials.facebook && <a href={config.socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="hover:text-sky-300 transition-colors hover:scale-110 transform"><FacebookIcon className="h-4 w-4 sm:h-5 sm:w-5" /></a>}
+              {config.socials.instagram && <a href={config.socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-sky-300 transition-colors hover:scale-110 transform"><InstagramIcon className="h-4 w-4 sm:h-5 sm:w-5" /></a>}
+              {config.socials.twitter && <a href={config.socials.twitter} target="_blank" rel="noreferrer" aria-label="Twitter" className="hover:text-sky-300 transition-colors hover:scale-110 transform"><TwitterIcon className="h-4 w-4 sm:h-5 sm:w-5" /></a>}
+              {config.socials.youtube && <a href={config.socials.youtube} target="_blank" rel="noreferrer" aria-label="Youtube" className="hover:text-sky-300 transition-colors hover:scale-110 transform"><YoutubeIcon className="h-4 w-4 sm:h-5 sm:w-5" /></a>}
+              {config.socials.tiktok && <a href={config.socials.tiktok} target="_blank" rel="noreferrer" aria-label="Tiktok" className="hover:text-sky-300 transition-colors hover:scale-110 transform"><TiktokIcon className="h-4 w-4 sm:h-5 sm:w-5" /></a>}
             </div>
           </div>
         </div>
 
         {/* Main Header */}
-        <div className={`px-4 sm:px-6 py-3 flex justify-between items-center ${mainHeaderRoundingClass()}`}>
+        <div className={`px-3 sm:px-6 py-2 sm:py-3 flex justify-between items-center ${mainHeaderRoundingClass()}`}>
           <div className="flex-shrink-0 transform hover:scale-105 transition-transform duration-300">
             <Logo />
           </div>
@@ -282,18 +282,18 @@ const Header: React.FC<HeaderProps> = ({ setActiveAboutModal, setSelectedLocatio
           <div className="lg:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-brand-blue hover:text-sky-600 focus:outline-none p-2 rounded-md hover:bg-gray-100 transition-colors"
+              className="text-brand-blue hover:text-sky-600 focus:outline-none p-1.5 sm:p-2 rounded-md hover:bg-gray-100 transition-colors active:scale-95 transform"
               aria-label="Abrir menú"
             >
-              {isMobileMenuOpen ? <CloseIcon className="h-8 w-8" /> : <MenuIcon className="h-8 w-8" />}
+              {isMobileMenuOpen ? <CloseIcon className="h-7 w-7 sm:h-8 sm:w-8" /> : <MenuIcon className="h-7 w-7 sm:h-8 sm:w-8" />}
             </button>
           </div>
         </div>
 
 
-        {/* Menú Móvil */}
-        {isMobileMenuOpen && (
-          <div className="lg:hidden border-t border-gray-100 rounded-b-2xl bg-white animate-fade-in-down">
+        {/* Menú Móvil con Animación SOTA (CSS transition height) */}
+        <div className={`lg:hidden overflow-hidden transition-all duration-500 ease-in-out ${isMobileMenuOpen ? 'max-h-[calc(100vh-100px)] opacity-100' : 'max-h-0 opacity-0'}`}>
+          <div className="border-t border-gray-100/50 rounded-b-2xl bg-white/95 backdrop-blur-xl">
             <nav className="px-2 pt-2 pb-6">
               <ul>
                 {dynamicLinks.map((link) => (
@@ -319,7 +319,7 @@ const Header: React.FC<HeaderProps> = ({ setActiveAboutModal, setSelectedLocatio
               </div>
             </nav>
           </div>
-        )}
+        </div>
       </div>
     </header>
   );

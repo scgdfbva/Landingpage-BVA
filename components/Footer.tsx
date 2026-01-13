@@ -5,7 +5,7 @@ import YoutubeIcon from './icons/YoutubeIcon';
 import TiktokIcon from './icons/TiktokIcon';
 import InstagramIcon from './icons/InstagramIcon';
 
-// 🔹 SRP: El componente Footer se encarga exclusivamente de renderizar el pie de página.
+// 🔹 SRP: Footer responsive SOTA
 const Footer: React.FC = () => {
 
   const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -21,35 +21,74 @@ const Footer: React.FC = () => {
 
   return (
     <footer id="contacto" className="bg-brand-blue text-white">
-      <div className="px-4 py-12">
-        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 text-center md:text-left">
+      <div className="px-4 sm:px-6 md:px-8 py-8 sm:py-10 md:py-12 max-w-7xl mx-auto">
+        {/* Grid responsive: stack en móvil, row en tablet+ */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10 md:gap-12 text-center sm:text-left">
 
           {/* Enlaces Rápidos */}
           <div>
-            <h4 className="font-bold text-lg mb-4">Enlaces Rápidos</h4>
-            <ul className="space-y-2">
-              <li><a href="#home" onClick={handleSmoothScroll} className="hover:text-sky-300 transition-colors">Inicio</a></li>
-              <li><a href="#cursos" onClick={handleSmoothScroll} className="hover:text-sky-300 transition-colors">Cursos</a></li>
-              <li><a href="#nosotros" onClick={handleSmoothScroll} className="hover:text-sky-300 transition-colors">Nosotros</a></li>
+            <h4 className="font-bold text-base sm:text-lg mb-3 sm:mb-4">Enlaces Rápidos</h4>
+            <ul className="space-y-2 sm:space-y-2.5">
+              <li>
+                <a
+                  href="#home"
+                  onClick={handleSmoothScroll}
+                  className="text-sm sm:text-base hover:text-sky-300 transition-colors inline-flex items-center gap-1 group"
+                >
+                  <span className="transform transition-transform group-hover:-translate-x-1">←</span>
+                  Inicio
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#cursos"
+                  onClick={handleSmoothScroll}
+                  className="text-sm sm:text-base hover:text-sky-300 transition-colors inline-flex items-center gap-1 group"
+                >
+                  <span className="transform transition-transform group-hover:-translate-x-1">←</span>
+                  Cursos
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#nosotros"
+                  onClick={handleSmoothScroll}
+                  className="text-sm sm:text-base hover:text-sky-300 transition-colors inline-flex items-center gap-1 group"
+                >
+                  <span className="transform transition-transform group-hover:-translate-x-1">←</span>
+                  Nosotros
+                </a>
+              </li>
             </ul>
           </div>
 
           {/* Redes Sociales */}
-          <div className="flex flex-col items-center md:items-start">
-            <h4 className="font-bold text-lg mb-4">Síguenos</h4>
-            <div className="flex space-x-4">
-              <a href="#" aria-label="Facebook" className="hover:text-sky-300"><FacebookIcon className="h-6 w-6"/></a>
-              <a href="#" aria-label="Instagram" className="hover:opacity-80 transition-opacity"><InstagramIcon className="h-6 w-6"/></a>
-              <a href="#" aria-label="Twitter" className="hover:text-sky-300"><TwitterIcon className="h-6 w-6"/></a>
-              <a href="#" aria-label="YouTube" className="hover:text-sky-300"><YoutubeIcon className="h-6 w-6"/></a>
-              <a href="#" aria-label="Tiktok" className="hover:text-sky-300"><TiktokIcon className="h-6 w-6"/></a>
+          <div className="flex flex-col items-center sm:items-start">
+            <h4 className="font-bold text-base sm:text-lg mb-3 sm:mb-4">Síguenos</h4>
+            <div className="flex items-center gap-3 sm:gap-4">
+              <a href="#" aria-label="Facebook" className="hover:text-sky-300 transition-colors hover:scale-110 transform">
+                <FacebookIcon className="h-5 w-5 sm:h-6 sm:w-6" />
+              </a>
+              <a href="#" aria-label="Instagram" className="hover:opacity-80 transition-opacity hover:scale-110 transform">
+                <InstagramIcon className="h-5 w-5 sm:h-6 sm:w-6" />
+              </a>
+              <a href="#" aria-label="Twitter" className="hover:text-sky-300 transition-colors hover:scale-110 transform">
+                <TwitterIcon className="h-5 w-5 sm:h-6 sm:w-6" />
+              </a>
+              <a href="#" aria-label="YouTube" className="hover:text-sky-300 transition-colors hover:scale-110 transform">
+                <YoutubeIcon className="h-5 w-5 sm:h-6 sm:w-6" />
+              </a>
+              <a href="#" aria-label="Tiktok" className="hover:text-sky-300 transition-colors hover:scale-110 transform">
+                <TiktokIcon className="h-5 w-5 sm:h-6 sm:w-6" />
+              </a>
             </div>
           </div>
 
         </div>
 
-        <div className="mt-12 border-t border-gray-700 pt-6 text-center text-gray-400 text-sm">
-          <p>&copy; {new Date().getFullYear()} Bibliotecas Virtuales de Aragua. Todos los derechos reservados.</p>
+        {/* Copyright */}
+        <div className="mt-8 sm:mt-10 md:mt-12 border-t border-white/20 pt-4 sm:pt-6 text-center text-gray-300 text-xs sm:text-sm">
+          <p>© {new Date().getFullYear()} Bibliotecas Virtuales de Aragua. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>

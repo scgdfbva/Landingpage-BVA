@@ -221,7 +221,7 @@ const Courses: React.FC = () => {
                       <span className="w-2 h-2 rounded-full bg-sky-600"></span>
                       {category}
                     </h4>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 items-start">
                       {categoryCourses.map(course => (
                         <CourseCard key={course.id} course={course} allCourses={allCourses} />
                       ))}
@@ -230,7 +230,7 @@ const Courses: React.FC = () => {
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 items-start">
                 {courses.map(course => (
                   <CourseCard key={course.id} course={course} allCourses={allCourses} />
                 ))}

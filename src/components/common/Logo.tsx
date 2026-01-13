@@ -21,12 +21,12 @@ const Logo: React.FC = () => {
     <a
       href="#home"
       onClick={handleSmoothScroll}
-      className="block focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500 rounded-md"
+      className="block focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500 rounded-md flex-shrink-0"
     >
       <img
         src="https://i.imgur.com/czbIuYI.png"
         alt="Bibliotecas Virtuales de Aragua Logo"
-        className="h-16 sm:h-20 lg:h-24 w-auto" // Se ajusta la altura para que encaje bien en el header
+        className="h-12 sm:h-16 md:h-20 lg:h-24 w-auto transition-all duration-300 transform hover:scale-105"
       />
     </a>
   );

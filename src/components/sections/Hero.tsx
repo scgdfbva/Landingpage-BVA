@@ -25,7 +25,7 @@ const Hero: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative h-[85vh] w-full overflow-hidden flex items-center justify-center"
+      className="relative h-[65vh] sm:h-[75vh] md:h-[85vh] w-full overflow-hidden flex items-center justify-center transition-all duration-500 ease-in-out"
     >
       {/* Background Image con Zoom Effect */}
       <div

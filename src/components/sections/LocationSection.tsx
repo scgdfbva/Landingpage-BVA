@@ -64,7 +64,7 @@ const LocationSection: React.FC<LocationSectionProps> = ({ selectedLocationId, s
         </div>
 
         <div className="bg-white rounded-[2rem] sm:rounded-[3rem] shadow-2xl shadow-gray-200/60 overflow-hidden border border-gray-100">
-          <div className="flex flex-col lg:flex-row min-h-[500px] sm:min-h-[600px]">
+          <div className="flex flex-col-reverse lg:flex-row min-h-[500px] sm:min-h-[600px]">
             {/* Lista de Sedes (Pestañas) */}
             <div className="lg:w-1/3 bg-gray-50/50 border-r border-gray-100 p-6 sm:p-8">
               <div className="space-y-3 sm:space-y-4">
@@ -105,7 +105,7 @@ const LocationSection: React.FC<LocationSectionProps> = ({ selectedLocationId, s
             </div>
 
             {/* Mapa Interactivo y Visualización de Imagen */}
-            <div className="lg:w-2/3 relative h-[300px] sm:h-[400px] lg:h-auto border-t lg:border-t-0 border-gray-100 bg-gray-50 overflow-hidden">
+            <div className="lg:w-2/3 relative h-[350px] sm:h-[450px] lg:h-auto border-t lg:border-t-0 border-gray-100 bg-gray-50 overflow-hidden">
 
               {/* Controles de Vista (Solo si ambos existen) */}
               {(selectedLocation.mapUrl && selectedLocation.imageUrl) && (
